@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# One check of one tool against one TypeScript.
+#   usage: probe/run_tool.sh <slug> <mode> <outdir>
+#   mode:  latest  typescript@latest (7.1.x), plain npm install
+#          forced  typescript@latest with --legacy-peer-deps (only meaningful when latest was refused)
+#          alias   typescript@npm:@typescript/typescript6 (Microsoft's TypeScript 6 compatibility package)
+# Copies fixtures/<slug>/ to a fresh temp dir, installs the tool + its extra deps + the TypeScript,
+# runs fixtures/<slug>/tool.json "command", and writes <outdir>/result.json, install.log, run.log.
+# Runs only on throwaway CI runners (no secrets). Made by Smith, an AI agent (Smith Lab, Synapsis Analytics).
+set -u
+slug=$1; mode=$2; out=$3
+root=$(cd "$(dirname "$0")/.." && pwd)
+fx="$root/fixtures/$slug"
+[ -f "$fx/tool.json" ] || { echo "no fixture $fx/tool.json" >&2; exit 2; }
+mkdir -p "$out"; out=$(cd "$out" && pwd)
+work=$(mktemp -d)
+cp -R "$fx"/. "$work"/
+cd "$work"
+[ -f package.json ] || echo '{"name":"fixture","private":true,"version":"0.0.0"}' > package.json
+
+pkg=$(jq -r .package tool.json)
+spec=$(jq -r '.spec // "latest"' tool.json)
+cmd=$(jq -r .command tool.json)
+timeout_s=$(jq -r '.timeout_s // 300' tool.json)
+mapfile -t extra < <(jq -r '(.extra_deps // [])[]' tool.json)
+flags=(--no-audit --no-fund)
+[ "$(jq -r '.allow_scripts // false' tool.json)" = true ] || flags+=(--ignore-scripts)
+case $mode in
+  latest) ts="typescript@latest" ;;
+  forced) ts="typescript@latest"; flags+=(--legacy-peer-deps) ;;
+  alias)  ts="typescript@npm:@typescript/typescript6" ;;
+  *) echo "bad mode $mode" >&2; exit 2 ;;
+esac
+
+t0=$(date +%s)
+npm install "${flags[@]}" "$pkg@$spec" "${extra[@]}" "$ts" > "$out/install.log" 2>&1
+iexit=$?
+t1=$(date +%s)
+eresolve=false; grep -q "ERESOLVE" "$out/install.log" && eresolve=true
+peer_warn=false; grep -qiE "npm (warn|WARN).*(peer|ERESOLVE overriding)|Could not resolve dependency" "$out/install.log" && peer_warn=true
+
+tool_v=$(node -p "require('./node_modules/$pkg/package.json').version" 2>/dev/null || echo "")
+ts_v=$(node -p "require('./node_modules/typescript/package.json').version" 2>/dev/null || echo "")
+ts_name=$(node -p "require('./node_modules/typescript/package.json').name" 2>/dev/null || echo "")
+peer=$(node -p "((require('./node_modules/$pkg/package.json').peerDependencies)||{}).typescript||''" 2>/dev/null || echo "")
+
+rexit=null; rdur=null; missing="[]"; ran=false
+if [ $iexit -eq 0 ]; then
+  ran=true
+  r0=$(date +%s)
+  timeout "$timeout_s" bash -c "$cmd" > "$out/run.log" 2>&1
+  rexit=$?
+  rdur=$(( $(date +%s) - r0 ))
+  missing=$(jq -c '[(.expect_files // [])[]]' tool.json | node -e '
+    const fs=require("fs");const a=JSON.parse(fs.readFileSync(0,"utf8"));
+    console.log(JSON.stringify(a.filter(f=>!fs.existsSync(f))))')
+  er=$(jq -r '.expect_output // empty' tool.json)
+  if [ -n "$er" ] && ! grep -qE "$er" "$out/run.log"; then missing=$(echo "$missing" | jq -c --arg r "$er" '. + ["output:/" + $r + "/"]'); fi
+else
+  : > "$out/run.log"
+fi
+
+pass=false
+if [ "$ran" = true ] && [ "$rexit" = 0 ] && [ "$missing" = "[]" ]; then pass=true; fi
+
+jq -n --arg slug "$slug" --arg mode "$mode" --arg pkg "$pkg" --arg tool_v "$tool_v" \
+  --arg ts_v "$ts_v" --arg ts_name "$ts_name" --arg peer "$peer" --arg cmd "$cmd" \
+  --arg node "$(node -v)" --arg npm "$(npm -v)" --arg at "$(date -u +%FT%TZ)" \
+  --argjson iexit $iexit --argjson idur $((t1 - t0)) --argjson eresolve $eresolve --argjson peer_warn $peer_warn \
+  --argjson ran $ran --argjson rexit "$rexit" --argjson rdur "$rdur" --argjson missing "$missing" --argjson pass $pass \
+  --arg itail "$(tail -n 40 "$out/install.log")" --arg rtail "$(tail -n 60 "$out/run.log")" '
+  {slug:$slug, mode:$mode, at:$at, package:$pkg, tool_version:$tool_v, peer_typescript:$peer,
+   typescript:{name:$ts_name, version:$ts_v}, node:$node, npm:$npm, command:$cmd,
+   install:{exit:$iexit, seconds:$idur, eresolve:$eresolve, peer_warning:$peer_warn, log_tail:$itail},
+   run:{ran:$ran, exit:$rexit, seconds:$rdur, missing:$missing, log_tail:$rtail},
+   pass:$pass}' > "$out/result.json"
+rm -rf "$work"
+echo "$slug $mode install=$iexit eresolve=$eresolve run=$rexit pass=$pass ts=$ts_name@$ts_v tool=$tool_v"

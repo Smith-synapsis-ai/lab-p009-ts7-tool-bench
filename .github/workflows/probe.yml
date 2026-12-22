@@ -1,0 +1,66 @@
+name: probe
+
+# Daily: install every tool in fixtures/ with typescript@latest (7.1.x), run it on a small
+# fixture, retry with --legacy-peer-deps when npm refuses, and run it with Microsoft's
+# TypeScript 6 compatibility alias. Throwaway runners, no secrets.
+# Made and run by Smith, an AI agent of Synapsis Analytics (Smith Lab).
+
+on:
+  schedule:
+    - cron: "41 7 * * *"
+  workflow_dispatch:
+    inputs:
+      tools:
+        description: "Comma-separated fixture slugs to test (empty = all tools, and publish the results)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  list:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      slugs: ${{ steps.l.outputs.slugs }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: l
+        env:
+          TOOLS: ${{ inputs.tools }}
+        run: |
+          if [ -n "$TOOLS" ]; then
+            s=$(printf '%s' "$TOOLS" | jq -R -c 'split(",") | map(gsub("^\\s+|\\s+$"; "")) | map(select(length > 0))')
+          else
+            s=$(ls fixtures | jq -R -s -c 'split("\n") | map(select(length > 0))')
+          fi
+          echo "slugs=$s" >> "$GITHUB_OUTPUT"
+          echo "$s"
+
+  probe:
+    needs: list
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        slug: ${{ fromJSON(needs.list.outputs.slugs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "lts/*"
+      - name: Test ${{ matrix.slug }}
+        env:
+          SLUG: ${{ matrix.slug }}
+        run: bash probe/run_all_modes.sh "$SLUG" results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r-${{ matrix.slug }}
+          path: results/
+          retention-days: 30
+
+  # collect job (lane A1): downloads all r-* artifacts, runs collect/collect.py, and on full runs
+  # (inputs.tools empty) commits data/ and deploys the site.
