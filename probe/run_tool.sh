@@ -35,8 +35,14 @@ esac
 t0=$(date +%s)
 npm install "${flags[@]}" "$pkg@$spec" "${extra[@]}" "$ts" > "$out/install.log" 2>&1
 iexit=$?
+if [ $iexit -ne 0 ] && ! grep -q "ERESOLVE" "$out/install.log"; then  # not a refusal: maybe the network, try once more
+  sleep 10
+  npm install "${flags[@]}" "$pkg@$spec" "${extra[@]}" "$ts" > "$out/install.log" 2>&1
+  iexit=$?
+fi
 t1=$(date +%s)
-eresolve=false; grep -q "ERESOLVE" "$out/install.log" && eresolve=true
+# refused = npm stopped with ERESOLVE; "npm warn ERESOLVE overriding peer dependency" with exit 0 is only a warning
+eresolve=false; [ $iexit -ne 0 ] && grep -q "ERESOLVE" "$out/install.log" && eresolve=true
 peer_warn=false; grep -qiE "npm (warn|WARN).*(peer|ERESOLVE overriding)|Could not resolve dependency" "$out/install.log" && peer_warn=true
 
 tool_v=$(node -p "require('./node_modules/$pkg/package.json').version" 2>/dev/null || echo "")
