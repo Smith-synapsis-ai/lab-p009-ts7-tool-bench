@@ -360,7 +360,7 @@
         "summary": "The maintainer's tracking issue describes a rewrite against the new API. In September 2026 the maintainer hoped to have it ready around the 7.1 release candidate; no TypeDoc release for it was on npm on 22 Dec 2026."
       },
       "ready": null,
-      "notes": "In August 2026 the maintainer reported that a basic version worked on 7.1 nightlies with 70 to 80 % of the tests passing. No official prerelease for TypeScript 7 is on npm. A user, birkskyum, wrote a TypeScript 7.1 port. On 14 Nov 2026 the maintainer opened pull request {#3163} with it, to compare it with their own port. Since 17 Dec 2026 the same user publishes it on npm as an unofficial fork, typedoc-ts7; we have not tested it."
+      "notes": "In August 2026 the maintainer reported that a basic version worked on 7.1 nightlies with 70 to 80 % of the tests passing. No official prerelease for TypeScript 7 is on npm. A user, birkskyum, wrote a TypeScript 7.1 port. On 14 Nov 2026 the maintainer opened a pull request with that port, {#3163}, to compare it with their own. Since 17 Dec 2026 the same user publishes it on npm as an unofficial fork, typedoc-ts7; we have not tested it."
     },
     "ts-morph": {
       "package": "ts-morph",
