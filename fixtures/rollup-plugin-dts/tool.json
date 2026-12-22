@@ -11,5 +11,11 @@
   "expect_in_files": {
     "dist/index.d.ts": "doubled: number"
   },
+  "ts7_route": {
+    "extra_deps": [
+      "@typescript/typescript6"
+    ],
+    "note": "On TypeScript 7 this tool falls back to the TypeScript 6 API when @typescript/typescript6 is installed next to typescript."
+  },
   "what_is_tested": "Bundles the types of two TypeScript files into one .d.ts with Rollup 4 and rollup-plugin-dts, including an inferred return type."
 }

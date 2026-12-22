@@ -13,13 +13,5 @@
   },
   "include": [
     "src/Bad.svelte"
-  ],
-  "contentMappers": [
-    {
-      "package": "@sveltejs/ts-content-mapper",
-      "include": [
-        "src/**/*"
-      ]
-    }
   ]
 }

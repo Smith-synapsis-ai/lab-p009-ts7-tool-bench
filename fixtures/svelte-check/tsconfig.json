@@ -13,13 +13,5 @@
   },
   "include": [
     "src/App.svelte"
-  ],
-  "contentMappers": [
-    {
-      "package": "@sveltejs/ts-content-mapper",
-      "include": [
-        "src/**/*"
-      ]
-    }
   ]
 }

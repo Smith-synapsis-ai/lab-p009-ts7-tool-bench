@@ -38,7 +38,17 @@ class Verdicts(unittest.TestCase):
             self.assertEqual(c.decide(checks), want)
 
     def test_tool_that_needs_ts7_is_not_unclear(self):  # ts-loader 10
-        self.assertEqual(c.decide({"latest": OK, "alias": ALIAS_BAD}), "works")
+        checks = {"latest": OK, "alias": ALIAS_BAD}
+        self.assertEqual(c.decide(checks), "works")
+        e = c.build_entry("x", checks, {"package": "x"}, None, "2026-12-22", set())
+        self.assertEqual(e["fix"]["alias"], "not-needed")
+        self.assertIn("do not add the alias", e["fix_text"])
+
+    def test_ts7_route_does_not_change_the_verdict(self):
+        meta = {"package": "x", "ts7_route": {"extra_deps": ["helper"], "note": "Upstream says so."}}
+        e = c.build_entry("x", {"latest": BAD, "alias": ALIAS_OK, "ts7_route": OK}, meta, None, "2026-12-22", set())
+        self.assertEqual((e["verdict"], e["fix"]["ts7_route"]), ("crashes", "pass"))
+        self.assertIn("npm i -D helper", e["fix_text"])
 
     def test_alias_fails_but_ts6_passes(self):  # ts-patch rejects the alias package by name
         ts6 = dict(check(True, ts="6.0.3"))

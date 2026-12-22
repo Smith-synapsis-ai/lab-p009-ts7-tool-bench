@@ -1,4 +1,5 @@
 name: probe
+run-name: probe ${{ inputs.tools || 'all tools' }}
 
 # Daily: install every tool in fixtures/ with typescript@latest (7.1.x), run it on a small
 # fixture, retry with --legacy-peer-deps when npm refuses, and run it with Microsoft's

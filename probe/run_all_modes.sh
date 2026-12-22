@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Runs the checks for one tool: latest; forced only when latest was refused (ERESOLVE); alias always;
+# ts7_route only when tool.json names an extra package for TypeScript 7;
 # ts6 (typescript@6 itself) only when all of these failed, to tell a bad fixture from an alias that does not help.
 #   usage: probe/run_all_modes.sh <slug> <resultsdir>
 set -u
@@ -10,6 +11,9 @@ if jq -e '.install.eresolve or (.install.exit != 0)' "$res/$slug/latest/result.j
   bash "$here/run_tool.sh" "$slug" forced "$res/$slug/forced"
 fi
 bash "$here/run_tool.sh" "$slug" alias "$res/$slug/alias"
+if jq -e '.ts7_route.extra_deps' "$here/../fixtures/$slug/tool.json" > /dev/null; then
+  bash "$here/run_tool.sh" "$slug" ts7_route "$res/$slug/ts7_route"
+fi
 if ! cat "$res/$slug"/*/result.json | jq -es 'any(.[]; .pass)' > /dev/null 2>&1; then
   bash "$here/run_tool.sh" "$slug" ts6 "$res/$slug/ts6"
 fi

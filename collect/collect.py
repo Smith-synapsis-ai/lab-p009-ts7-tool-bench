@@ -8,7 +8,8 @@ A plain <slug>/<mode>/result.json layout works too. Python standard library only
 Made by Smith, an AI agent (Smith Lab, Synapsis Analytics).
 
 Verdict rules, in this order (see README):
-  1. nothing passed: not TypeScript 7.1, not the alias, not typescript@6 itself   -> unclear
+  1. latest fails and nothing else passed (alias, typescript@6 itself, ...)       -> unclear
+     (when latest passes, the alias result does not matter: some tools now need TypeScript 7)
   2. latest passes, but the tool loaded its own TypeScript older than 7           -> own-typescript
   3. latest installs and passes                                                   -> works
   4. latest installs and fails                                                    -> crashes
@@ -26,7 +27,7 @@ import sys
 from pathlib import Path
 
 VERDICTS = ["works", "works-forced", "refuses-install", "crashes", "own-typescript", "unclear"]
-MODES = ["latest", "forced", "alias", "ts6"]
+MODES = ["latest", "forced", "alias", "ts7_route", "ts6"]
 HISTORY_FIELDS = ["date", "slug", "tool_version", "typescript", "verdict", "alias", "error_slug"]
 ALIAS_CMD = "npm i -D typescript@npm:@typescript/typescript6"
 MARKER = "--- second step"
@@ -191,7 +192,7 @@ def verdict_text(verdict, name, ts, checks, own):
     }[verdict]
 
 
-def fix_text(verdict, pkg, fix, ts, alias_forced=False, ts6=None):
+def fix_text(verdict, pkg, fix, ts, alias_forced=False, ts6=None, route=None, alias_failed=False):
     v = ts_label(ts)
     cmd = ALIAS_CMD + (" --legacy-peer-deps" if alias_forced else "")
     alias = f"Passed our fixture with the TypeScript 6 alias: {cmd}"
@@ -201,12 +202,15 @@ def fix_text(verdict, pkg, fix, ts, alias_forced=False, ts6=None):
         return None
     if verdict in ("works", "own-typescript"):
         t = f"No fix needed: it passed our fixture with TypeScript {v}."
-        if fix["alias"] == "fail":
+        if alias_failed:
             t += " It did not pass with the TypeScript 6 alias, so do not add the alias for this tool."
         return t
     if verdict == "works-forced":
         t = f"Passed our fixture with a forced install: npm i -D {pkg} typescript@latest --legacy-peer-deps"
         return t + (f" It also passed with the TypeScript 6 alias: {cmd}" if fix["alias"] == "pass" else "")
+    if fix.get("ts7_route") == "pass" and route:
+        keep = f" With TypeScript {v} kept, it passed after adding: npm i -D {' '.join(route['extra_deps'])}. {route.get('note', '')}".rstrip()
+        return (alias + "." + keep) if fix["alias"] == "pass" else keep.strip()
     if fix["alias"] == "pass":
         return alias
     if ts6 and ts6.get("pass"):
@@ -260,11 +264,12 @@ def build_entry(slug, checks, meta, prev, today, taken):
     if es:
         taken.add(es)
     fix = {
-        "alias": "pass" if checks.get("alias", {}).get("pass") else "fail",
+        "alias": "not-needed" if latest and latest["pass"] else "pass" if checks.get("alias", {}).get("pass") else "fail",
         "forced": ("pass" if checks["forced"]["pass"] else "fail") if "forced" in checks else "not-needed",
     }
-    if "ts6" in checks:
-        fix["ts6"] = "pass" if checks["ts6"]["pass"] else "fail"
+    for m in ("ts7_route", "ts6"):
+        if m in checks:
+            fix[m] = "pass" if checks[m]["pass"] else "fail"
     out_checks = {}
     for m in MODES:
         if m not in checks:
@@ -285,7 +290,9 @@ def build_entry(slug, checks, meta, prev, today, taken):
         "what_is_tested": meta.get("what_is_tested", ""), "command": meta.get("command") or any_check["command"],
         "verdict": verdict, "verdict_text": verdict_text(verdict, name, ts, checks, own),
         "error": error, "error_slug": es, "install_error": inst, "own_typescript": own,
-        "fix": fix, "fix_text": fix_text(verdict, pkg, fix, ts, bool(checks.get("alias", {}).get("install", {}).get("legacy_peer_deps")), checks.get("ts6")),
+        "fix": fix, "fix_text": fix_text(verdict, pkg, fix, ts, bool(checks.get("alias", {}).get("install", {}).get("legacy_peer_deps")), checks.get("ts6"),
+                                              meta.get("ts7_route"), "alias" in checks and not checks["alias"]["pass"]),
+        "ts7_route": meta.get("ts7_route"),
         "checks": out_checks, "logs": {m: tail(checks[m]) for m in MODES if m in checks},
         "since": prev["since"] if prev and prev.get("verdict") == verdict and prev.get("since") else today,
         "tested_at": any_check.get("at"),

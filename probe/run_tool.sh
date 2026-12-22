@@ -4,6 +4,8 @@
 #   mode:  latest  typescript@latest (7.1.x), plain npm install
 #          forced  typescript@latest with --legacy-peer-deps (only meaningful when latest was refused)
 #          alias   typescript@npm:@typescript/typescript6 (Microsoft's TypeScript 6 compatibility package)
+#          ts7_route  typescript@latest plus the optional tool.json field "ts7_route" ({"extra_deps": [...], "note": "..."}):
+#                  the extra package upstream asks for on TypeScript 7; files in fixtures/<slug>/ts7_route/ replace the plain ones
 #          ts6     typescript@6 itself (control: only when every other check failed)
 # Copies fixtures/<slug>/ to a fresh temp dir, installs the tool + its extra deps + the TypeScript,
 # runs fixtures/<slug>/tool.json "command", and writes <outdir>/result.json, install.log, run.log.
@@ -30,9 +32,14 @@ case $mode in
   latest) ts="typescript@latest" ;;
   forced) ts="typescript@latest"; flags+=(--legacy-peer-deps) ;;
   alias)  ts="typescript@npm:@typescript/typescript6" ;;
+  ts7_route)
+    ts="typescript@latest"
+    mapfile -t more < <(jq -r '(.ts7_route.extra_deps // [])[]' tool.json); extra+=("${more[@]}")
+    [ -d ts7_route ] && cp -R ts7_route/. ./ ;;
   ts6)    ts="typescript@6" ;;
   *) echo "bad mode $mode" >&2; exit 2 ;;
 esac
+rm -rf ts7_route  # only that mode uses it, and it is copied by now
 
 t0=$(date +%s)
 npm install "${flags[@]}" "$pkg@$spec" "${extra[@]}" "$ts" > "$out/install.log" 2>&1
@@ -46,7 +53,7 @@ t1=$(date +%s)
 # refused = npm stopped with ERESOLVE; "npm warn ERESOLVE overriding peer dependency" with exit 0 is only a warning
 eresolve=false; [ $iexit -ne 0 ] && grep -q "ERESOLVE" "$out/install.log" && eresolve=true
 legacy=false; [ "$mode" = forced ] && legacy=true
-if { [ "$mode" = alias ] || [ "$mode" = ts6 ]; } && [ $eresolve = true ]; then  # the peer range excludes TypeScript 6 too (madge): force it
+if { [ "$mode" = alias ] || [ "$mode" = ts6 ] || [ "$mode" = ts7_route ]; } && [ $eresolve = true ]; then  # the peer range excludes this TypeScript too (madge and 6): force it
   legacy=true
   npm install "${flags[@]}" --legacy-peer-deps "$pkg@$spec" "${extra[@]}" "$ts" >> "$out/install.log" 2>&1
   iexit=$?

@@ -11,5 +11,11 @@
   "expect_in_files": {
     "dist/answer.d.ts": "doubled: number"
   },
+  "ts7_route": {
+    "extra_deps": [
+      "@typescript/typescript6"
+    ],
+    "note": "On TypeScript 7 this tool falls back to the TypeScript 6 API when @typescript/typescript6 is installed next to typescript."
+  },
   "what_is_tested": "Builds a two-file TypeScript library with Vite and vite-plugin-dts and checks the emitted .d.ts files, including an inferred return type."
 }
