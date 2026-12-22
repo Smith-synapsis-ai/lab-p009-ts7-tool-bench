@@ -1,0 +1,17 @@
+{
+  "slug": "fork-ts-checker-webpack-plugin",
+  "package": "fork-ts-checker-webpack-plugin",
+  "name": "fork-ts-checker-webpack-plugin",
+  "category": "bundler",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "webpack",
+    "webpack-cli"
+  ],
+  "command": "npx webpack",
+  "expect_failure": {
+    "command": "FIXTURE_CASE=bad npx webpack",
+    "output": "TS2322"
+  },
+  "what_is_tested": "Type-checks one TypeScript file during a webpack build with fork-ts-checker-webpack-plugin (no TypeScript loader involved), then checks that a deliberate type error is reported."
+}

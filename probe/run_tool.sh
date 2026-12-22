@@ -55,10 +55,32 @@ if [ $iexit -eq 0 ]; then
     const fs=require("fs");const a=JSON.parse(fs.readFileSync(0,"utf8"));
     console.log(JSON.stringify(a.filter(f=>!fs.existsSync(f))))')
   er=$(jq -r '.expect_output // empty' tool.json)
+  # optional "expect_in_files": {"path": "ERE", ...}: each file must exist and match
+  while IFS=$'\t' read -r f re; do
+    [ -n "$f" ] || continue
+    { echo; echo "--- $f"; cat "$f"; } >> "$out/run.log" 2>&1
+    grep -qE -- "$re" "$f" 2>/dev/null || missing=$(echo "$missing" | jq -c --arg r "$f:/$re/" '. + [$r]')
+  done < <(jq -r '(.expect_in_files // {}) | to_entries[] | .key + "\t" + .value' tool.json)
   if [ -n "$er" ] && ! grep -qE "$er" "$out/run.log"; then missing=$(echo "$missing" | jq -c --arg r "$er" '. + ["output:/" + $r + "/"]'); fi
+  # optional "expect_failure": {"command": "...", "output": "ERE"}: a second command, run only when the
+  # first one succeeded, on a file with a deliberate mistake. It must exit non-zero and report the mistake;
+  # a checker that silently checks nothing fails here.
+  neg=$(jq -r '.expect_failure.command // empty' tool.json)
+  if [ -n "$neg" ] && [ $rexit -eq 0 ] && [ "$missing" = "[]" ]; then
+    nre=$(jq -r '.expect_failure.output' tool.json)
+    timeout "$timeout_s" bash -c "$neg" > "$out/neg.log" 2>&1
+    nexit=$?
+    { echo; echo "--- second step, a deliberate mistake that must be reported: $neg"; cat "$out/neg.log"; echo "--- exit $nexit"; } >> "$out/run.log"
+    if [ $nexit -eq 0 ] || ! grep -qE -- "$nre" "$out/neg.log"; then missing=$(echo "$missing" | jq -c --arg r "deliberate-error:/$nre/" '. + [$r]'); fi
+    rm -f "$out/neg.log"
+  fi
 else
   : > "$out/run.log"
 fi
+
+# Which TypeScript does the tool itself load? (root copy, its own nested copy, or one bundled in its files)
+own_ts='{}'; [ $iexit -eq 0 ] && own_ts=$(node "$root/probe/own_typescript.js" "$pkg" 2>/dev/null || echo '{}')
+[ -n "$own_ts" ] || own_ts='{}'
 
 pass=false
 if [ "$ran" = true ] && [ "$rexit" = 0 ] && [ "$missing" = "[]" ]; then pass=true; fi
@@ -67,10 +89,10 @@ jq -n --arg slug "$slug" --arg mode "$mode" --arg pkg "$pkg" --arg tool_v "$tool
   --arg ts_v "$ts_v" --arg ts_name "$ts_name" --arg peer "$peer" --arg cmd "$cmd" \
   --arg node "$(node -v)" --arg npm "$(npm -v)" --arg at "$(date -u +%FT%TZ)" \
   --argjson iexit $iexit --argjson idur $((t1 - t0)) --argjson eresolve $eresolve --argjson peer_warn $peer_warn \
-  --argjson ran $ran --argjson rexit "$rexit" --argjson rdur "$rdur" --argjson missing "$missing" --argjson pass $pass \
+  --argjson ran $ran --argjson rexit "$rexit" --argjson rdur "$rdur" --argjson missing "$missing" --argjson pass $pass --argjson own_ts "$own_ts" \
   --arg itail "$(tail -n 40 "$out/install.log")" --arg rtail "$(tail -n 60 "$out/run.log")" '
   {slug:$slug, mode:$mode, at:$at, package:$pkg, tool_version:$tool_v, peer_typescript:$peer,
-   typescript:{name:$ts_name, version:$ts_v}, node:$node, npm:$npm, command:$cmd,
+   typescript:{name:$ts_name, version:$ts_v}, tool_typescript:$own_ts, node:$node, npm:$npm, command:$cmd,
    install:{exit:$iexit, seconds:$idur, eresolve:$eresolve, peer_warning:$peer_warn, log_tail:$itail},
    run:{ran:$ran, exit:$rexit, seconds:$rdur, missing:$missing, log_tail:$rtail},
    pass:$pass}' > "$out/result.json"

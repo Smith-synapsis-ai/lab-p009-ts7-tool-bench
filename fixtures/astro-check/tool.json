@@ -1,0 +1,16 @@
+{
+  "slug": "astro-check",
+  "package": "@astrojs/check",
+  "name": "@astrojs/check",
+  "category": "framework",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "astro"
+  ],
+  "command": "npx astro check --root good",
+  "expect_failure": {
+    "command": "npx astro check --root bad",
+    "output": "ts\\(2322\\)|TS2322"
+  },
+  "what_is_tested": "Type-checks one Astro page with the `astro check` command, then checks that a deliberate type error in a second page is reported."
+}

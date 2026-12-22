@@ -1,0 +1,13 @@
+{
+  "slug": "api-extractor",
+  "package": "@microsoft/api-extractor",
+  "name": "@microsoft/api-extractor",
+  "category": "dts",
+  "uses_ts_api": true,
+  "extra_deps": [],
+  "command": "npx tsc -p . && npx api-extractor run --local",
+  "expect_in_files": {
+    "dist/bundle.d.ts": "doubled: number"
+  },
+  "what_is_tested": "Emits .d.ts files with the installed TypeScript's tsc, then rolls them up into one .d.ts with API Extractor."
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "vite-plugin-dts",
+  "package": "vite-plugin-dts",
+  "name": "vite-plugin-dts",
+  "category": "dts",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "vite"
+  ],
+  "command": "npx vite build",
+  "expect_in_files": {
+    "dist/answer.d.ts": "doubled: number"
+  },
+  "what_is_tested": "Builds a two-file TypeScript library with Vite and vite-plugin-dts and checks the emitted .d.ts files, including an inferred return type."
+}

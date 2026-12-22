@@ -1,0 +1,16 @@
+{
+  "slug": "typescript-eslint",
+  "package": "typescript-eslint",
+  "name": "typescript-eslint",
+  "category": "linter",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "eslint"
+  ],
+  "command": "npx eslint src/index.ts",
+  "expect_failure": {
+    "command": "npx eslint src/bad.ts",
+    "output": "no-floating-promises"
+  },
+  "what_is_tested": "Lints one TypeScript file with ESLint and the recommendedTypeChecked rules, then checks that a rule that needs type information (no-floating-promises) reports a deliberate mistake."
+}

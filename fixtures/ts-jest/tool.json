@@ -1,0 +1,14 @@
+{
+  "slug": "ts-jest",
+  "package": "ts-jest",
+  "name": "ts-jest",
+  "category": "test",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "jest",
+    "@types/jest"
+  ],
+  "command": "npx jest --ci",
+  "expect_output": "Tests: +1 passed",
+  "what_is_tested": "Runs one Jest test written in TypeScript through the ts-jest preset, with type checking on."
+}

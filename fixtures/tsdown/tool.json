@@ -1,0 +1,13 @@
+{
+  "slug": "tsdown",
+  "package": "tsdown",
+  "name": "tsdown",
+  "category": "bundler",
+  "uses_ts_api": true,
+  "extra_deps": [],
+  "command": "npx tsdown src/index.ts --format esm --dts",
+  "expect_in_files": {
+    "dist/index.d.ts": "doubled: number"
+  },
+  "what_is_tested": "Bundles two TypeScript files with tsdown and the --dts option, and checks the bundled .d.ts, including an inferred return type (so the type checker is needed)."
+}

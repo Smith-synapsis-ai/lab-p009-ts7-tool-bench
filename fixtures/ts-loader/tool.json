@@ -1,0 +1,17 @@
+{
+  "slug": "ts-loader",
+  "package": "ts-loader",
+  "name": "ts-loader",
+  "category": "bundler",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "webpack",
+    "webpack-cli"
+  ],
+  "command": "npx webpack && grep -q fixture-ok dist/main.js",
+  "expect_failure": {
+    "command": "FIXTURE_CASE=bad npx webpack",
+    "output": "TS2322"
+  },
+  "what_is_tested": "Bundles two TypeScript files with webpack and ts-loader (type checking on), then checks that a deliberate type error is reported."
+}

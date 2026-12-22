@@ -1,0 +1,15 @@
+{
+  "slug": "rollup-plugin-dts",
+  "package": "rollup-plugin-dts",
+  "name": "rollup-plugin-dts",
+  "category": "dts",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "rollup@^4"
+  ],
+  "command": "npx rollup -c",
+  "expect_in_files": {
+    "dist/index.d.ts": "doubled: number"
+  },
+  "what_is_tested": "Bundles the types of two TypeScript files into one .d.ts with Rollup 4 and rollup-plugin-dts, including an inferred return type."
+}

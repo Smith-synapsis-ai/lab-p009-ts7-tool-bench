@@ -1,0 +1,13 @@
+{
+  "slug": "dts-bundle-generator",
+  "package": "dts-bundle-generator",
+  "name": "dts-bundle-generator",
+  "category": "dts",
+  "uses_ts_api": true,
+  "extra_deps": [],
+  "command": "npx dts-bundle-generator -o dist/bundle.d.ts src/index.ts",
+  "expect_in_files": {
+    "dist/bundle.d.ts": "doubled: number"
+  },
+  "what_is_tested": "Bundles the types of two TypeScript files into one .d.ts with dts-bundle-generator, including an inferred return type."
+}

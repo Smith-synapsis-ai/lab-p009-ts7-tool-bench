@@ -1,0 +1,16 @@
+{
+  "slug": "vue-tsc",
+  "package": "vue-tsc",
+  "name": "vue-tsc",
+  "category": "framework",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "vue"
+  ],
+  "command": "npx vue-tsc -p tsconfig.json",
+  "expect_failure": {
+    "command": "npx vue-tsc -p tsconfig.bad.json",
+    "output": "TS2322"
+  },
+  "what_is_tested": "Type-checks one Vue single-file component (script setup in TypeScript, typed props, template), then checks that a deliberate type error in a second component is reported."
+}

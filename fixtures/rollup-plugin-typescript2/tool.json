@@ -1,0 +1,19 @@
+{
+  "slug": "rollup-plugin-typescript2",
+  "package": "rollup-plugin-typescript2",
+  "name": "rollup-plugin-typescript2",
+  "category": "bundler",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "rollup"
+  ],
+  "command": "npx rollup -c",
+  "expect_files": [
+    "dist/index.js",
+    "dist/index.d.ts"
+  ],
+  "expect_in_files": {
+    "dist/answer.d.ts": "doubled: number"
+  },
+  "what_is_tested": "Bundles two TypeScript files with Rollup and rollup-plugin-typescript2 and checks the emitted .d.ts files, including an inferred return type."
+}

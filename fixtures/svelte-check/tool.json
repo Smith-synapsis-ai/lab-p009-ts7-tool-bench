@@ -1,0 +1,17 @@
+{
+  "slug": "svelte-check",
+  "package": "svelte-check",
+  "name": "svelte-check",
+  "category": "framework",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "svelte",
+    "@sveltejs/ts-content-mapper"
+  ],
+  "command": "npx svelte-check --tsconfig ./tsconfig.json",
+  "expect_failure": {
+    "command": "npx svelte-check --tsconfig ./tsconfig.bad.json",
+    "output": "not assignable to type"
+  },
+  "what_is_tested": "Type-checks one Svelte 5 component with svelte-check, set up as its README asks for TypeScript 7.1 (@sveltejs/ts-content-mapper installed and listed in tsconfig.json), then checks that a deliberate type error in a second component is reported."
+}

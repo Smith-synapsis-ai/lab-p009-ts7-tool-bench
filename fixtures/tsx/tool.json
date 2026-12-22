@@ -1,0 +1,11 @@
+{
+  "slug": "tsx",
+  "package": "tsx",
+  "name": "tsx",
+  "category": "runner",
+  "uses_ts_api": false,
+  "extra_deps": [],
+  "command": "npx tsx src/index.ts",
+  "expect_output": "fixture-ok 42 points",
+  "what_is_tested": "Runs one TypeScript file (with an import, an interface and an enum) with tsx. tsx only strips types; it does not type-check."
+}
