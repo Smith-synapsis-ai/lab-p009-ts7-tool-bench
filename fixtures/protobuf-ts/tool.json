@@ -1,0 +1,17 @@
+{
+  "slug": "protobuf-ts",
+  "package": "@protobuf-ts/plugin",
+  "name": "protobuf-ts",
+  "category": "codegen",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "@protobuf-ts/protoc"
+  ],
+  "command": "mkdir -p gen && npx protoc --ts_out gen --proto_path proto proto/person.proto && echo fixture-ok",
+  "expect_output": "fixture-ok",
+  "expect_in_files": {
+    "gen/person.ts": "emails: string\\[\\]"
+  },
+  "what_is_tested": "Generates TypeScript from a .proto file with one message, with protoc from @protobuf-ts/protoc, and checks a generated field type.",
+  "notes": "@protobuf-ts/plugin depends on its own typescript 3.9 and does not load the project's typescript package."
+}

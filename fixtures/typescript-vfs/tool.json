@@ -1,0 +1,11 @@
+{
+  "slug": "typescript-vfs",
+  "package": "@typescript/vfs",
+  "name": "@typescript/vfs",
+  "category": "analysis",
+  "uses_ts_api": true,
+  "command": "node check.mjs",
+  "expect_output": "fixture-ok TS2322",
+  "what_is_tested": "Creates a virtual TypeScript environment in memory with one file and checks that its language service reports a deliberate type error and nothing else.",
+  "notes": "The fixture passes the folder of the lib.*.d.ts files itself, because Microsoft's alias package keeps them in its dependency @typescript/old, where createDefaultMapFromNodeModules does not look."
+}

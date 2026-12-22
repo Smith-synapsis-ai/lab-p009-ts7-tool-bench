@@ -1,0 +1,18 @@
+{
+  "slug": "typescript-transform-paths",
+  "package": "typescript-transform-paths",
+  "name": "typescript-transform-paths",
+  "category": "transform",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "ts-patch"
+  ],
+  "command": "npx ts-patch install && npx tspc -p tsconfig.json && ! grep -q '@lib' dist/index.js dist/index.d.ts && node dist/index.js",
+  "expect_files": [
+    "dist/index.js",
+    "dist/index.d.ts"
+  ],
+  "expect_output": "fixture-ok 42",
+  "what_is_tested": "Compiles a two-file project that uses a tsconfig paths alias with ts-patch (the route in the tool's README), checks that the alias is gone from the .js and .d.ts output, and runs it.",
+  "notes": "The transformer runs inside a TypeScript compiler patched by ts-patch, so ts-patch has to work first. On TypeScript 7.1 and with the alias, ts-patch itself stopped before the transformer was loaded."
+}
