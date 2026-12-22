@@ -378,7 +378,7 @@
         "dist_tags": {}
       },
       "ts7_ready_release": null,
-      "notes": "The crash report was closed in July 2026 without a code change. The peer range (>=2.4.0) is open-ended, so npm does not warn."
+      "notes": "The crash report was closed in July 2026 without a code change. The peer range (>=2.4.0) is open-ended, so its own range does not stop the install."
     },
     "rollup-plugin-typescript": {
       "repo": "rollup/plugins",
@@ -415,7 +415,7 @@
         "dist_tags": {}
       },
       "ts7_ready_release": null,
-      "notes": "No maintainer answer on TypeScript 7 was found in the issue. The peer range (>=3.7.0) is open-ended, so npm does not warn."
+      "notes": "No maintainer answer on TypeScript 7 was found in the issue. The peer range (>=3.7.0) is open-ended, so its own range does not stop the install."
     },
     "rollup-plugin-dts": {
       "repo": "Swatinem/rollup-plugin-dts",
@@ -539,7 +539,7 @@
         "dist_tags": {}
       },
       "ts7_ready_release": null,
-      "notes": "A pull request that added TypeScript 7 declaration builds (#1409) was closed without merging. The peer range (>=4.5.0) is open-ended, so npm does not warn.",
+      "notes": "A pull request that added TypeScript 7 declaration builds (#1409) was closed without merging. The peer range (>=4.5.0) is open-ended, so its own range does not stop the install.",
       "related_package": {
         "package": "tsdown",
         "tag": "latest",
@@ -868,7 +868,7 @@
         }
       },
       "ts7_ready_release": null,
-      "notes": "vue-tsc is due to be replaced rather than ported. The original request (#5381) was closed in July 2026, before the 7.1 work was published. The peer range (>=5.0.0) is open-ended, so npm does not warn.",
+      "notes": "vue-tsc is due to be replaced rather than ported. The original request (#5381) was closed in July 2026, before the 7.1 work was published. The peer range (>=5.0.0) is open-ended, so its own range does not stop the install.",
       "related_package": {
         "package": "@vue/content-mapper",
         "tag": "alpha",
@@ -1824,7 +1824,7 @@
         }
       },
       "ts7_ready_release": null,
-      "notes": "No maintainer answer was found; a user comment recommends Microsoft's side-by-side setup with TypeScript 6. The peer range (>= 4.3.x) is open-ended, so npm does not warn."
+      "notes": "No maintainer answer was found; a user comment recommends Microsoft's side-by-side setup with TypeScript 6. The peer range (>= 4.3.x) is open-ended, so its own range does not stop the install."
     },
     "typia": {
       "repo": "samchon/typia",

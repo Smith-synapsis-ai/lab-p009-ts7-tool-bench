@@ -103,7 +103,7 @@
         "summary": "A collaborator pointed to Microsoft's instructions for aliasing TypeScript 6 as the API and to the new API planned for 7.1."
       },
       "ready": null,
-      "notes": "The crash report was closed in July 2026 without a code change. The peer range (>=2.4.0) is open-ended, so npm does not warn."
+      "notes": "The crash report was closed in July 2026 without a code change. The peer range (>=2.4.0) is open-ended, so its own range does not stop the install."
     },
     "rollup-plugin-typescript": {
       "package": "@rollup/plugin-typescript",
@@ -114,7 +114,7 @@
       ],
       "official_guidance": null,
       "ready": null,
-      "notes": "No maintainer answer on TypeScript 7 was found in the issue. The peer range (>=3.7.0) is open-ended, so npm does not warn."
+      "notes": "No maintainer answer on TypeScript 7 was found in the issue. The peer range (>=3.7.0) is open-ended, so its own range does not stop the install."
     },
     "rollup-plugin-dts": {
       "package": "rollup-plugin-dts",
@@ -150,7 +150,7 @@
         "summary": "A collaborator wrote that tsup will not support TypeScript 7 and suggested moving to tsdown."
       },
       "ready": null,
-      "notes": "A pull request that added TypeScript 7 declaration builds (#1409) was closed without merging. The peer range (>=4.5.0) is open-ended, so npm does not warn.",
+      "notes": "A pull request that added TypeScript 7 declaration builds (#1409) was closed without merging. The peer range (>=4.5.0) is open-ended, so its own range does not stop the install.",
       "related": {
         "package": "tsdown",
         "tag": "latest",
@@ -239,7 +239,7 @@
         "summary": "With TypeScript 7.1, the alpha of Vue Language Tools 4 lets tsc check .vue files through @vue/content-mapper instead of vue-tsc; on TypeScript 5 or 6, stay on version 3."
       },
       "ready": null,
-      "notes": "vue-tsc is due to be replaced rather than ported. The original request (#5381) was closed in July 2026, before the 7.1 work was published. The peer range (>=5.0.0) is open-ended, so npm does not warn.",
+      "notes": "vue-tsc is due to be replaced rather than ported. The original request (#5381) was closed in July 2026, before the 7.1 work was published. The peer range (>=5.0.0) is open-ended, so its own range does not stop the install.",
       "related": {
         "package": "@vue/content-mapper",
         "tag": "alpha",
@@ -423,7 +423,7 @@
       "other_issues": [],
       "official_guidance": null,
       "ready": null,
-      "notes": "No maintainer answer was found; a user comment recommends Microsoft's side-by-side setup with TypeScript 6. The peer range (>= 4.3.x) is open-ended, so npm does not warn."
+      "notes": "No maintainer answer was found; a user comment recommends Microsoft's side-by-side setup with TypeScript 6. The peer range (>= 4.3.x) is open-ended, so its own range does not stop the install."
     },
     "typia": {
       "package": "typia",
