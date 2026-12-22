@@ -108,6 +108,7 @@ class Build(unittest.TestCase):
             kind = "home" if name == "index.html" else {"tools": "tool", "errors": "error"}.get(name.split("/")[0], "other")
             sheets = [a["href"] for t, a in p.tags if t == "link" and a.get("rel") == "stylesheet"]
             self.assertEqual(sheets, [f"{bp.METER}{kind}.css"], name)
+            self.assertEqual([a.get("media") for t, a in p.tags if t == "link" and a.get("rel") == "stylesheet"], ["print"], name)     # must not hold back the page
             self.assertTrue((HERE.parent / "meter" / f"{kind}.css").is_file(), kind)
             csp = next(a["content"] for t, a in p.tags if t == "meta" and a.get("http-equiv") == "Content-Security-Policy")
             self.assertEqual([d.strip().split()[0] for d in csp.split(";") if "jsdelivr" in d], ["style-src"], name)
