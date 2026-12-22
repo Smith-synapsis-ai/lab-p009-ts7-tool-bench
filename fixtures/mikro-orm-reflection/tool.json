@@ -7,7 +7,8 @@
   "extra_deps": [
     "@mikro-orm/core",
     "@mikro-orm/decorators",
-    "@mikro-orm/postgresql"
+    "@mikro-orm/postgresql",
+    "reflect-metadata"
   ],
   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T -p tsconfig.json && node check.mjs",
   "expect_output": "fixture-ok name:string bio:optional tags:array",
