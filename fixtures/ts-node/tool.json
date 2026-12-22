@@ -1,6 +1,8 @@
 {
   "slug": "ts-node",
   "package": "ts-node",
+  "next_spec": "11.0.0-beta.1",
+  "next_tag": "beta",
   "name": "ts-node",
   "category": "runner",
   "uses_ts_api": true,

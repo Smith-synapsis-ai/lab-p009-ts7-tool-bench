@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Turns the raw probe results into data/matrix.json, history.csv, changes.json and raw/latest/.
+"""Turns the raw probe results into data/matrix.json, history.csv, changes.json, errors.json and raw/latest/,
+and rewrites the matrix block in README.md.
 
-  usage: collect.py <resultsdir> [--data data] [--fixtures fixtures] [--run-url URL] [--now ISO]
+  usage: collect.py <resultsdir> [--data data] [--fixtures fixtures] [--readme README.md] [--run-url URL] [--now ISO]
 
 <resultsdir> is what `gh run download` gives: r-<slug>/<slug>/<mode>/result.json (+ install.log, run.log).
 A plain <slug>/<mode>/result.json layout works too. Python standard library only.
@@ -15,6 +16,7 @@ Verdict rules, in this order (see README):
   4. latest installs and fails                                                    -> crashes
   5. latest refused by npm, forced install passes                                 -> works-forced
   6. latest refused by npm, forced fails too                                      -> refuses-install
+The `next` check (a pre-release of the tool) never counts here: the verdict is about the normal release.
 """
 import argparse
 import csv
@@ -26,8 +28,12 @@ import shutil
 import sys
 from pathlib import Path
 
+import readme
+
 VERDICTS = ["works", "works-forced", "refuses-install", "crashes", "own-typescript", "unclear"]
-MODES = ["latest", "forced", "alias", "ts7_route", "ts6"]
+STABLE = ["latest", "forced", "alias", "ts7_route", "ts6"]  # checks of the normal release: only these decide the verdict
+MODES = STABLE + ["next"]
+CATEGORIES = ["linter", "test", "runner", "bundler", "dts", "framework", "docs", "codegen", "analysis", "transform", "types", "other"]
 HISTORY_FIELDS = ["date", "slug", "tool_version", "typescript", "verdict", "alias", "error_slug"]
 ALIAS_CMD = "npm i -D typescript@npm:@typescript/typescript6"
 MARKER = "--- second step"
@@ -140,7 +146,7 @@ def own_typescript(check):
 def decide(checks, uses_ts_api=True):
     """checks: {mode: result.json}. Returns the verdict."""
     latest, forced = checks.get("latest"), checks.get("forced")
-    if not latest or not any(c.get("pass") for c in checks.values()):  # no proof that the fixture itself is valid
+    if not latest or not any(c.get("pass") for m, c in checks.items() if m != "next"):  # no proof that the fixture itself is valid
         return "unclear"
     if not refused(latest):
         if not latest["pass"]:
@@ -221,6 +227,12 @@ def fix_text(verdict, pkg, fix, ts, alias_forced=False, ts6=None, route=None, al
     return "No fix we tested worked."
 
 
+def next_text(info, ts, passed):
+    """One sentence about the pre-release check. info: the `next` field of a tool."""
+    tag = f" (npm tag {info['tag']})" if info.get("tag") else ""
+    return f"The pre-release {info['version']}{tag} {'passed' if passed else 'did not pass'} our fixture on TypeScript {ts_label(ts)}"
+
+
 # ---------- reading and writing ----------
 
 def load_results(root):
@@ -251,7 +263,7 @@ def tail(check):
 def build_entry(slug, checks, meta, prev, today, taken):
     latest = checks.get("latest")
     any_check = next(checks[m] for m in ("alias", "forced", "latest") if m in checks)
-    first = lambda key: next((checks[m][key] for m in MODES if m in checks and checks[m].get(key)), "")
+    first = lambda key: next((checks[m][key] for m in STABLE if m in checks and checks[m].get(key)), "")
     uses = meta.get("uses_ts_api", "unknown")
     verdict = decide(checks, uses)
     ts = ((latest or any_check).get("typescript") or {}).get("version") or \
@@ -269,9 +281,14 @@ def build_entry(slug, checks, meta, prev, today, taken):
         "alias": "not-needed" if latest and latest["pass"] else "pass" if checks.get("alias", {}).get("pass") else "fail",
         "forced": ("pass" if checks["forced"]["pass"] else "fail") if "forced" in checks else "not-needed",
     }
-    for m in ("ts7_route", "ts6"):
+    for m in ("ts7_route", "ts6", "next"):
         if m in checks:
             fix[m] = "pass" if checks[m]["pass"] else "fail"
+    pre = None
+    if "next" in checks:
+        n = checks["next"]
+        pre = {"version": n.get("tool_version") or meta.get("next_spec"), "tag": meta.get("next_tag"),
+               "peer_typescript": n.get("peer_typescript") or "", "error": None if n["pass"] else run_error(n)}
     out_checks = {}
     for m in MODES:
         if m not in checks:
@@ -286,22 +303,49 @@ def build_entry(slug, checks, meta, prev, today, taken):
         }
     pkg = meta.get("package") or any_check["package"]
     name = meta.get("name") or pkg
+    ftext = fix_text(verdict, pkg, fix, ts, bool(checks.get("alias", {}).get("install", {}).get("legacy_peer_deps")), checks.get("ts6"),
+                     meta.get("ts7_route"), "alias" in checks and not checks["alias"]["pass"])
+    if pre and fix["next"] == "pass" and ftext:
+        flag = " --legacy-peer-deps" if out_checks["next"]["legacy_peer_deps"] else ""
+        ftext = f"{ftext.rstrip('.')}. {next_text(pre, ts, True)}: npm i -D {pkg}@{pre['version']} typescript@latest{flag}"
     return {
         "slug": slug, "name": name, "package": pkg, "category": meta.get("category", "other"),
         "tool_version": first("tool_version"), "peer_typescript": first("peer_typescript"), "uses_ts_api": uses,
         "what_is_tested": meta.get("what_is_tested", ""), "command": meta.get("command") or any_check["command"],
         "verdict": verdict, "verdict_text": verdict_text(verdict, name, ts, checks, own),
         "error": error, "error_slug": es, "install_error": inst, "own_typescript": own,
-        "fix": fix, "fix_text": fix_text(verdict, pkg, fix, ts, bool(checks.get("alias", {}).get("install", {}).get("legacy_peer_deps")), checks.get("ts6"),
-                                              meta.get("ts7_route"), "alias" in checks and not checks["alias"]["pass"]),
-        "ts7_route": meta.get("ts7_route"),
+        "fix": fix, "fix_text": ftext, "ts7_route": meta.get("ts7_route"), "next": pre,
         "checks": out_checks, "logs": {m: tail(checks[m]) for m in MODES if m in checks},
         "since": prev["since"] if prev and prev.get("verdict") == verdict and prev.get("since") else today,
         "tested_at": any_check.get("at"),
     }
 
 
+def keep_next(entry, prev):
+    """The network failed in the pre-release check only: carry over what the previous matrix said about it."""
+    if prev and (prev.get("fix") or {}).get("next") and entry["fix"]["alias"] != "not-needed":
+        entry["next"], entry["fix"]["next"] = prev.get("next"), prev["fix"]["next"]
+        entry["checks"]["next"] = (prev.get("checks") or {}).get("next")
+        if (prev.get("logs") or {}).get("next"):
+            entry["logs"]["next"] = prev["logs"]["next"]
+
+
 def change_for(entry, prev, today):
+    """The changes.json entry of this run for one tool, or None. At most one per tool and run."""
+    ch = stable_change(entry, prev, today)
+    now, before = entry["fix"].get("next"), ((prev or {}).get("fix") or {}).get("next")
+    if now and now != before:
+        text = next_text(entry["next"], (entry["checks"].get("latest") or {}).get("typescript"), now == "pass") + "."
+        if not ch:
+            ch = {"date": today, "slug": entry["slug"], "to": entry["verdict"], "tool_version": entry["tool_version"], "from": entry["verdict"],
+                  "text": f"{entry['name']}: {text[0].lower() + text[1:]} The normal release {entry['tool_version']} is unchanged ({entry['verdict']})."}
+        else:
+            ch["text"] += " " + text
+        ch["next"] = now
+    return ch
+
+
+def stable_change(entry, prev, today):
     base = {"date": today, "slug": entry["slug"], "to": entry["verdict"], "tool_version": entry["tool_version"]}
     label = f"{entry['name']} {entry['tool_version']}".strip()
     if not prev:
@@ -325,20 +369,41 @@ def write_json(path, value):
     Path(path).write_text(json.dumps(value, indent=1, ensure_ascii=False) + "\n")
 
 
-def collect(results_dir, data_dir, fixtures_dir, run_url="", now=None, os_label="ubuntu-24.04"):
+def update_errors(errors, tools, day):
+    """errors.json: every error address ever published, with the text and the release that last printed it. Nothing is removed."""
+    for t in tools:
+        key = t.get("error_slug")
+        if not key or not t.get("error"):
+            continue
+        old = errors.get(key) or {}
+        errors[key] = {"text": t["error"], "slug": t["slug"], "name": t["name"], "tool_version": t["tool_version"],
+                       "typescript": ((t.get("checks") or {}).get("latest") or {}).get("typescript") or ((t.get("checks") or {}).get("forced") or {}).get("typescript"),
+                       "verdict": t["verdict"], "first_seen": old.get("first_seen") or day, "last_seen": max(day, old.get("last_seen") or day)}
+    return dict(sorted(errors.items()))
+
+
+def collect(results_dir, data_dir, fixtures_dir, run_url="", now=None, os_label="ubuntu-24.04", readme_file=None):
     now = now or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     today, data = now[:10], Path(data_dir)
     prev_matrix = read_json(data / "matrix.json", {})
     prev = {t["slug"]: t for t in prev_matrix.get("tools", [])}
     changes = read_json(data / "changes.json", [])
+    errors = read_json(data / "errors.json", None)
+    if errors is None:  # first run with this file: start from the last published matrix
+        errors = update_errors({}, prev.values(), prev_matrix.get("generated_at", now)[:10])
     results = load_results(results_dir)
     metas = {f.parent.name: json.loads(f.read_text()) for f in sorted(Path(fixtures_dir).glob("*/tool.json"))}
 
     tools, new_changes, taken, fresh = [], [], set(), []
     for slug in sorted(set(metas) | set(results)):
-        checks = results.get(slug)
+        checks = dict(results.get(slug) or {})
         if slug not in metas:
             continue  # fixture was removed
+        if metas[slug].get("category") not in CATEGORIES:
+            print(f"warning: {slug}: unknown category {metas[slug].get('category')!r}, the site lists it under Other", file=sys.stderr)
+        lost_next = "next" in checks and network_failure(checks["next"])
+        if lost_next:
+            del checks["next"]
         broken = not checks or "latest" not in checks or "alias" not in checks or any(network_failure(c) for c in checks.values())
         if broken:
             print(f"warning: {slug}: no complete result in this run" + (", keeping the previous one" if slug in prev else ""), file=sys.stderr)
@@ -348,7 +413,13 @@ def collect(results_dir, data_dir, fixtures_dir, run_url="", now=None, os_label=
                 if old.get("error_slug"):
                     taken.add(old["error_slug"])
             continue
-        entry = build_entry(slug, checks, metas[slug], prev.get(slug), today, taken)
+        others = {k for k, e in errors.items() if e.get("slug") != slug}  # an old address of another tool stays with that tool
+        used = taken | others
+        entry = build_entry(slug, checks, metas[slug], prev.get(slug), today, used)
+        taken |= used - others
+        if lost_next:
+            print(f"warning: {slug}: no network in the pre-release check, keeping its previous result", file=sys.stderr)
+            keep_next(entry, prev.get(slug))
         tools.append(entry)
         fresh.append(entry)
         ch = change_for(entry, prev.get(slug), today)
@@ -381,6 +452,9 @@ def collect(results_dir, data_dir, fixtures_dir, run_url="", now=None, os_label=
     data.mkdir(parents=True, exist_ok=True)
     write_json(data / "matrix.json", matrix)
     write_json(data / "changes.json", new_changes + changes)  # newest first
+    write_json(data / "errors.json", update_errors(errors, fresh, today))
+    if readme_file:
+        readme.update(readme_file, matrix)
 
     hist = data / "history.csv"
     new_file = not hist.exists()
@@ -407,12 +481,13 @@ def main(argv=None):
     ap.add_argument("results")
     ap.add_argument("--data", default="data")
     ap.add_argument("--fixtures", default="fixtures")
+    ap.add_argument("--readme", default="README.md")
     ap.add_argument("--run-url", default=os.environ.get("RUN_URL", ""))
     ap.add_argument("--now")
     a = ap.parse_args(argv)
-    m = collect(a.results, a.data, a.fixtures, a.run_url, a.now)
+    m = collect(a.results, a.data, a.fixtures, a.run_url, a.now, readme_file=a.readme)
     for t in m["tools"]:
-        print(f"{t['slug']:34} {t['tool_version']:12} {t['verdict']:16} alias={t['fix']['alias']:5} {t['error'] or ''}"[:220])
+        print(f"{t['slug']:34} {t['tool_version']:12} {t['verdict']:16} alias={t['fix']['alias']:5} {'next=' + t['fix']['next'] + ' ' if t['fix'].get('next') else ''}{t['error'] or ''}"[:220])
     print(json.dumps(m["counts"]))
 
 

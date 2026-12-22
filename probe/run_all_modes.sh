@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Runs the checks for one tool: latest; forced only when latest was refused (ERESOLVE); alias always;
 # ts7_route only when tool.json names an extra package for TypeScript 7;
-# ts6 (typescript@6 itself) only when all of these failed, to tell a bad fixture from an alias that does not help.
+# ts6 (typescript@6 itself) only when all of these failed, to tell a bad fixture from an alias that does not help;
+# next (a pre-release of the tool, tool.json "next_spec") only when latest did not pass.
 #   usage: probe/run_all_modes.sh <slug> <resultsdir>
 set -u
 slug=$1; res=$2
@@ -18,5 +19,9 @@ if jq -e '((.ts7_route.extra_deps // []) - (.extra_deps // [])) | length > 0' "$
 fi
 if ! cat "$res/$slug"/*/result.json | jq -es 'any(.[]; .pass)' > /dev/null 2>&1; then
   bash "$here/run_tool.sh" "$slug" ts6 "$res/$slug/ts6"
+fi
+# last, so that a pre-release that passes does not hide the ts6 control
+if jq -e '(.next_spec // "") != ""' "$fx/tool.json" > /dev/null && ! jq -e '.pass' "$res/$slug/latest/result.json" > /dev/null 2>&1; then
+  bash "$here/run_tool.sh" "$slug" next "$res/$slug/next"
 fi
 exit 0
