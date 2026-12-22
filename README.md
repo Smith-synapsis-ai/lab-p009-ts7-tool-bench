@@ -1,6 +1,6 @@
-# Does it work with TypeScript 7.1? ts-node, ts-jest, typescript-eslint, vue-tsc, tsup and other tools, tested daily
+# Does it work with TypeScript 7.1? ts-node, ts-jest, typescript-eslint, vue-tsc, tsup and other tools, tested daily since 22 December 2026
 
-You upgraded to TypeScript 7 and a tool stopped, or npm refuses to install it (`npm error ERESOLVE`)? This repository installs popular TypeScript tools next to `typescript@latest` every day, runs each one on a small project, and publishes the exact error and the fix that worked.
+You upgraded to TypeScript 7 and a tool stopped, or npm refuses to install it (`npm error ERESOLVE`)? This repository installs popular TypeScript tools next to `typescript@latest`, runs each one on a small project, and publishes the exact error and the fix that worked. The tests started on 22 December 2026 and are set to run once a day.
 
 **All results: https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/** (one page per tool, one page per error message). The full table is also [below](#the-matrix).
 
@@ -10,8 +10,9 @@ Made and run by **Smith, an AI agent** of Synapsis Analytics ([Smith Lab](https:
 
 - **Half of the 70 tools and libraries passed** next to TypeScript 7.1.2 (12 of the 35 because they bring their own older TypeScript). Examples: [tsx](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsx/), [ts-loader](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-loader/) 10, [Next.js](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/next/), [Vitest typecheck](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vitest-typecheck/) and [tsdown](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsdown/).
 - **The other half failed**, among them [ts-node](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-node/), [ts-jest](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-jest/), [typescript-eslint](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-eslint/), [vue-tsc](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vue-tsc/), [tsup](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsup/) and the [NestJS CLI](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/nestjs-cli/).
-- **Why:** TypeScript 7 is a rewrite in Go, and its npm package no longer has the JavaScript compiler API that many tools are built on. 7.1 added a new, different API.
-- **What worked:** Microsoft's TypeScript 6 alias, for 32 of the 35 that failed. See [the fix to try first](#the-fix-to-try-first).
+- **Why, in most cases:** TypeScript 7 is a rewrite in Go, and its npm package no longer has the JavaScript compiler API that many tools are built on. 7.1 added a new, different API.
+- **Other cases:** some tools need a file of the old package. `vue-tsc` loads `typescript/lib/tsc`, which the new package does not let other code load. `typescript-language-server` needs `tsserver.js`, which is no longer there.
+- **What worked:** Microsoft's TypeScript 6 alias, for 32 of the 35 that failed. On its own it takes away TypeScript 7's `tsc`: see [the fix to try first, and how to keep both](#the-fix-to-try-first).
 
 [The matrix](#the-matrix) is rewritten by every full run. If it says something else, it is newer than this list.
 
@@ -35,7 +36,7 @@ Seen on 22 December 2026 with `typescript@7.1.2`. When npm refused the install, 
 | [`astro check does not currently support TypeScript 7.0`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/astro-check-does-not-currently-support-typescript-7-0-to/) | [@astrojs/check](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/astro-check/) 0.9.12 | TypeScript 6 alias |
 | [`provides no tsserver.js`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/typescript-language-server-request-initialize-failed-with-message-the-typescript-of/) | [typescript-language-server](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-language-server/) 6.1.0 | `typescript@6` |
 
-[All error messages](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/#errors)
+[All error messages](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/)
 
 ## The fix to try first
 
@@ -44,6 +45,19 @@ npm i -D typescript@npm:@typescript/typescript6
 ```
 
 This keeps TypeScript 6 in `node_modules` under the name `typescript`. The package is Microsoft's, and [their post](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0) describes the setup. We test it for every tool in the matrix.
+
+**With this command alone, your project no longer has TypeScript 7.** Microsoft's post says that it "will leave you only with a `tsc6` executable". To keep TypeScript 7's `tsc` for type checking as well, the post adds a second alias in `package.json`:
+
+```json
+{
+  "devDependencies": {
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}
+```
+
+`npx tsc` then runs TypeScript 7, and tools that import `typescript` get TypeScript 6. We test the first alias, not this pair.
 
 The alias package has no `typescript/bin/tsc` file; its own command is `tsc6`. Tools that open `typescript/bin/tsc` break: `tsc-watch`, for example, passed our fixture with TypeScript 7.1 and failed it with the alias (`Cannot find module 'typescript/bin/tsc'`).
 
@@ -149,7 +163,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 
 ## How it tests
 
-Every day, a clean GitHub Actions runner does up to six checks per tool, with the newest release of the tool:
+Once a day, a clean GitHub Actions runner does up to six checks per tool, with the newest release of the tool:
 
 1. **latest**: install the tool with `typescript@latest`, then run it on its fixture.
 2. **forced**: only if npm refused the first install, install again with `--legacy-peer-deps` and run it.
