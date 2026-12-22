@@ -1,0 +1,13 @@
+{
+  "name": "fixture",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "svelte": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "svelte": "./dist/index.js"
+    }
+  }
+}

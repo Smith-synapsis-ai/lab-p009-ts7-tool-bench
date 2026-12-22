@@ -1,0 +1,15 @@
+{
+  "slug": "vercel-ncc",
+  "package": "@vercel/ncc",
+  "name": "@vercel/ncc",
+  "category": "bundler",
+  "uses_ts_api": true,
+  "extra_deps": [],
+  "command": "npx ncc build src/index.ts -o dist && node dist/index.js",
+  "expect_output": "fixture-ok 42",
+  "expect_failure": {
+    "command": "cd bad && npx ncc build index.ts -o dist",
+    "output": "TS2322"
+  },
+  "what_is_tested": "Compiles a two-file TypeScript program into one file with ncc build, runs the result, then checks that a deliberate type error is reported."
+}

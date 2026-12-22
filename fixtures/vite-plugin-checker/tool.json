@@ -1,0 +1,20 @@
+{
+  "slug": "vite-plugin-checker",
+  "package": "vite-plugin-checker",
+  "name": "vite-plugin-checker",
+  "category": "bundler",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "vite"
+  ],
+  "command": "npx vite build && node dev-check.mjs",
+  "expect_files": [
+    "dist/index.js"
+  ],
+  "expect_output": "fixture-ok dev server checked",
+  "expect_failure": {
+    "command": "FIXTURE_CASE=bad npx vite build",
+    "output": "TS2322"
+  },
+  "what_is_tested": "Type-checks a small Vite project with vite-plugin-checker (typescript: true), first during vite build, then in the Vite dev server, and checks that a deliberate type error fails the build."
+}

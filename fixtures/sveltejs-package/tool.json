@@ -1,0 +1,13 @@
+{
+  "slug": "sveltejs-package",
+  "package": "@sveltejs/package",
+  "name": "@sveltejs/package",
+  "category": "framework",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "svelte"
+  ],
+  "command": "npx svelte-package && find dist -type f && grep -rqE 'value: number' dist --include='Answer.svelte.d.ts' && echo 'fixture-ok types'",
+  "expect_output": "fixture-ok types",
+  "what_is_tested": "Packages a Svelte 5 component library (one typed component, one TypeScript file) with svelte-package and checks the generated declaration file of the component."
+}

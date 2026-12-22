@@ -1,0 +1,30 @@
+{
+  "name": "answer",
+  "root": "libs/answer",
+  "sourceRoot": "libs/answer/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/answer",
+        "main": "libs/answer/src/index.ts",
+        "tsConfig": "libs/answer/tsconfig.json"
+      }
+    },
+    "build-bad": {
+      "executor": "@nx/js:tsc",
+      "outputs": [
+        "{options.outputPath}"
+      ],
+      "options": {
+        "outputPath": "dist/libs/bad",
+        "main": "libs/answer/bad/index.ts",
+        "tsConfig": "libs/answer/tsconfig.bad.json"
+      }
+    }
+  }
+}

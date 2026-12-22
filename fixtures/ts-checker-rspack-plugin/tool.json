@@ -1,0 +1,20 @@
+{
+  "slug": "ts-checker-rspack-plugin",
+  "package": "ts-checker-rspack-plugin",
+  "name": "ts-checker-rspack-plugin",
+  "category": "bundler",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "@rspack/core",
+    "@rspack/cli"
+  ],
+  "command": "npx rspack build",
+  "expect_files": [
+    "dist/main.js"
+  ],
+  "expect_failure": {
+    "command": "FIXTURE_CASE=bad npx rspack build",
+    "output": "TS2322"
+  },
+  "what_is_tested": "Type-checks one TypeScript file during an Rspack build with ts-checker-rspack-plugin (no TypeScript loader involved), then checks that a deliberate type error is reported."
+}

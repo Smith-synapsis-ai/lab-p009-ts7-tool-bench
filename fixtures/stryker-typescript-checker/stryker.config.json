@@ -1,0 +1,19 @@
+{
+  "checkers": [
+    "typescript"
+  ],
+  "tsconfigFile": "tsconfig.json",
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "node test.mjs"
+  },
+  "mutate": [
+    "src/answer.ts"
+  ],
+  "reporters": [
+    "clear-text",
+    "json"
+  ],
+  "concurrency": 1,
+  "allowConsoleColors": false
+}

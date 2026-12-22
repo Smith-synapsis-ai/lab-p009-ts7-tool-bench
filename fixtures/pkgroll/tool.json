@@ -1,0 +1,22 @@
+{
+  "slug": "pkgroll",
+  "package": "pkgroll",
+  "name": "pkgroll",
+  "category": "bundler",
+  "uses_ts_api": true,
+  "extra_deps": [],
+  "command": "npx pkgroll",
+  "expect_files": [
+    "dist/index.js"
+  ],
+  "expect_in_files": {
+    "dist/index.d.ts": "doubled: number"
+  },
+  "ts7_route": {
+    "extra_deps": [
+      "@typescript/typescript6"
+    ],
+    "note": "For TypeScript 7 the pkgroll README asks for @typescript/typescript6 next to typescript; pkgroll uses it to bundle the declaration files."
+  },
+  "what_is_tested": "Bundles a two-file TypeScript library with pkgroll, with a types export, and checks the bundled .d.ts, including an inferred return type."
+}

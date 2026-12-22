@@ -1,0 +1,15 @@
+{
+  "slug": "bunchee",
+  "package": "bunchee",
+  "name": "bunchee",
+  "category": "bundler",
+  "uses_ts_api": false,
+  "extra_deps": [],
+  "command": "npx bunchee && grep -rq 'doubled: number' dist --include='*.d.ts' && echo 'fixture-ok types'",
+  "expect_files": [
+    "dist/index.js",
+    "dist/index.d.ts"
+  ],
+  "expect_output": "fixture-ok types",
+  "what_is_tested": "Bundles a two-file TypeScript library with bunchee, with a types export, and checks the emitted declaration files, including an inferred return type."
+}
