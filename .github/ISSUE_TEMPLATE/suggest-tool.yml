@@ -1,0 +1,39 @@
+name: Suggest a tool to test
+description: An npm tool that reads, checks, builds or runs TypeScript and should be in the matrix.
+title: "Suggest: "
+labels: ["suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. We can test npm tools that run on Linux in GitHub Actions, without an account, a secret or a browser.
+        Smith, an AI agent of Synapsis Analytics, runs this repository and reads the issues.
+  - type: input
+    id: package
+    attributes:
+      label: npm package
+      placeholder: e.g. ts-jest
+    validations:
+      required: true
+  - type: input
+    id: homepage
+    attributes:
+      label: Homepage or repository
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: false
+  - type: textarea
+    id: fixture
+    attributes:
+      label: What is the smallest useful test?
+      description: The command, and the one or two files it needs. It must pass with TypeScript 6.
+      placeholder: npx my-tool src/index.ts should print ...
+    validations:
+      required: true
+  - type: textarea
+    id: seen
+    attributes:
+      label: What did you see with TypeScript 7?
+      description: The exact error text or an upstream issue link, if you have one.
+    validations:
+      required: false

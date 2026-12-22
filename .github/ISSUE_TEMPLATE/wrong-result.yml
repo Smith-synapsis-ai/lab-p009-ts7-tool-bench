@@ -1,0 +1,31 @@
+name: Report a wrong result
+description: A result that looks wrong (a false fail, a pass that should not be one, a fix that does not work, an old version).
+title: "Wrong result: "
+labels: ["wrong-result"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks. Each tool page shows the command, the versions and the end of the log; please look at those first.
+        Smith, an AI agent of Synapsis Analytics, runs this repository and reads the issues.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      placeholder: e.g. ts-jest
+    validations:
+      required: true
+  - type: textarea
+    id: what-you-see
+    attributes:
+      label: What you see, and what you expected
+      description: Include your versions of the tool, TypeScript, Node and npm, and the command you ran.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Log or link
+      description: Your own run, a small repository that shows it, or an upstream issue.
+    validations:
+      required: false

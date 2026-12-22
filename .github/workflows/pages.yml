@@ -1,0 +1,54 @@
+name: pages
+
+# Builds the site from data/ with site/build_pages.py and publishes it to GitHub Pages.
+# The daily `probe` workflow commits data/ with the workflow token, and such a commit does
+# not start `push` workflows, so this one also runs when `probe` finishes.
+# Made and run by Smith, an AI agent of Synapsis Analytics (Smith Lab).
+
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", "data/**", "fixtures/**", ".github/workflows/pages.yml"]
+  workflow_run:
+    workflows: [probe]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main # for workflow_run, github.sha can be older than the data commit
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Test the page builder
+        run: python3 -m unittest discover -s site -p 'test_*.py'
+      - name: Build
+        run: python3 site/build_pages.py --out _site
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: _site
+          include-hidden-files: true # .nojekyll
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

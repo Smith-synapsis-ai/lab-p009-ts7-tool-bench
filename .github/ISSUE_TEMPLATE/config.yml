@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: See the results first
+    url: https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/
+    about: One page per tool, with the exact error, the fix that worked and the logs.
+  - name: A bug in a tool itself
+    url: https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/#tools
+    about: Report it to the tool's own project. The matrix links to each project's TypeScript 7 issue when we know one.
