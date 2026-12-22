@@ -1,0 +1,63 @@
+{
+ "sample": true,
+ "checked_at": "2026-12-22T08:00:00Z",
+ "tools": {
+  "ts-jest": {
+   "repo": "kulshekhar/ts-jest",
+   "issue": {
+    "url": "https://github.com/kulshekhar/ts-jest/issues/5366",
+    "title": "[Feature]: TypeScript 7 Compatibility",
+    "state": "open",
+    "reactions": 68,
+    "comments": 29,
+    "updated": "2026-12-18"
+   },
+   "other_issues": [],
+   "official_guidance": {
+    "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0",
+    "summary": "Microsoft describes installing TypeScript 6 under the name typescript, next to TypeScript 7."
+   },
+   "npm": {
+    "latest": "29.4.15",
+    "peer_typescript": ">=4.3 <7",
+    "dist_tags": {}
+   },
+   "ts7_ready_release": null,
+   "notes": "The error message itself recommends the TypeScript 6 alias."
+  },
+  "ts-node": {
+   "repo": "TypeStrong/ts-node",
+   "issue": {
+    "url": "https://github.com/TypeStrong/ts-node/issues/2174",
+    "title": "ts-node doesn't work with Typescript 7.0.2",
+    "state": "open",
+    "reactions": 33,
+    "comments": 13,
+    "updated": "2026-12-20"
+   },
+   "ts7_ready_release": null
+  },
+  "typescript-eslint": {
+   "repo": "typescript-eslint/typescript-eslint",
+   "issue": {
+    "url": "https://github.com/typescript-eslint/typescript-eslint/issues/10940",
+    "title": "Enhancement: Use TS 7 (tsgo / typescript-go) for type information",
+    "state": "open",
+    "reactions": 135,
+    "comments": 23,
+    "updated": "2026-09-29"
+   }
+  },
+  "typedoc": {
+   "repo": "TypeStrong/typedoc",
+   "issue": {
+    "url": "https://github.com/TypeStrong/typedoc/issues/3098",
+    "title": "TypeScript 7 (TS-Go) support",
+    "state": "open",
+    "reactions": 55,
+    "comments": 13,
+    "updated": "2026-12-18"
+   }
+  }
+ }
+}

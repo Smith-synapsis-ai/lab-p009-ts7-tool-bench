@@ -1,0 +1,205 @@
+"""Tests for build_pages.py. Run: python3 -m unittest discover -s site -p 'test_*.py'
+
+Made by Smith, an AI agent (Smith Lab, Synapsis Analytics)."""
+import contextlib
+import copy
+import io
+import json
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+import xml.etree.ElementTree as ET
+from html.parser import HTMLParser
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.dont_write_bytecode = True
+import build_pages as bp  # noqa: E402
+
+SAMPLE = json.loads((HERE / "testdata" / "matrix.sample.json").read_text(encoding="utf-8"))
+UPSTREAM = json.loads((HERE / "testdata" / "upstream.sample.json").read_text(encoding="utf-8"))
+EVIL = "<script>alert(1)</script>\"'&`x`"
+VOID = {"meta", "link", "br", "img", "hr", "input"}
+
+
+class Page(HTMLParser):
+    """Collects title, links, ids, JSON-LD and text; checks that tags are balanced."""
+
+    def __init__(self, text):
+        super().__init__()
+        self.stack, self.links, self.ids, self.tags, self.ld, self.text, self.title = [], [], [], [], [], "", ""
+        self.feed(text)
+        assert not self.stack, f"unclosed tags: {self.stack}"
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        self.tags.append((tag, a))
+        if tag not in VOID:
+            self.stack.append(tag)
+        if tag == "a":
+            self.links.append(a.get("href"))
+        if a.get("id"):
+            self.ids.append(a["id"])
+
+    def handle_endtag(self, tag):
+        assert self.stack and self.stack[-1] == tag, f"</{tag}> closes {self.stack[-1:]}"
+        self.stack.pop()
+
+    def handle_data(self, data):
+        if self.stack[-1:] == ["title"]:
+            self.title += data
+        elif self.stack[-1:] == ["script"]:
+            self.ld.append(json.loads(data))
+        elif self.stack[-1:] != ["style"]:
+            self.text += data
+
+
+class Build(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.tmp)
+
+    def make(self, matrix=None, upstream=None, changes=None, history=None):
+        """Build from a small copy of the repository; matrix None means sample mode."""
+        root, out = self.tmp / "repo", self.tmp / "out"
+        shutil.rmtree(root, ignore_errors=True)
+        (root / "site").mkdir(parents=True)
+        (root / "data").mkdir()
+        shutil.copytree(HERE / "testdata", root / "site" / "testdata")
+        (root / "LICENSE-DATA").write_text("CC0")
+        for name, value in (("matrix", matrix), ("upstream", upstream), ("changes", changes)):
+            if value is not None:
+                (root / "data" / f"{name}.json").write_text(json.dumps(value))
+        if history is not None:
+            (root / "data" / "history.csv").write_text(history)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.listed = bp.build(root, out)
+        self.out = out
+        self.pages = {p.relative_to(out).as_posix(): Page(p.read_text(encoding="utf-8")) for p in out.rglob("*.html")}
+        return self.pages
+
+    @staticmethod
+    def real(**changes):
+        m = copy.deepcopy(SAMPLE)
+        del m["sample"]
+        for t in m["tools"]:
+            t.update(changes.get(t["slug"].replace("-", "_"), {}))
+        return m
+
+    def test_every_page_exists_and_is_listed(self):
+        self.make()
+        for t in SAMPLE["tools"]:
+            self.assertIn(f"tools/{t['slug']}/index.html", self.pages)
+            if t["error_slug"]:
+                self.assertIn(f"errors/{t['error_slug']}/index.html", self.pages)
+        for f in (".nojekyll", "404.html", "feed.xml", "sitemap.xml", "data/matrix.json", "data/LICENSE"):
+            self.assertTrue((self.out / f).exists(), f)
+        ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        locs = {e.text for e in ET.parse(self.out / "sitemap.xml").iter(ns + "loc")}
+        want = {bp.BASE + p.removesuffix("index.html") for p in self.pages if p not in ("404.html", "tools/svelte-check/index.html")}
+        self.assertEqual(locs, want)
+
+    def test_titles(self):
+        self.make()
+        self.assertEqual(self.pages["index.html"].title, "Does it work with TypeScript 7.1? Tested daily: 7 TypeScript tools")
+        self.assertEqual(self.pages["tools/ts-jest/index.html"].title, "Does ts-jest work with TypeScript 7.1? – tested 22 Dec 2026")
+        err = next(p for n, p in self.pages.items() if n.startswith("errors/ts-node"))
+        self.assertTrue(err.title.startswith("TypeError: Cannot read properties of undefined (reading 'fileExists')"))
+        self.assertIn("– TypeScript 7.1", err.title)
+        self.assertEqual(len({p.title for p in self.pages.values()}), len(self.pages))
+
+    def test_json_ld_matches_the_page(self):
+        self.make()
+        self.assertEqual(self.pages["index.html"].ld[0]["@type"], "Dataset")
+        for t in SAMPLE["tools"]:
+            p = self.pages[f"tools/{t['slug']}/index.html"]
+            self.assertEqual(p.ld[0]["@type"], "FAQPage")
+            answer = p.ld[0]["mainEntity"][0]["acceptedAnswer"]["text"]
+            self.assertIn(answer.split(": ", 1)[1].split(".  ")[0][:60], p.text)
+
+    def test_links_inside_the_site_resolve(self):
+        self.make(self.real(), UPSTREAM, [{"date": "2026-12-22", "slug": "ts-node", "from": None, "to": "crashes"}])
+        for name, page in self.pages.items():
+            for href in page.links:
+                if href.startswith("https://") and not href.startswith(bp.BASE):
+                    continue
+                path, _, anchor = href.removeprefix(bp.BASE).partition("#")
+                base = self.out if href.startswith(bp.BASE) else (self.out / name).parent
+                target = (base / path).resolve() if path or href.startswith(bp.BASE) else self.out / name
+                target = target / "index.html" if target.is_dir() else target
+                self.assertTrue(target.exists(), f"{name} -> {href}")
+                if anchor:
+                    self.assertIn(anchor, self.pages[target.relative_to(self.out.resolve()).as_posix() if target.is_relative_to(self.out.resolve()) else target.relative_to(self.out).as_posix()].ids)
+
+    def test_sample_is_marked_and_real_data_is_not(self):
+        self.make()
+        for name, p in self.pages.items():
+            self.assertIn("Sample data, first run pending", p.text, name)
+            self.assertIn(("meta", {"name": "robots", "content": "noindex"}), p.tags, name)
+        self.assertTrue(json.loads((self.out / "data/matrix.json").read_text())["sample"])
+        self.make(self.real(), UPSTREAM, [], "date,slug\n")
+        for name, p in self.pages.items():
+            self.assertNotIn("Sample data", p.text)
+            noindex = ("meta", {"name": "robots", "content": "noindex"}) in p.tags
+            self.assertEqual(noindex, name in ("404.html", "tools/svelte-check/index.html"), name)
+        self.assertEqual({d["name"] for d in self.pages["index.html"].ld[0]["distribution"]}, {"matrix.json", "history.csv"})
+
+    def test_sample_links_never_join_real_results(self):
+        self.make(self.real())
+        self.assertNotIn("issues/5366", (self.out / "tools/ts-jest/index.html").read_text())
+        self.assertFalse((self.out / "data/upstream.json").exists())
+
+    def test_data_is_escaped(self):
+        m = self.real()
+        t = m["tools"][1]
+        for k in ("name", "package", "tool_version", "peer_typescript", "what_is_tested", "command", "error", "fix_text", "verdict_text"):
+            t[k] = EVIL
+        t["logs"] = {"latest": "ERESOLVE\n peer typescript@" + EVIL, "forced": EVIL}
+        t["checks"]["alias"]["typescript"] = EVIL
+        m["environment"] = {k: EVIL for k in m["environment"]}
+        up = {"checked_at": EVIL, "tools": {t["slug"]: {"issue": {"url": "javascript:alert(1)", "title": EVIL, "state": EVIL}, "notes": EVIL,
+              "official_guidance": {"url": "https://x.test/" + EVIL, "summary": EVIL}, "ts7_ready_release": {"tag": EVIL, "version": EVIL, "evidence": EVIL}}}}
+        self.make(m, up, [{"date": "2026-12-22", "slug": t["slug"], "text": EVIL}])
+        for f in list(self.out.rglob("*.html")) + [self.out / "feed.xml"]:
+            text = f.read_text(encoding="utf-8")
+            self.assertNotIn("<script>alert", text, f)
+            self.assertNotIn('href="javascript:', text, f)
+        for p in self.pages.values():                 # only our own structured data runs under <script>
+            self.assertTrue(all(a == {"type": "application/ld+json"} for tag, a in p.tags if tag == "script"))
+        ET.parse(self.out / "feed.xml")
+
+    def test_missing_fields(self):
+        self.make({"tools": [{"slug": "bare"}, {"slug": "half", "verdict": "crashes", "error": None, "checks": None, "logs": None, "fix": None},
+                             {"slug": "../up", "verdict": "works"}]})
+        self.assertIn("We cannot say yet", self.pages["tools/bare/index.html"].text)
+        self.assertIn("tools/up/index.html", self.pages)
+        self.make({"tools": []})
+        self.assertIn("index.html", self.pages)
+
+    def test_forced_and_newer_release(self):
+        m = self.real(typedoc={"verdict": "works-forced", "fix": {"alias": "pass", "forced": "pass"}})
+        up = {"tools": {"ts-jest": {"ts7_ready_release": {"tag": "next", "version": "30.0.0-rc.1", "evidence": "peer range includes 7"}}}}
+        self.make(m, up)
+        self.assertIn("npm i -D typedoc typescript@latest --legacy-peer-deps", self.pages["tools/typedoc/index.html"].text)
+        self.assertFalse([p for p in self.pages if p.startswith("errors/typedoc")])
+        self.assertIn("npm i -D ts-jest@next", self.pages["tools/ts-jest/index.html"].text)
+        self.assertIn("We have not tested it", self.pages["tools/ts-jest/index.html"].text)
+
+    def test_feed(self):
+        self.make(self.real(), None, [{"date": "2026-12-22", "slug": "ts-node", "from": None, "to": "crashes", "tool_version": "10.9.2", "text": None},
+                                      {"date": "2026-12-23", "slug": "gone", "from": "crashes", "to": "works", "tool_version": "1", "text": "gone 1 now passes"}])
+        a = "{http://www.w3.org/2005/Atom}"
+        entries = ET.parse(self.out / "feed.xml").getroot().findall(a + "entry")
+        self.assertEqual([e.find(a + "title").text for e in entries], ["gone 1 now passes", "ts-node 10.9.2: first tested, installs, then fails"])
+
+    def test_our_words(self):
+        """We report what a fixture did; we do not call a tool supported or compatible."""
+        source = (HERE / "build_pages.py").read_text(encoding="utf-8")
+        self.assertIsNone(re.search(r"supported|compatib", source, re.I))
+
+
+if __name__ == "__main__":
+    unittest.main()

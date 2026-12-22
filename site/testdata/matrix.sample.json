@@ -1,0 +1,381 @@
+{
+ "sample": true,
+ "generated_at": "2026-12-22T08:30:00Z",
+ "run_url": "https://github.com/Smith-synapsis-ai/lab-p009-ts7-tool-bench/actions",
+ "environment": {
+  "typescript_latest": "7.1.2",
+  "alias": "@typescript/typescript6@6.0.2",
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "os": "ubuntu-24.04"
+ },
+ "counts": {
+  "works": 1,
+  "works-forced": 0,
+  "refuses-install": 3,
+  "crashes": 2,
+  "own-typescript": 1,
+  "unclear": 1
+ },
+ "tools": [
+  {
+   "slug": "ts-node",
+   "name": "ts-node",
+   "package": "ts-node",
+   "category": "runner",
+   "tool_version": "10.9.2",
+   "peer_typescript": ">=2.7",
+   "uses_ts_api": true,
+   "what_is_tested": "Type-checks and runs one TypeScript file with ts-node (default mode, type checking on).",
+   "command": "npx ts-node src/index.ts",
+   "verdict": "crashes",
+   "verdict_text": "It installs without complaint next to TypeScript 7.1, then fails.",
+   "error": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
+   "error_slug": "ts-node-typeerror-cannot-read-properties-of-undefined-reading-fileexists",
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed"
+   },
+   "fix_text": "Works with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 1,
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 0,
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "./node_modules/ts-node/dist/configuration.js:91\n    const { fileExists = ts.sys.fileExists, readFile = ts.sys.readFile } = rawApiOptions;\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at readConfig (./node_modules/ts-node/dist/configuration.js:91:33)",
+    "alias": "fixture-ok 42"
+   },
+   "since": "2026-12-22"
+  },
+  {
+   "slug": "ts-jest",
+   "name": "ts-jest",
+   "package": "ts-jest",
+   "category": "test",
+   "tool_version": "29.4.15",
+   "peer_typescript": ">=4.3 <7",
+   "uses_ts_api": true,
+   "what_is_tested": "Runs one Jest test written in TypeScript through the ts-jest preset.",
+   "command": "npx jest",
+   "verdict": "refuses-install",
+   "verdict_text": "npm refuses to install it next to TypeScript 7.1, and it fails when forced.",
+   "error": "The TypeScript compiler \"typescript\" (version 7.1.2) does not expose the JavaScript compiler API required by ts-jest. To use TypeScript 7 for project type-checking, install it as \"@typescript/native\" and alias \"@typescript/typescript6\" as \"typescript\" for ts-jest.",
+   "error_slug": "ts-jest-the-typescript-compiler-typescript-version-7-1-2-does",
+   "fix": {
+    "alias": "pass",
+    "forced": "fail"
+   },
+   "fix_text": "Works with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "checks": {
+    "latest": {
+     "install_exit": 1,
+     "eresolve": true,
+     "peer_warning": true,
+     "run_exit": null,
+     "pass": false,
+     "typescript": ""
+    },
+    "forced": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 1,
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 0,
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"latest\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=4.3 <7\" from ts-jest@29.4.15\nnpm error node_modules/ts-jest\nnpm error   ts-jest@\"latest\" from the root project",
+    "forced": "FAIL src/a.test.ts\n  ● Test suite failed to run\n\n    The TypeScript compiler \"typescript\" (version 7.1.2) does not expose the JavaScript compiler API required by ts-jest.\n\n      at Importer.typescript (node_modules/ts-jest/dist/utils/importer.js:35:19)",
+    "alias": "Tests:       1 passed, 1 total"
+   },
+   "since": "2026-12-22"
+  },
+  {
+   "slug": "typescript-eslint",
+   "name": "typescript-eslint",
+   "package": "typescript-eslint",
+   "category": "linter",
+   "tool_version": "8.77.0",
+   "peer_typescript": ">=4.8.4 <6.1.0",
+   "uses_ts_api": true,
+   "what_is_tested": "Lints one TypeScript file with ESLint and the typescript-eslint recommended rules.",
+   "command": "npx eslint src",
+   "verdict": "refuses-install",
+   "verdict_text": "npm refuses to install it next to TypeScript 7.1, and it fails when forced.",
+   "error": "Error: typescript-eslint does not support TS 7.0.",
+   "error_slug": "typescript-eslint-error-typescript-eslint-does-not-support-ts-7-0",
+   "fix": {
+    "alias": "pass",
+    "forced": "fail"
+   },
+   "fix_text": "Works with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "checks": {
+    "latest": {
+     "install_exit": 1,
+     "eresolve": true,
+     "peer_warning": true,
+     "run_exit": null,
+     "pass": false,
+     "typescript": ""
+    },
+    "forced": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 2,
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 0,
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"latest\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=4.8.4 <6.1.0\" from typescript-eslint@8.77.0\nnpm error node_modules/typescript-eslint\nnpm error   typescript-eslint@\"latest\" from the root project",
+    "forced": "Oops! Something went wrong! :(\n\nESLint: 10.17.0\n\nError: typescript-eslint does not support TS 7.0.\n    at Object.<anonymous> (./node_modules/typescript-eslint/dist/index.js:52:11)"
+   },
+   "since": "2026-12-22"
+  },
+  {
+   "slug": "typedoc",
+   "name": "TypeDoc",
+   "package": "typedoc",
+   "category": "docs",
+   "tool_version": "0.28.20",
+   "peer_typescript": "5.0.x || 5.9.x || 6.0.x",
+   "uses_ts_api": true,
+   "what_is_tested": "Generates HTML documentation for one TypeScript file.",
+   "command": "npx typedoc src/index.ts",
+   "verdict": "refuses-install",
+   "verdict_text": "npm refuses to install it next to TypeScript 7.1, and it fails when forced.",
+   "error": "TypeError: Cannot read properties of undefined (reading 'PropertyDeclaration')",
+   "error_slug": "typedoc-typeerror-cannot-read-properties-of-undefined-reading-propertydeclaration",
+   "fix": {
+    "alias": "pass",
+    "forced": "fail"
+   },
+   "fix_text": "Works with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "checks": {
+    "latest": {
+     "install_exit": 1,
+     "eresolve": true,
+     "peer_warning": true,
+     "run_exit": null,
+     "pass": false,
+     "typescript": ""
+    },
+    "forced": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 1,
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 0,
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"latest\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\"5.0.x || 5.9.x || 6.0.x\" from typedoc@0.28.20\nnpm error node_modules/typedoc\nnpm error   typedoc@\"latest\" from the root project",
+    "forced": "  ts4.SyntaxKind.PropertyDeclaration,\n                 ^\n\nTypeError: Cannot read properties of undefined (reading 'PropertyDeclaration')"
+   },
+   "since": "2026-12-22"
+  },
+  {
+   "slug": "vue-tsc",
+   "name": "vue-tsc",
+   "package": "vue-tsc",
+   "category": "framework",
+   "tool_version": "3.4.4",
+   "peer_typescript": ">=5.0.0",
+   "uses_ts_api": true,
+   "what_is_tested": "Type-checks one Vue component with vue-tsc --noEmit.",
+   "command": "npx vue-tsc --noEmit",
+   "verdict": "crashes",
+   "verdict_text": "It installs without complaint next to TypeScript 7.1, then fails.",
+   "error": "Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './lib/tsc' is not defined by \"exports\" in ./node_modules/typescript/package.json",
+   "error_slug": "vue-tsc-error-err-package-path-not-exported-package-subpath-lib",
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed"
+   },
+   "fix_text": "Works with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 1,
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 0,
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {},
+   "since": "2026-12-22"
+  },
+  {
+   "slug": "ts-loader",
+   "name": "ts-loader",
+   "package": "ts-loader",
+   "category": "bundler",
+   "tool_version": "10.0.0",
+   "peer_typescript": ">=7.1.2 || >=7.2.0-0",
+   "uses_ts_api": true,
+   "what_is_tested": "Bundles one TypeScript file with webpack and ts-loader.",
+   "command": "npx webpack",
+   "verdict": "works",
+   "verdict_text": "It installs and passes next to TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed"
+   },
+   "fix_text": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 0,
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 0,
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "webpack compiled successfully"
+   },
+   "since": "2026-12-22"
+  },
+  {
+   "slug": "ts-morph",
+   "name": "ts-morph",
+   "package": "ts-morph",
+   "category": "transform",
+   "tool_version": "29.0.1",
+   "peer_typescript": "",
+   "uses_ts_api": "unknown",
+   "what_is_tested": "Reads one TypeScript file with ts-morph and renames a function.",
+   "command": "node run.mjs",
+   "verdict": "own-typescript",
+   "verdict_text": "It passes because it carries its own TypeScript 6.",
+   "error": null,
+   "error_slug": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed"
+   },
+   "fix_text": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 0,
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 0,
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {},
+   "since": "2026-12-22"
+  },
+  {
+   "slug": "svelte-check",
+   "name": "svelte-check",
+   "package": "svelte-check",
+   "category": "framework",
+   "tool_version": "4.8.2",
+   "peer_typescript": "^5.0.0 || ^6.0.0 || ^7.1.0",
+   "uses_ts_api": true,
+   "what_is_tested": "Type-checks one Svelte component.",
+   "command": "npx svelte-check",
+   "verdict": "unclear",
+   "verdict_text": "Our fixture did not pass on TypeScript 6 either.",
+   "error": null,
+   "error_slug": null,
+   "fix": {
+    "alias": "fail",
+    "forced": "not-needed"
+   },
+   "fix_text": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 1,
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "run_exit": 1,
+     "pass": false,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {},
+   "since": "2026-12-22"
+  }
+ ]
+}
