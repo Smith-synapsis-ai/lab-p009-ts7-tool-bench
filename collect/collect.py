@@ -192,9 +192,12 @@ def verdict_text(verdict, name, ts, checks, own):
     }[verdict]
 
 
-def fix_text(verdict, pkg, fix, ts):
+def fix_text(verdict, pkg, fix, ts, alias_forced=False):
     v = ts_label(ts)
-    alias = f"Passed our fixture with the TypeScript 6 alias: {ALIAS_CMD}"
+    cmd = ALIAS_CMD + (" --legacy-peer-deps" if alias_forced else "")
+    alias = f"Passed our fixture with the TypeScript 6 alias: {cmd}"
+    if alias_forced:
+        alias += " (npm refuses the alias without that flag)"
     if verdict == "unclear":
         return None
     if verdict in ("works", "own-typescript"):
@@ -204,7 +207,7 @@ def fix_text(verdict, pkg, fix, ts):
         return t
     if verdict == "works-forced":
         t = f"Passed our fixture with a forced install: npm i -D {pkg} typescript@latest --legacy-peer-deps"
-        return t + (f" It also passed with the TypeScript 6 alias: {ALIAS_CMD}" if fix["alias"] == "pass" else "")
+        return t + (f" It also passed with the TypeScript 6 alias: {cmd}" if fix["alias"] == "pass" else "")
     return alias if fix["alias"] == "pass" else "No fix we tested worked."
 
 
@@ -263,7 +266,8 @@ def build_entry(slug, checks, meta, prev, today, taken):
         c = checks[m]
         out_checks[m] = {
             "install_exit": c["install"]["exit"], "eresolve": c["install"].get("eresolve", False),
-            "peer_warning": c["install"].get("peer_warning", False), "run_exit": (c.get("run") or {}).get("exit"),
+            "peer_warning": c["install"].get("peer_warning", False),
+            "legacy_peer_deps": c["install"].get("legacy_peer_deps", m == "forced"), "run_exit": (c.get("run") or {}).get("exit"),
             "missing": (c.get("run") or {}).get("missing") or [], "pass": c["pass"],
             "typescript": (c.get("typescript") or {}).get("version") or None,
         }
@@ -275,7 +279,7 @@ def build_entry(slug, checks, meta, prev, today, taken):
         "what_is_tested": meta.get("what_is_tested", ""), "command": meta.get("command") or any_check["command"],
         "verdict": verdict, "verdict_text": verdict_text(verdict, name, ts, checks, own),
         "error": error, "error_slug": es, "install_error": inst, "own_typescript": own,
-        "fix": fix, "fix_text": fix_text(verdict, pkg, fix, ts),
+        "fix": fix, "fix_text": fix_text(verdict, pkg, fix, ts, bool(checks.get("alias", {}).get("install", {}).get("legacy_peer_deps"))),
         "checks": out_checks, "logs": {m: tail(checks[m]) for m in MODES if m in checks},
         "since": prev["since"] if prev and prev.get("verdict") == verdict and prev.get("since") else today,
         "tested_at": any_check.get("at"),

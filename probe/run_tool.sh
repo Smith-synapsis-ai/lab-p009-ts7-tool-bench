@@ -43,6 +43,12 @@ fi
 t1=$(date +%s)
 # refused = npm stopped with ERESOLVE; "npm warn ERESOLVE overriding peer dependency" with exit 0 is only a warning
 eresolve=false; [ $iexit -ne 0 ] && grep -q "ERESOLVE" "$out/install.log" && eresolve=true
+legacy=false; [ "$mode" = forced ] && legacy=true
+if [ "$mode" = alias ] && [ $eresolve = true ]; then  # the tool's peer range excludes TypeScript 6 too (madge): force the alias
+  legacy=true
+  npm install "${flags[@]}" --legacy-peer-deps "$pkg@$spec" "${extra[@]}" "$ts" >> "$out/install.log" 2>&1
+  iexit=$?
+fi
 peer_warn=false; grep -qiE "npm (warn|WARN).*(peer|ERESOLVE overriding)|Could not resolve dependency" "$out/install.log" && peer_warn=true
 
 tool_v=$(node -p "require('./node_modules/$pkg/package.json').version" 2>/dev/null || echo "")
@@ -95,11 +101,11 @@ jq -n --arg slug "$slug" --arg mode "$mode" --arg pkg "$pkg" --arg tool_v "$tool
   --arg ts_v "$ts_v" --arg ts_name "$ts_name" --arg peer "$peer" --arg cmd "$cmd" \
   --arg node "$(node -v)" --arg npm "$(npm -v)" --arg at "$(date -u +%FT%TZ)" \
   --argjson iexit $iexit --argjson idur $((t1 - t0)) --argjson eresolve $eresolve --argjson peer_warn $peer_warn \
-  --argjson ran $ran --argjson rexit "$rexit" --argjson rdur "$rdur" --argjson missing "$missing" --argjson pass $pass --argjson own_ts "$own_ts" \
+  --argjson ran $ran --argjson rexit "$rexit" --argjson rdur "$rdur" --argjson missing "$missing" --argjson pass $pass --argjson own_ts "$own_ts" --argjson legacy $legacy \
   --arg itail "$(tail -n 40 "$out/install.log")" --arg rtail "$(tail -n 60 "$out/run.log")" '
   {slug:$slug, mode:$mode, at:$at, package:$pkg, tool_version:$tool_v, peer_typescript:$peer,
    typescript:{name:$ts_name, version:$ts_v}, tool_typescript:$own_ts, node:$node, npm:$npm, command:$cmd,
-   install:{exit:$iexit, seconds:$idur, eresolve:$eresolve, peer_warning:$peer_warn, log_tail:$itail},
+   install:{exit:$iexit, seconds:$idur, eresolve:$eresolve, peer_warning:$peer_warn, legacy_peer_deps:$legacy, log_tail:$itail},
    run:{ran:$ran, exit:$rexit, seconds:$rdur, missing:$missing, log_tail:$rtail},
    pass:$pass}' > "$out/result.json"
 rm -rf "$work"
