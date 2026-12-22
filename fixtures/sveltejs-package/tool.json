@@ -14,5 +14,6 @@
   "expect_in_files": {
     "dist/types/Answer.d.svelte.ts": "value: number"
   },
-  "what_is_tested": "Packages a Svelte 5 component library (one typed component, one TypeScript file) with svelte-package and checks the generated declaration file of the component."
+  "what_is_tested": "Packages a Svelte 5 component library (one typed component, one TypeScript file) with svelte-package and checks the generated declaration file of the component.",
+  "notes": "Version 4 lists its own typescript dependency (^7.1.0) and always loads that one, so the TypeScript 6 alias changes nothing here: npm then installs a second copy, TypeScript 7.1, for this tool."
 }

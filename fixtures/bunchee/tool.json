@@ -11,5 +11,6 @@
     "dist/index.d.ts"
   ],
   "expect_output": "fixture-ok types",
-  "what_is_tested": "Bundles a two-file TypeScript library with bunchee, with a types export, and checks the emitted declaration files, including an inferred return type."
+  "what_is_tested": "Bundles a two-file TypeScript library with bunchee, with a types export, and checks the emitted declaration files, including an inferred return type.",
+  "notes": "The TypeScript 6 alias cannot replace typescript here: the alias package has a tsc6 command but no tsc, and this tool starts tsc. The same fixture passed on the real typescript@6."
 }

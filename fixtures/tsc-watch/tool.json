@@ -8,5 +8,6 @@
   "command": "npx tsc-watch --noClear --noColors --onFirstSuccess \"node after.mjs\"; cat ran.txt",
   "timeout_s": 60,
   "expect_output": "fixture-ok 42",
-  "what_is_tested": "Starts tsc-watch, lets it compile one file, checks that --onFirstSuccess runs the compiled program, and stops the watcher."
+  "what_is_tested": "Starts tsc-watch, lets it compile one file, checks that --onFirstSuccess runs the compiled program, and stops the watcher.",
+  "notes": "The TypeScript 6 alias cannot replace typescript here: the alias package has a tsc6 command but no tsc, and this tool starts tsc. The same fixture passed on the real typescript@6."
 }
