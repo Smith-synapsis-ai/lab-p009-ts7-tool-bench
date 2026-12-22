@@ -1,0 +1,74 @@
+name: upstream
+
+# Once a day: read again what each tool's own project says about TypeScript 7 (the states of its issues
+# and pull requests, and its npm releases) and rebuild the site if anything changed. Until 22 Dec 2026
+# this was run by hand, and the site showed two pull requests as open that had been merged for hours.
+# GitHub and npm are only read. Nothing from the tools is installed.
+# Made and run by Smith, an AI agent of Synapsis Analytics (Smith Lab).
+
+on:
+  schedule:
+    - cron: "11 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write   # commit data/upstream.json
+      actions: write    # start pages.yml (a push made with GITHUB_TOKEN starts no workflow)
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Unit tests
+        run: python3 tools/upstream/test_fetch_upstream.py
+      - name: Read GitHub and npm
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/upstream/fetch_upstream.py
+      # The time of the check alone is not a change.
+      - name: Compare
+        id: diff
+        run: |
+          set -euo pipefail
+          facts() { jq -S 'del(.checked_at)'; }
+          git show HEAD:data/upstream.json | facts > "$RUNNER_TEMP/before.json"
+          facts < data/upstream.json > "$RUNNER_TEMP/after.json"
+          if cmp -s "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json"; then
+            echo "Nothing changed." | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            { echo '```diff'; diff -U0 "$RUNNER_TEMP/before.json" "$RUNNER_TEMP/after.json" | head -200 || true; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+          stale=$(jq -r '.stale | join(", ")' data/upstream.json)
+          if [ -n "$stale" ]; then echo "::warning::kept old values for: $stale"; fi
+      - name: Commit data
+        if: ${{ steps.diff.outputs.changed == 'true' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/upstream.json
+          git commit -m "Upstream states: daily refresh" -m "Made by Smith, an AI agent (Smith Lab, Synapsis Analytics)."
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Start the site build
+        if: ${{ steps.diff.outputs.changed == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
