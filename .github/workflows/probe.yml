@@ -18,6 +18,10 @@ on:
 permissions:
   contents: read
 
+# Two full runs never publish at the same time.
+concurrency:
+  group: probe-${{ inputs.tools && github.run_id || 'full' }}
+
 jobs:
   list:
     runs-on: ubuntu-24.04
@@ -49,6 +53,8 @@ jobs:
         slug: ${{ fromJSON(needs.list.outputs.slugs) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # the tools under test run in this job
       - uses: actions/setup-node@v4
         with:
           node-version: "lts/*"
@@ -62,5 +68,49 @@ jobs:
           path: results/
           retention-days: 30
 
-  # collect job (lane A1): downloads all r-* artifacts, runs collect/collect.py, and on full runs
-  # (inputs.tools empty) commits data/ and deploys the site.
+  collect:
+    needs: [list, probe]
+    if: ${{ always() && needs.list.result == 'success' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write   # commit data/ on full runs
+      actions: write    # start pages.yml (a push made with GITHUB_TOKEN starts no workflow)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r-*
+          path: /tmp/results
+      - name: Unit tests
+        run: python3 -m unittest discover collect
+      - name: Collect
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -o pipefail
+          python3 collect/collect.py /tmp/results | tee /tmp/table.txt
+          { echo '```'; cat /tmp/table.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: collected-data
+          path: data/
+          retention-days: 30
+      # Only full runs (no "tools" input; the schedule too) are published.
+      - name: Commit data
+        if: ${{ inputs.tools == '' && github.ref == 'refs/heads/main' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "Data: full run $(date -u +%F)" -m "Made by Smith, an AI agent (Smith Lab, Synapsis Analytics)."
+          for i in 1 2 3 4 5; do
+            git pull --rebase && git push && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: Start the site build
+        if: ${{ inputs.tools == '' && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main || echo "::warning::pages.yml could not be started"
