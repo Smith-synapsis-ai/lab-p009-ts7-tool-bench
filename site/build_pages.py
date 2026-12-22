@@ -3,8 +3,9 @@
 
     python3 site/build_pages.py [--root .] [--out _site]
 
-Reads data/matrix.json, data/upstream.json, data/changes.json, data/history.csv and
-fixtures/*/tool.json. Standard library only. While data/matrix.json does not exist, the
+Reads data/matrix.json, data/upstream.json, data/changes.json, data/errors.json, data/history.csv
+and fixtures/*/tool.json. Every error text in data/errors.json keeps its page, also when no tool
+prints it any more. Standard library only. While data/matrix.json does not exist, the
 pages are built from site/testdata/ and every page says so and asks not to be indexed.
 
 Everything that comes from data is escaped. Sentences about a tool are written here from
@@ -45,7 +46,9 @@ VERDICTS = {
     "refuses-install": ("bad", "✗", "Install refused", "npm refused the install, and the tool failed our fixture when we forced it."),
     "unclear": ("none", "?", "Not settled", "Our fixture passed neither on TypeScript {ts} nor on TypeScript 6, so it proves nothing."),
 }
-CATEGORIES = {"dts": "declaration files", "test": "testing", "docs": "documentation", "codegen": "code generation", "analysis": "code analysis"}
+# category -> heading on the index page, in page order; an unknown category goes under "other"
+CATEGORIES = {"runner": "Running TypeScript", "test": "Testing", "linter": "Linting", "bundler": "Bundlers and their plugins", "dts": "Declaration files", "transform": "Compiler transforms and add-ons",
+              "framework": "Frameworks", "codegen": "Code generation", "analysis": "Code analysis", "docs": "Documentation", "types": "Libraries: do their types check?", "other": "Other tools"}
 
 
 # ------------------------------------------------------------------ small helpers
@@ -122,14 +125,41 @@ class Site:
         self.ts = ".".join(self.version.split(".")[:2])
         self.tools = sorted((Tool(self, t) for t in self.matrix.get("tools") or [] if slugify(t.get("slug"))), key=lambda t: t.name.lower().lstrip("@"))
         self.settled = [t for t in self.tools if t.verdict != "unclear"]
+        self.noun = "tools and libraries" if any(t.category == "types" for t in self.settled) else "tools"
         self.errors, seen = [], set()
         for t in self.tools:
             if t.error_slug and t.error_slug not in seen:
                 seen.add(t.error_slug)
                 self.errors.append(t)
+        by_slug, known = {t.d["slug"]: t for t in self.tools}, load(data / "errors.json", {})
+        self.old_errors = [OldError(self, slugify(k), e, by_slug.get(e.get("slug"))) for k, e in sorted(known.items())
+                           if slugify(k) and slugify(k) not in seen and isinstance(e, dict) and (e.get("text") or "").strip()]
 
     def count(self, *verdicts) -> int:
         return sum(t.verdict in verdicts for t in self.tools)
+
+
+def headline(error: str) -> str:
+    """The one error line people will paste: the tool's own, not npm's."""
+    lines = [x.strip() for x in error.splitlines() if x.strip()]
+    line = ([x for x in lines if not x.lower().startswith("npm err")] or lines or [""])[0]
+    return re.sub(r"^(\[(!|ERROR|error)\]\s*)+", "", line) or line      # log level marks, not part of the message
+
+
+class OldError:
+    """An error text that an earlier run saw and the newest one did not. `tool` is None when we no longer test the tool."""
+
+    def __init__(self, site: Site, slug: str, d: dict, tool):
+        self.site, self.slug, self.tool = site, slug, tool
+        self.text = d["text"].strip()
+        self.headline = headline(self.text)
+        self.name = (tool.name if tool else "") or d.get("name") or d.get("slug") or "a tool"
+        self.version, self.ts = d.get("tool_version") or "", d.get("typescript") or site.version
+        self.first, self.last = d.get("first_seen"), d.get("last_seen")
+
+    @property
+    def id(self) -> str:
+        return f"{self.name} {self.version}".strip()
 
 
 class Tool:
@@ -137,6 +167,7 @@ class Tool:
         fx = site.fixtures.get(d.get("slug"), {})
         self.site, self.d, self.fx = site, d, fx
         self.slug = slugify(d["slug"])
+        self.category = d.get("category") if d.get("category") in CATEGORIES else "other"
         self.package = d.get("package") or fx.get("package") or d["slug"]
         self.name = d.get("name") or fx.get("name") or self.package
         self.version = d.get("tool_version") or ""
@@ -158,6 +189,12 @@ class Tool:
         if not self.route_result and self.route_deps and set(self.route_deps) <= set(fx.get("extra_deps") or []):
             self.route_result = "in-fixture"       # the normal check already installs it
         self.route_cmd = "npm i -D " + " ".join(self.route_deps) + (" --legacy-peer-deps" if ran and ran.get("legacy_peer_deps") else "")
+        # a pre-release of the tool, tested next to TypeScript latest; it never changes the verdict
+        pre, ran = d.get("next") or {}, self.checks.get("next")
+        self.next_version, self.next_tag = str(pre.get("version") or ""), str(pre.get("tag") or "")
+        self.next_result = (fix.get("next") or ("pass" if ran.get("pass") else "fail")) if ran and self.next_version else ""
+        self.next_cmd = f"npm i -D {self.package}@{self.next_version} typescript@latest" + (" --legacy-peer-deps" if ran and ran.get("legacy_peer_deps") else "")
+        self.next_error = str(pre.get("error") or "")
         self.what = d.get("what_is_tested") or fx.get("what_is_tested") or ""
         self.command = d.get("command") or fx.get("command") or ""
         self.peer = d.get("peer_typescript") or ""
@@ -178,10 +215,7 @@ class Tool:
 
     @property
     def headline(self) -> str:
-        """The one error line people will paste: the tool's own, not npm's."""
-        lines = [x.strip() for x in self.error.splitlines() if x.strip()]
-        line = ([x for x in lines if not x.lower().startswith("npm err")] or lines or [""])[0]
-        return re.sub(r"^(\[(!|ERROR|error)\]\s*)+", "", line) or line      # log level marks, not part of the message
+        return headline(self.error)
 
     @property
     def npm_says(self) -> str:
@@ -200,9 +234,16 @@ class Tool:
 
     @property
     def ready(self) -> dict:
-        """A release that upstream calls ready for TypeScript 7, unless it is the one we tested."""
+        """A release that upstream calls ready for TypeScript 7, unless it is one we tested."""
         r = self.up.get("ts7_ready_release")
-        return r if isinstance(r, dict) and r.get("version") != self.version else {}
+        return r if isinstance(r, dict) and r.get("version") not in (self.version, self.next_version or None) else {}
+
+    @property
+    def next_id(self) -> str:
+        return self.next_version + (f" (npm tag `{self.next_tag}`)" if self.next_tag else "")
+
+    def next_sentence(self) -> str:
+        return f"The pre-release {self.next_id} passed our fixture on TypeScript {self.site.ts}: `{self.next_cmd}`." if self.next_result == "pass" and self.verdict != "unclear" else ""
 
     def answer(self) -> str:
         """The verdict in one or two sentences."""
@@ -280,6 +321,8 @@ th,td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bott
 thead th{font-size:.86rem;color:var(--soft);border-bottom-color:var(--soft)}
 tbody th{font-weight:600}
 .n{white-space:nowrap}td .soft,th .soft{display:block;font-weight:400}
+.row{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.5rem 1.2rem}.jump{gap:.2rem 1.1rem;font-size:.95rem}.jump li{color:var(--soft)}.jump a{display:inline-block;padding:.2rem 0}
+tbody .group th{padding-top:1.7rem;font-size:1.06rem;border-bottom-color:var(--soft)}
 details{border-top:1px solid var(--line);padding:.6rem 0}
 summary{cursor:pointer}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1.2rem;margin:.8rem 0}
@@ -292,7 +335,9 @@ footer::before{content:"";display:block;border-top:1px solid var(--line);margin-
 .stack tr{display:block;border-bottom:1px solid var(--line);padding:.8rem 0}
 .stack th,.stack td{display:block;border:0;padding:.12rem 0}
 .stack td[data-label]::before{content:attr(data-label) ": ";color:var(--soft)}
-.stack td .soft{display:inline}
+.stack td .soft{display:inline}.stack .nil{display:none}
+.stack .ver{display:inline;color:var(--soft)}.stack .ver::before{content:none!important}.stack tr:not(.group) th:has(+.ver){display:inline;padding-right:.5rem}
+.stack .group{padding:1.4rem 0 .3rem;border-bottom-color:var(--soft)}.stack .group th{padding:0}
 dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.6rem}}
 """.strip()
 
@@ -406,7 +451,8 @@ def run_text(c: dict) -> str:
 
 def checks_table(t: Tool) -> str:
     labels = {"latest": "TypeScript latest, normal install", "forced": "TypeScript latest, forced install", "alias": "TypeScript 6 alias" + (", forced install" if t.alias_forced else ""),
-              "ts7_route": "TypeScript latest, plus " + " ".join(t.route_deps), "ts6": "TypeScript 6 itself (typescript@6)"}
+              "ts7_route": "TypeScript latest, plus " + " ".join(t.route_deps), "ts6": "TypeScript 6 itself (typescript@6)",
+              "next": f"TypeScript latest, with the pre-release {t.next_version}"}
     if t.verdict in ("works", "own-typescript"):
         labels["alias"] += " (not needed)"
     rows = []
@@ -414,7 +460,7 @@ def checks_table(t: Tool) -> str:
         c = t.checks.get(mode)
         if not c:
             continue
-        ts = c.get("typescript") or (t.site.version if mode in ("latest", "forced", "ts7_route") else "")
+        ts = c.get("typescript") or (t.site.version if mode in ("latest", "forced", "ts7_route", "next") else "")
         rows.append(f'<tr><th scope="row">{esc(label)}</th><td data-label="TypeScript">{esc(ts or "unknown")}</td><td data-label="Install">{esc(install_text(c))}</td>'
                     f'<td data-label="Run">{esc(run_text(c))}</td><td data-label="Result">{result(c.get("pass"))}</td></tr>')
     return table(["Check", "TypeScript", "Install", "Run", "Result"], rows) if rows else ""
@@ -427,7 +473,7 @@ def fix_section(t: Tool, level="h2") -> str:
     out = [f'<{level} id="fix">How to fix {esc(t.name)} with TypeScript {esc(t.site.ts)}</{level}>']
     if t.alias == "pass":
         c = t.checks.get("alias") or {}
-        out.append("<p><strong>Give the tool TypeScript 6 under the usual name.</strong> "
+        out.append(f"<p><strong>{'Check your project with TypeScript 6.' if t.category == 'types' else 'Give the tool TypeScript 6 under the usual name.'}</strong> "
                    + prose(f"With this alias, {t.id} passed our fixture" + (f" (TypeScript {c['typescript']})" if c.get("typescript") else "") + ":") + "</p>" + pre(t.alias_cmd, True))
         if t.alias_forced:
             out.append("<p>npm refuses the alias as well, because the peer range leaves out TypeScript 6. That is why the command has <code>--legacy-peer-deps</code>.</p>")
@@ -449,6 +495,11 @@ def fix_section(t: Tool, level="h2") -> str:
                    + pre(f"npm i -D {t.package} typescript@latest --legacy-peer-deps", True))
     elif t.verdict == "refuses-install":
         out.append(f"<p><strong>Forcing the install did not help.</strong> With <code>--legacy-peer-deps</code> npm installs {esc(t.name)}, but it still failed our fixture.</p>")
+    if t.next_result == "pass":
+        out.append(f"<p><strong>Or use the pre-release {esc(t.next_version)}.</strong> {prose(f'{t.name} {t.next_id} passed our fixture next to TypeScript {t.site.version}. It is not the normal release yet, so expect changes:')}</p>{pre(t.next_cmd, True)}")
+    elif t.next_result == "fail":
+        out.append(f"<p><strong>The pre-release {esc(t.next_version)} did not help.</strong> {prose(f'We tested {t.name} {t.next_id} next to TypeScript {t.site.version}, and it did not pass our fixture')}"
+                   + (f":</p>{pre(t.next_error, True)}" if t.next_error else ".</p>"))
     if t.ready:
         tag, version = t.ready.get("tag") or t.ready.get("version"), t.ready.get("version") or ""
         out.append(f"<p><strong>Or try a newer release.</strong> {esc(t.name)} {esc(version)} says it is ready for TypeScript 7 ({link(t.ready.get('evidence_url'), t.ready.get('evidence') or 'see the project')}). We have not tested it.</p>"
@@ -467,6 +518,9 @@ def route_section(t: Tool) -> str:
 def why(t: Tool) -> str:
     base = (f"TypeScript 7 is a rewrite in Go. Its npm package no longer has the JavaScript compiler API that TypeScript 6 had, and 7.1 added a "
             f'<a href="{MS71}">new, different API</a> under other import paths. ')
+    if t.category == "types":
+        return (f"<p>This fixture has no tool in between: TypeScript's own <code>tsc</code> checks a file that uses the types of {esc(t.name)}. TypeScript 7 is a rewrite in Go, "
+                f"and {esc(t.site.version)} reported this error in a file that TypeScript 6 accepts.</p>")
     if t.route_result == "pass" and t.route.get("note"):       # the project told us what is missing
         return f"<p>{base}{prose(t.route['note'])}</p>"
     if t.uses_api is True and not t.silent:
@@ -517,11 +571,9 @@ def tool_page(t: Tool) -> str:
     site, q = t.site, f"Does {t.name} work with TypeScript {t.site.ts}?"
     lead, fix = t.answer(), t.fix_sentence()
     body = [f"<h1>{esc(q)}</h1>", f"<p>{badge(t.verdict)}</p>", f'<p class="lead">{prose(lead)}</p>']
-    if "`npm i " in fix:                           # the command on its own line, ready to copy
-        words, _, command = fix.partition("`")
-        body.append(f'<p class="lead">{prose(words.strip())}</p>{pre(command.rstrip(".`"), True)}')
-    elif fix:
-        body.append(f'<p class="lead">{prose(fix)}</p>')
+    for text in filter(None, (fix, t.next_sentence())):
+        words, npm, command = text.partition("`npm i ")          # the command on its own line, ready to copy
+        body.append(f'<p class="lead">{prose(words.strip())}</p>' + (pre("npm i " + command.rstrip(".`"), True) if npm else ""))
     body.append(f'<p class="soft">Tested <time datetime="{esc(t.at)}">{day(t.at)}</time> on GitHub Actions: <code>{esc(t.package)}@{esc(t.version or "unknown")}</code> with <code>typescript@{esc(site.version)}</code>.</p>')
     if t.error and t.verdict in ("crashes", "refuses-install"):
         body.append(f"<h2>{esc(clip(t.headline, 90))}</h2>")
@@ -534,6 +586,8 @@ def tool_page(t: Tool) -> str:
     body += [fix_section(t), route_section(t), upstream_section(t), "<h2>What we tested</h2>"]
     if t.what:
         body.append(f"<p>{prose(t.what)} A real project does more than this fixture, so your result can differ.</p>")
+    if t.fx.get("notes"):
+        body.append(f"<p>{prose(t.fx['notes'])}</p>")
     body.append(checks_table(t))
     env = site.env
     facts = [("Tool", f"<code>{esc(t.package)}@{esc(t.version or 'unknown')}</code>"), ("Install", f"<code>{esc(t.install_command('latest'))}</code>"),
@@ -545,15 +599,16 @@ def tool_page(t: Tool) -> str:
         links.append(link(f"{REPO}/tree/main/fixtures/{t.d['slug']}", "the fixture"))
     links += [link(report_url(t), "report a wrong result")]
     body.append(f"<p>{', '.join(links)}.</p>")
-    logs = [(m, (t.d.get("logs") or {}).get(m)) for m in ("latest", "forced", "alias", "ts7_route", "ts6")]
-    names = {"latest": "TypeScript latest", "forced": "TypeScript latest, forced install", "alias": "TypeScript 6 alias", "ts7_route": "TypeScript latest, with the extra package", "ts6": "TypeScript 6 itself"}
+    logs = [(m, (t.d.get("logs") or {}).get(m)) for m in ("latest", "forced", "alias", "ts7_route", "ts6", "next")]
+    names = {"next": f"TypeScript latest, with the pre-release {t.next_version}", "latest": "TypeScript latest", "forced": "TypeScript latest, forced install", "alias": "TypeScript 6 alias", "ts7_route": "TypeScript latest, with the extra package", "ts6": "TypeScript 6 itself"}
     logs = [(names[m], x) for m, x in logs if x]
     if logs:
         body.append("<h2>Logs</h2>" + "".join(f"<details><summary>End of the log: {esc(n)}</summary>{pre(x)}</details>" for n, x in logs))
     body.append(history_section(t))
-    near = [x for x in site.tools if x is not t and x.d.get("category") == t.d.get("category")]
+    near = [x for x in site.tools if x is not t and x.category == t.category]
     if near:
         body.append('<h2>Similar tools</h2><ul class="links">' + "".join(f'<li><a href="../{x.slug}/">Does {esc(x.name)} work with TypeScript {esc(site.ts)}?</a> {badge(x.verdict)}</li>' for x in near) + "</ul>")
+    fix = " ".join(x for x in (fix, t.next_sentence()) if x)
     faq = [(q, " ".join(x for x in (lead, fix) if x))]
     if fix and t.error:
         faq.append((f"How do I fix \"{clip(t.headline, 160)}\"?", fix))
@@ -570,7 +625,7 @@ def error_page(t: Tool) -> str:
     lead = f"{t.id} prints this error with TypeScript {site.version}, {how}."
     if t.npm_error:
         lead = f"npm prints this error when you install {t.id} next to TypeScript {site.version}."
-    fix = t.fix_sentence()
+    fix = " ".join(x for x in (t.fix_sentence(), t.next_sentence()) if x)
     body = [f"<h1>{esc(clip(head, 220))}</h1>", f'<p class="lead">{prose(lead)} {prose(fix)}</p>',
             f'<p class="soft">Seen in our test of <time datetime="{esc(t.at)}">{day(t.at)}</time>.</p>', "<h2>The exact text</h2>", pre(t.error, True),
             "<h2>Why it happens</h2>", why(t), fix_section(t)]
@@ -579,6 +634,34 @@ def error_page(t: Tool) -> str:
         body.append('<h2>Other tools with the same message</h2><ul class="links">' + "".join(f'<li><a href="../{x.error_slug}/">{esc(x.name)}</a></li>' for x in same) + "</ul>")
     body.append(f'<h2>The full test</h2><p><a href="../../{t.url()}">Does {esc(t.name)} work with TypeScript {esc(site.ts)}?</a> has every check, the versions and the logs.</p>')
     return page(site, f"errors/{t.error_slug}/", f"{clip(head, 95)} – TypeScript {site.ts}, {t.name}", f"{lead} {fix} Exact text: {clip(head, 120)}", "\n".join(x for x in body if x))
+
+
+def old_error_page(e: OldError) -> str:
+    """The text is not in the newest results. Say so first, then what the tool does today."""
+    site, t = e.site, e.tool
+    seen = f"We last saw this error on {day(e.last)}, from {e.id} with TypeScript {e.ts}."
+    fix = extra = ""
+    if not t:
+        today = f"We no longer test {e.name}, so we do not know if it still prints this."
+    else:
+        if t.verdict in ("works", "own-typescript"):
+            newer = t.version != e.version
+            today = f"{t.id}, tested on {day(t.at)}, no longer prints it: {'that release' if newer else 'the same release'} passed our fixture with TypeScript {site.version}."
+            fix = (f"<h2>How to fix it</h2><p>Update {esc(t.name)}. This release passed our fixture:</p>" + pre(f"npm i -D {t.package}@{t.version}", True)) if newer and t.version else ""
+        elif t.verdict == "unclear":
+            today = f"Our newest test of {t.id}, on {day(t.at)}, gave no verdict."
+        else:
+            today = f"{t.id}, tested on {day(t.at)}, {'still fails our fixture' if t.verdict != 'works-forced' else 'passes only when the install is forced'}, but this is no longer the error we see."
+            if t.error_slug:
+                extra = f'<p>Today it prints: <a href="../{t.error_slug}/"><code>{esc(clip(t.headline, 200))}</code></a></p>'
+            fix = fix_section(t)
+    body = [f"<h1>{esc(clip(e.headline, 220))}</h1>", f'<p class="lead">{esc(seen)} {esc(today)}</p>', extra,
+            "<h2>The exact text</h2>", pre(e.text, True), fix]
+    if e.first and e.last and e.first != e.last:
+        body.append(f'<p class="soft">Seen in our tests from {day(e.first)} to {day(e.last)}.</p>')
+    body.append(f'<h2>The full test</h2><p><a href="../../{t.url()}">Does {esc(t.name)} work with TypeScript {esc(site.ts)}?</a> has every check, the versions and the logs of the newest run.</p>' if t
+                else '<p><a href="../../">All tools we test now</a></p>')
+    return page(site, f"errors/{e.slug}/", f"{clip(e.headline, 95)} – TypeScript {'.'.join(e.ts.split('.')[:2])}, {e.id}, last seen {day(e.last)}", f"{seen} {today}", "\n".join(x for x in body if x))
 
 
 # ------------------------------------------------------------------ index, feed, sitemap, 404
@@ -590,6 +673,7 @@ def fix_cell(t: Tool) -> str:
         return "Not known"
     out = ['<a href="#alias">TypeScript 6 alias</a>'] if t.alias == "pass" else []
     out += [f"adding <code>{esc(' '.join(t.route_deps))}</code>"] if t.route_result == "pass" else []
+    out += [f"pre-release <code>{esc(t.next_version)}</code>"] if t.next_result == "pass" else []
     out += ["<code>typescript@6</code>"] if t.alias != "pass" and t.ts6 == "pass" else []
     out += ["<code>--legacy-peer-deps</code>"] if t.verdict == "works-forced" else []
     text = " or ".join(out) or "None found"
@@ -597,14 +681,19 @@ def fix_cell(t: Tool) -> str:
 
 
 def matrix_rows(site) -> list[str]:
-    rows = []
-    for t in site.tools:
+    rows, last = [], None
+    order = list(CATEGORIES)
+    for t in sorted(site.tools, key=lambda t: order.index(t.category)):          # stable: by name within a category
+        if t.category != last:
+            last = t.category
+            rows.append(f'<tr class="group" id="c-{last}"><th scope="colgroup" colspan="5">{esc(CATEGORIES[last])}</th></tr>')
         issue = t.up.get("issue") or {}
         num = re.search(r"/(?:issues|pull|discussions)/(\d+)", str(issue.get("url") or ""))
         text = (f"#{num[1]}" if num else "link") + (f" ({issue['state']})" if issue.get("state") else "")
-        rows.append(f'<tr id="{t.slug}"><th scope="row"><a href="{t.url()}">{esc(t.name)}</a></th><td data-label="Version" class="n">{esc(t.version or "unknown")}</td>'
-                    f'<td data-label="Result">{badge(t.verdict)}</td><td data-label="Fix that worked">{fix_cell(t)}</td>'
-                    f'<td data-label="Project issue" class="n">{link(issue["url"], text) if issue.get("url") else "None listed"}</td></tr>')
+        nofix, noissue = ' class="nil"' if t.verdict in ("works", "own-typescript") else "", "" if issue.get("url") else " nil"    # hidden on phones
+        rows.append(f'<tr id="{t.slug}"><th scope="row"><a href="{t.url()}">{esc(t.name)}</a></th><td data-label="Version" class="n ver">{esc(t.version or "unknown")}</td>'
+                    f'<td data-label="Result">{badge(t.verdict)}</td><td data-label="Fix that worked"{nofix}>{fix_cell(t)}</td>'
+                    f'<td data-label="Project issue" class="n{noissue}">{link(issue["url"], text) if issue.get("url") else "None listed"}</td></tr>')
     return rows
 
 
@@ -612,7 +701,7 @@ def summary(site) -> str:
     """The state of the matrix in two or three sentences."""
     n, ok = len(site.settled), site.count("works", "own-typescript")
     crash, refused, forced = site.count("crashes"), site.count("refuses-install"), site.count("works-forced")
-    text = f"{ok} of {some(n, 'tool')} installed normally next to TypeScript {site.version} and passed our fixture. "
+    text = f"{ok} of {some(n, 'tool') if n == 1 else f'{n} {site.noun}'} installed normally next to TypeScript {site.version} and passed our fixture. "
     parts = [f"{crash} installed and then failed" if crash else "", f"npm refused {refused}, and forcing did not help" if refused else "",
              f"npm refused {forced} more, but forcing worked" if forced else ""]
     parts = [p for p in parts if p]
@@ -624,33 +713,46 @@ def summary(site) -> str:
     return text
 
 
+def overview(site) -> str:
+    """Counts per result, and links to the groups of the table."""
+    counts = "".join(f"<li>{badge(v)} {site.count(v)}</li>" for v in VERDICTS if site.count(v))
+    groups = [(c, sum(t.category == c for t in site.tools)) for c in CATEGORIES]
+    jump = "".join(f'<li><a href="#c-{c}">{esc(CATEGORIES[c].split(":")[0])}</a> {n}</li>' for c, n in groups if n)
+    return f'<ul class="row">{counts}</ul><ul class="row jump">{jump}</ul>' if counts else ""
+
+
 def data_files(site) -> list[str]:
-    return ["matrix.json"] + [f for f in ("history.csv", "upstream.json", "changes.json") if (site.data / f).exists() or (f == "upstream.json" and site.sample)]
+    return ["matrix.json"] + [f for f in ("history.csv", "upstream.json", "changes.json", "errors.json") if (site.data / f).exists() or (f == "upstream.json" and site.sample)]
 
 
 def index_page(site) -> str:
     n, env = len(site.settled), site.env
-    title = f"Does it work with TypeScript {site.ts}? Tested daily: {n} TypeScript tools"
+    title = f"Does it work with TypeScript {site.ts}? Tested daily: {n} TypeScript {site.noun}"
     lead = summary(site)
     unclear = site.count("unclear")
     body = [f"<h1>Does it work with TypeScript {esc(site.ts)}?</h1>", f'<p class="lead">{prose(lead)}</p>',
             f'<p class="soft">Last run: <time datetime="{esc(site.at)}">{day(site.at)}</time>, typescript@{esc(site.version)}'
             + (f", {link(site.matrix['run_url'], 'run log')}" if site.matrix.get("run_url") else "") + ". Tested every day with the newest release of each tool.</p>",
-            '<h2 id="tools">Every tool, with the fix that worked</h2>', table(["Tool", "Version", "Result", "Fix that worked", "Project issue"], matrix_rows(site)),
+            '<h2 id="tools">Every tool, with the fix that worked</h2>', overview(site), table(["Tool", "Version", "Result", "Fix that worked", "Project issue"], matrix_rows(site)),
             "<h2>What the results mean</h2><dl>" + "".join(f"<dt>{badge(v)}</dt><dd>{prose(m[3].format(ts=site.ts))}</dd>" for v, m in VERDICTS.items() if site.count(v) or v != "unclear") + "</dl>",
             f"<p>{esc(some(unclear, 'tool'))} {'is' if unclear == 1 else 'are'} not settled and not counted above.</p>" if unclear else "", alias_block(site)]
     if site.errors:
         body.append('<h2 id="errors">Error messages we saw</h2><p>The exact text each failing tool printed. Open one for the cause and the fix.</p><ul class="links">'
                     + "".join(f'<li><a href="errors/{t.error_slug}/"><code>{esc(clip(t.headline, 160))}</code></a> <span class="soft">{esc(t.name)}</span></li>' for t in site.errors) + "</ul>")
+    if site.old_errors:
+        body.append(f"<details><summary>{some(len(site.old_errors), 'older message')} that no tool prints in the newest run</summary>" + '<ul class="links">'
+                    + "".join(f'<li><a href="errors/{e.slug}/"><code>{esc(clip(e.headline, 160))}</code></a> <span class="soft">{esc(e.id)}, last seen {day(e.last)}</span></li>' for e in site.old_errors) + "</ul></details>")
     where = ", ".join(x for x in (env.get("os"), f"Node {env['node']}" if env.get("node") else "", f"npm {env['npm']}" if env.get("npm") else "") if x)
     body.append(f"""<h2 id="method">How we test</h2>
-<p>Each tool has a small fixture: one or two source files and the config the tool needs. On a clean GitHub Actions runner{' (' + esc(where) + ')' if where else ''} we do up to five checks:</p>
+<p>Each tool has a small fixture: one or two source files and the config the tool needs. On a clean GitHub Actions runner{' (' + esc(where) + ')' if where else ''} we do up to six checks:</p>
 <ol><li>Install the tool with <code>typescript@latest</code> and run it.</li>
 <li>If npm refuses the install, force it with <code>--legacy-peer-deps</code> and run it.</li>
 <li>Install it with the TypeScript 6 alias and run it. If npm refuses that too, force it.</li>
 <li>If the project or its error message names an extra package for TypeScript 7, add that package and run it again.</li>
-<li>If everything failed so far, try <code>typescript@6</code> itself.</li></ol>
-<p>If a tool passes none of the checks, we blame the fixture and publish no verdict.</p>
+<li>If everything failed so far, try <code>typescript@6</code> itself.</li>
+<li>If the normal release did not pass and the project has a pre-release that may fix it, install that exact version with <code>typescript@latest</code> and run it. This never changes the result in the table.</li></ol>
+<p>If the normal release of a tool passes none of the checks, we blame the fixture and publish no verdict.</p>
+{'<p>For a library, the fixture is a file that uses its types, and TypeScript itself is the tool: the project runs <code>tsc</code> on it.</p>' if site.noun != 'tools' else ''}
 <p>A pass means the tool passed our fixture. Your project uses more features, so run your own build before you upgrade. The <a href="{REPO}/tree/main/fixtures">fixtures</a> and the <a href="{REPO}/tree/main/probe">test script</a> are public.</p>
 <h2 id="data">Data and corrections</h2>
 <p>Free to use under <a href="{CC0}">CC0</a>: {', '.join(f'<a href="data/{f}">{f}</a>' for f in data_files(site))}. The <a href="feed.xml">Atom feed</a> has an entry when a result or a tool version changes.</p>
@@ -658,10 +760,10 @@ def index_page(site) -> str:
     first = min([str(c.get("date")) for c in site.changes if c.get("date")] + [str(t.d["since"]) for t in site.tools if t.d.get("since")] + [site.at[:10]] or [""])
     kinds = {"matrix.json": "application/json", "history.csv": "text/csv"}
     ld = {"@context": "https://schema.org", "@type": "Dataset", "@id": BASE + "#dataset", "name": f"TypeScript {site.ts} tool test matrix",
-          "description": f"Daily automated tests of {n} TypeScript tools with TypeScript {site.version}: whether npm installs each tool, whether it passes a small fixture, the exact error it prints, "
+          "description": f"Daily automated tests of {n} TypeScript {site.noun} with TypeScript {site.version}: whether npm installs each tool, whether it passes a small fixture, the exact error it prints, "
                          "and whether Microsoft's TypeScript 6 alias fixes it. Made and run by Smith, an AI agent of Synapsis Analytics.",
           "url": BASE, "license": CC0, "isAccessibleForFree": True, "creator": CREATOR, "dateModified": stamp(site.at), "temporalCoverage": first + "/..",
-          "keywords": ["TypeScript 7", f"TypeScript {site.ts}", "npm", "peer dependencies", "typescript6 alias"] + [t.name for t in site.settled[:40]],
+          "keywords": ["TypeScript 7", f"TypeScript {site.ts}", "npm", "peer dependencies", "typescript6 alias"] + [t.name for t in site.settled],
           "distribution": [{"@type": "DataDownload", "name": f, "encodingFormat": kinds[f], "contentUrl": f"{BASE}data/{f}"} for f in data_files(site) if f in kinds]}
     return page(site, "", title, lead, "\n".join(x for x in body if x), [ld], wide=True)
 
@@ -681,7 +783,7 @@ def feed(site) -> str:
         t = names.get(c.get("slug"))
         text = change_text(c, t.name if t else str(c.get("slug")))
         url = BASE + (t.url() if t else "")
-        key = slugify("-".join(str(c.get(k) or "") for k in ("date", "slug", "from", "to", "tool_version")))
+        key = slugify("-".join(str(c.get(k) or "") for k in ("date", "slug", "from", "to", "tool_version", "next")))
         entries.append(f"<entry><title>{esc(plain(text))}</title><id>{BASE}feed/{key}</id><link href=\"{esc(url)}\"/><updated>{esc(stamp(c.get('date')))}</updated>"
                        f"<summary>{esc(plain(t.answer() + ' ' + t.fix_sentence()) if t else text)}</summary></entry>")
     return (f'<?xml version="1.0" encoding="UTF-8"?>\n<feed xmlns="http://www.w3.org/2005/Atom">\n<title>TypeScript {esc(site.ts)} tool matrix: changes</title>\n<id>{BASE}feed.xml</id>\n'
@@ -697,7 +799,7 @@ def sitemap(site, paths) -> str:
 
 def not_found(site) -> str:
     links = "".join(f'<li><a href="{BASE}{t.url()}">Does {esc(t.name)} work with TypeScript {esc(site.ts)}?</a></li>' for t in site.tools)
-    body = (f"<h1>This page is not here</h1><p>An error page moves when a tool starts to print a different message. Find the tool in this list, or go to <a href=\"{BASE}\">the full matrix</a>.</p>"
+    body = (f"<h1>This page is not here</h1><p>Find the tool in this list, or go to <a href=\"{BASE}\">the full matrix</a>.</p>"
             f'<ul class="links">{links}</ul>')
     return page(site, "404.html", f"Page not found – TypeScript {site.ts} tool matrix", "Page not found.", body, index=False)
 
@@ -712,6 +814,7 @@ def build(root: Path, out: Path) -> list[str]:
     pages = {"": index_page(site)}
     pages.update({t.url(): tool_page(t) for t in site.tools})
     pages.update({f"errors/{t.error_slug}/": error_page(t) for t in site.errors})
+    pages.update({f"errors/{e.slug}/": old_error_page(e) for e in site.old_errors})
     for path, text in pages.items():
         (out / path).mkdir(parents=True, exist_ok=True)
         (out / path / "index.html").write_text(text, encoding="utf-8")
@@ -722,7 +825,7 @@ def build(root: Path, out: Path) -> list[str]:
     (out / "404.html").write_text(not_found(site), encoding="utf-8")
     (out / ".nojekyll").write_text("", encoding="utf-8")
     (out / "data").mkdir()
-    for name in ("matrix.json", "history.csv", "upstream.json", "changes.json"):
+    for name in ("matrix.json", "history.csv", "upstream.json", "changes.json", "errors.json"):
         if (site.data / name).exists():
             shutil.copy(site.data / name, out / "data" / name)
     if site.sample:                                # these copies carry "sample": true
@@ -730,7 +833,7 @@ def build(root: Path, out: Path) -> list[str]:
         if not site.has_upstream:
             (out / "data" / "upstream.json").write_text(json.dumps(site.upstream_raw, ensure_ascii=False, indent=1), encoding="utf-8")
     shutil.copy(root / "LICENSE-DATA", out / "data" / "LICENSE")
-    print(f"build_pages: {len(site.tools)} tool pages, {len(site.errors)} error pages, {len(listed)} URLs in sitemap.xml" + (" (SAMPLE DATA)" if site.sample else ""))
+    print(f"build_pages: {len(site.tools)} tool pages, {len(site.errors)} error pages, {len(site.old_errors)} pages of older errors, {len(listed)} URLs in sitemap.xml" + (" (SAMPLE DATA)" if site.sample else ""))
     return listed
 
 

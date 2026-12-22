@@ -1,0 +1,14 @@
+{
+  "slug": "quicktype",
+  "package": "quicktype",
+  "name": "quicktype",
+  "category": "codegen",
+  "uses_ts_api": true,
+  "command": "npx quicktype --src-lang typescript --lang schema --out schema.json src/types.ts && node check.mjs",
+  "expect_files": [
+    "schema.json"
+  ],
+  "expect_output": "fixture-ok",
+  "what_is_tested": "Reads one TypeScript interface (--src-lang typescript), writes a JSON Schema and checks its properties and required list.",
+  "notes": "The TypeScript input goes through quicktype-typescript-input, which depends on its own pinned typescript version."
+}

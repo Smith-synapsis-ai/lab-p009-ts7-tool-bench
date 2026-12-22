@@ -1,0 +1,192 @@
+{
+ "angular-compiler-cli-ts2-parsecommandline-is-not-a-function": {
+  "text": "TypeError: ts2.parseCommandLine is not a function",
+  "slug": "angular-compiler-cli",
+  "name": "Angular compiler CLI (ngc)",
+  "tool_version": "22.3.4",
+  "typescript": "7.1.2",
+  "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "astro-check-does-not-currently-support-typescript-7-0-to": {
+  "text": "[ERROR] [check] astro check does not currently support TypeScript 7.0. To continue using astro check, install TypeScript 6 instead.",
+  "slug": "astro-check",
+  "name": "@astrojs/check",
+  "tool_version": "0.9.12",
+  "typescript": "7.1.2",
+  "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "fork-ts-checker-webpack-plugin-typescript-1-typescript-readconfigfile-is-not-a-function": {
+  "text": "TypeError: typescript_1.typescript.readConfigFile is not a function",
+  "slug": "fork-ts-checker-webpack-plugin",
+  "name": "fork-ts-checker-webpack-plugin",
+  "tool_version": "9.2.4",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "madge-cannot-read-properties-of-undefined-reading-cjs": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'Cjs')",
+  "slug": "madge",
+  "name": "Madge",
+  "tool_version": "8.0.0",
+  "typescript": "7.1.2",
+  "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "nestjs-cli-the-installed-typescript-version-does-not-expose-the": {
+  "text": "Error The installed TypeScript version (7.1.2) does not expose the programmatic compiler API that the Nest CLI requires. TypeScript 7.0 ships the \"tsc\" executable only; the compiler API is expected to return in 7.1. Please install TypeScript 6 (e.g. \"npm i -D typescript@^6\") until then.",
+  "slug": "nestjs-cli",
+  "name": "NestJS CLI (nest build)",
+  "tool_version": "12.0.15",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "openapi-typescript-cannot-read-properties-of-undefined-reading-createkeywordtypenode": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'createKeywordTypeNode')",
+  "slug": "openapi-typescript",
+  "name": "openapi-typescript",
+  "tool_version": "7.13.0",
+  "typescript": "7.1.2",
+  "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "react-docgen-typescript-cannot-read-properties-of-undefined-reading-react": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'React')",
+  "slug": "react-docgen-typescript",
+  "name": "react-docgen-typescript",
+  "tool_version": "2.4.0",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "rollup-plugin-dts-requires-the-typescript-compiler-api-the-installed-typescript": {
+  "text": "[!] Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.",
+  "slug": "rollup-plugin-dts",
+  "name": "rollup-plugin-dts",
+  "tool_version": "6.5.1",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "rollup-plugin-typescript-cannot-read-properties-of-undefined-reading-es2015": {
+  "text": "[!] TypeError: Cannot read properties of undefined (reading 'ES2015')",
+  "slug": "rollup-plugin-typescript",
+  "name": "@rollup/plugin-typescript",
+  "tool_version": "12.4.0",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "rollup-plugin-typescript2-tsmodule-createdocumentregistry-is-not-a-function": {
+  "text": "[!] TypeError: tsModule.createDocumentRegistry is not a function",
+  "slug": "rollup-plugin-typescript2",
+  "name": "rollup-plugin-typescript2",
+  "tool_version": "0.37.0",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "svelte-check-no-svelte-file-is-part-of-the-typescript": {
+  "text": "SvelteCheckTs7Error: No Svelte file is part of the TypeScript program of ./tsconfig.json, and it doesn't have a \"contentMappers\" entry, so TypeScript 7 doesn't check Svelte files. Either",
+  "slug": "svelte-check",
+  "name": "svelte-check",
+  "tool_version": "4.8.2",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "ts-jest-the-typescript-compiler-typescript-does-not-expose-the": {
+  "text": "The TypeScript compiler \"typescript\" (version 7.1.2) does not expose the JavaScript compiler API required by ts-jest. To use TypeScript 7 for project type-checking, install it as \"@typescript/native\" and alias \"@typescript/typescript6\" as \"typescript\" for ts-jest.",
+  "slug": "ts-jest",
+  "name": "ts-jest",
+  "tool_version": "29.4.15",
+  "typescript": "7.1.2",
+  "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "ts-node-cannot-read-properties-of-undefined-reading-fileexists": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
+  "slug": "ts-node",
+  "name": "ts-node",
+  "tool_version": "10.9.2",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "ts-patch-cannot-read-properties-of-undefined-reading-linefeed": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'LineFeed')",
+  "slug": "ts-patch",
+  "name": "ts-patch",
+  "tool_version": "4.0.1",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "tsup-rollup-plugin-dts-requires-the-typescript-compiler-api": {
+  "text": "Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.",
+  "slug": "tsup",
+  "name": "tsup",
+  "tool_version": "9.0.0",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "typedoc-cannot-read-properties-of-undefined-reading-propertydeclaration": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'PropertyDeclaration')",
+  "slug": "typedoc",
+  "name": "TypeDoc",
+  "tool_version": "0.28.20",
+  "typescript": "7.1.2",
+  "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "typescript-eslint-does-not-support-ts-7-0": {
+  "text": "typescript-eslint does not support TS 7.0.",
+  "slug": "typescript-eslint",
+  "name": "typescript-eslint",
+  "tool_version": "8.77.0",
+  "typescript": "7.1.2",
+  "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "vite-plugin-dts-unplugin-dts-the-installed-typescript-package-does-not": {
+  "text": "Error: [unplugin-dts] The installed \"typescript\" package does not provide the JavaScript Compiler API (this happens with TypeScript 7+), and the fallback \"@typescript/typescript6\" was not found.",
+  "slug": "vite-plugin-dts",
+  "name": "vite-plugin-dts",
+  "tool_version": "5.1.2",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "vue-tsc-package-subpath-is-not-defined-by-exports-in": {
+  "text": "Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './lib/tsc' is not defined by \"exports\" in ./node_modules/typescript/package.json",
+  "slug": "vue-tsc",
+  "name": "vue-tsc",
+  "tool_version": "3.4.4",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ }
+}

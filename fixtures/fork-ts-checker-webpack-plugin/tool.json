@@ -1,6 +1,8 @@
 {
   "slug": "fork-ts-checker-webpack-plugin",
   "package": "fork-ts-checker-webpack-plugin",
+  "next_spec": "10.0.0-alpha.1",
+  "next_tag": "alpha",
   "name": "fork-ts-checker-webpack-plugin",
   "category": "bundler",
   "uses_ts_api": true,

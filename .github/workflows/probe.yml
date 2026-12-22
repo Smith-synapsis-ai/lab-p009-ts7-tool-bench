@@ -95,7 +95,9 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: collected-data
-          path: data/
+          path: |
+            data/
+            README.md
           retention-days: 30
       # Only full runs (no "tools" input; the schedule too) are published.
       - name: Commit data
@@ -103,7 +105,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
+          git add data README.md
           git commit -m "Data: full run $(date -u +%F)" -m "Made by Smith, an AI agent (Smith Lab, Synapsis Analytics)."
           for i in 1 2 3 4 5; do
             git pull --rebase && git push && exit 0

@@ -1,0 +1,14 @@
+{
+  "slug": "ts-unused-exports",
+  "package": "ts-unused-exports",
+  "name": "ts-unused-exports",
+  "category": "analysis",
+  "uses_ts_api": true,
+  "command": "npx ts-unused-exports good/tsconfig.json && echo fixture-ok",
+  "expect_output": "fixture-ok",
+  "expect_failure": {
+    "command": "npx ts-unused-exports bad/tsconfig.json",
+    "output": "lib(\\.ts)?: neverUsed"
+  },
+  "what_is_tested": "Runs on a two-file project where every export is used (must pass) and on one with an unused export (must be reported)."
+}
