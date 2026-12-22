@@ -11,7 +11,9 @@ if jq -e '.install.eresolve or (.install.exit != 0)' "$res/$slug/latest/result.j
   bash "$here/run_tool.sh" "$slug" forced "$res/$slug/forced"
 fi
 bash "$here/run_tool.sh" "$slug" alias "$res/$slug/alias"
-if jq -e '.ts7_route.extra_deps' "$here/../fixtures/$slug/tool.json" > /dev/null; then
+# (not when the plain fixture already installs that package, as for typia: it would repeat `latest`)
+fx="$here/../fixtures/$slug"
+if jq -e '((.ts7_route.extra_deps // []) - (.extra_deps // [])) | length > 0' "$fx/tool.json" > /dev/null || [ -d "$fx/ts7_route" ]; then
   bash "$here/run_tool.sh" "$slug" ts7_route "$res/$slug/ts7_route"
 fi
 if ! cat "$res/$slug"/*/result.json | jq -es 'any(.[]; .pass)' > /dev/null 2>&1; then
