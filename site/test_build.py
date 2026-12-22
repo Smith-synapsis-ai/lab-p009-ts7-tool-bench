@@ -188,6 +188,24 @@ class Build(unittest.TestCase):
         self.assertIn("npm i -D ts-jest@next", self.pages["tools/ts-jest/index.html"].text)
         self.assertIn("We have not tested it", self.pages["tools/ts-jest/index.html"].text)
 
+    def test_what_collect_adds(self):
+        """Fields written by collect.py beyond the plan: missing, own_typescript, tested_at; npm's error as the only error."""
+        m = self.real(ts_morph={"own_typescript": {"version": "6.0.3", "how": "bundled"}, "tested_at": "2026-12-20T07:00:00Z"},
+                      typedoc={"error": 'npm error ERESOLVE unable to resolve dependency tree: peer typescript@"6.0.x" from typedoc@0.28.20', "error_slug": "typedoc-eresolve"},
+                      ts_loader={"fix": {"alias": "fail"}})
+        vue = next(t for t in m["tools"] if t["slug"] == "vue-tsc")
+        vue.update(error=None, error_slug=None)
+        vue["checks"]["latest"].update(run_exit=0, missing=["deliberate-error:TS2322"])
+        self.make(m)
+        text = lambda slug: self.pages[f"tools/{slug}/index.html"].text
+        self.assertIn("did not report a deliberate mistake in our fixture", text("vue-tsc"))
+        self.assertIn("its own copy of TypeScript 6.0.3", text("ts-morph"))
+        self.assertIn("tested 20 Dec 2026", self.pages["tools/ts-morph/index.html"].title)
+        self.assertIn("npm stops with:", text("typedoc"))
+        self.assertIn("npm prints this error when you install", self.pages["errors/typedoc-eresolve/index.html"].text)
+        self.assertIn("do not add the alias for this tool", text("ts-loader"))
+        self.assertIn('typedoc@0.28.20 asks for typescript@"5.0.x || 5.9.x || 6.0.x"', text("typedoc"))
+
     def test_feed(self):
         self.make(self.real(), None, [{"date": "2026-12-22", "slug": "ts-node", "from": None, "to": "crashes", "tool_version": "10.9.2", "text": None},
                                       {"date": "2026-12-23", "slug": "gone", "from": "crashes", "to": "works", "tool_version": "1", "text": "gone 1 now passes"}])

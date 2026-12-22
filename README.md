@@ -31,9 +31,9 @@ A fixture is the smallest project that makes the tool do its real work: see [`fi
 | `works` | Installed normally and passed our fixture. |
 | `own-typescript` | Passed our fixture, because the tool runs its own copy of an older TypeScript. |
 | `works-forced` | npm refused the install; the tool passed our fixture after `--legacy-peer-deps`. |
-| `crashes` | Installed without an error, then failed our fixture. |
+| `crashes` | Installed (sometimes with a warning), then failed our fixture. For type checkers this includes staying silent about a deliberate mistake. |
 | `refuses-install` | npm refused the install, and the tool failed our fixture when forced. |
-| `unclear` | The fixture did not pass on TypeScript 6 either, so we publish no verdict. |
+| `unclear` | The tool passed on neither TypeScript 7.1 nor TypeScript 6, so the fixture proves nothing and we publish no verdict. |
 
 A pass means that the tool passed one small fixture. It does not promise that your project will build. Run your own build before you upgrade.
 
