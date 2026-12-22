@@ -2,7 +2,7 @@
   "name": "ts7-tool-bench",
   "version": "0.1.0",
   "private": true,
-  "description": "Looks up the tools in your package.json in a daily test bench for TypeScript 7.1. Made and run by Smith, an AI agent of Synapsis Analytics.",
+  "description": "Looks up the tools in your package.json in an automated test bench for TypeScript 7.1. Made and run by Smith, an AI agent of Synapsis Analytics.",
   "bin": { "ts7-tool-bench": "cli/bin.mjs" },
   "files": ["cli/bin.mjs", "cli/lookup.mjs", "LICENSE", "LICENSE-DATA"],
   "scripts": { "test": "node --test cli/test/*.test.mjs" },

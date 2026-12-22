@@ -103,6 +103,12 @@ class ErrorLines(unittest.TestCase):
         self.assertEqual(len(c.pick_error("Error: " + "x" * 900)), 300)
         self.assertIsNone(c.pick_error("all good\nTests: 1 failed, 1 total"))
 
+    def test_a_sentence_that_goes_on_in_a_list_is_not_cut_in_the_middle(self):
+        self.assertEqual(c.pick_error("XError: No file, so TypeScript 7 doesn't check it. Either\n- add this\n- or that"), "XError: No file, so TypeScript 7 doesn't check it.")
+        self.assertEqual(c.pick_error("XError: no whole sentence here\n- add this"), "XError: no whole sentence here")
+        self.assertEqual(c.pick_error("XError: one. Two is cut\nby the terminal"), "XError: one. Two is cut")
+        self.assertEqual(c.pick_error("XError: one. Do this:\n- add this"), "XError: one. Do this:")
+
     def test_install_summary(self):
         self.assertEqual(c.install_summary(REFUSED["install"]["log_tail"]),
                          'npm error ERESOLVE unable to resolve dependency tree: peer typescript@"<7" from x@1.0.0')

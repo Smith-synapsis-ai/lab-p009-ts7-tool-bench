@@ -43,7 +43,9 @@ def fix_cell(t):
     if fix.get("alias") == "pass":
         out.append("TypeScript 6 alias" + legacy("alias"))
     if fix.get("ts7_route") == "pass":
-        out.append("adding " + code(" ".join((t.get("ts7_route") or {}).get("extra_deps") or [])) + legacy("ts7_route"))
+        route = t.get("ts7_route") or {}
+        config = (route.get("config") or {}).get("file")
+        out.append("adding " + code(" ".join(route.get("extra_deps") or [])) + (f" and a {code(config)} entry" if config else "") + legacy("ts7_route"))
     if fix.get("next") == "pass" and t.get("next"):
         out.append("pre-release " + code(t["next"].get("version")) + legacy("next"))
     if fix.get("alias") != "pass" and fix.get("ts6") == "pass":

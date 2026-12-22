@@ -160,7 +160,7 @@
   "last_seen": "2026-12-22"
  },
  "svelte-check-no-svelte-file-is-part-of-the-typescript": {
-  "text": "SvelteCheckTs7Error: No Svelte file is part of the TypeScript program of ./tsconfig.json, and it doesn't have a \"contentMappers\" entry, so TypeScript 7 doesn't check Svelte files. Either",
+  "text": "SvelteCheckTs7Error: No Svelte file is part of the TypeScript program of ./tsconfig.json, and it doesn't have a \"contentMappers\" entry, so TypeScript 7 doesn't check Svelte files.",
   "slug": "svelte-check",
   "name": "svelte-check",
   "tool_version": "4.8.2",

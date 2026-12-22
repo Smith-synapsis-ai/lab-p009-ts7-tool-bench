@@ -1,4 +1,4 @@
-# Does it work with TypeScript 7.1? ts-node, ts-jest, typescript-eslint, vue-tsc, tsup and other tools, tested daily since 22 December 2026
+# Does it work with TypeScript 7.1? ts-node, ts-jest, typescript-eslint, vue-tsc, tsup and other tools, tested since 22 December 2026
 
 You upgraded to TypeScript 7 and a tool stopped, or npm refuses to install it (`npm error ERESOLVE`)? This repository installs popular TypeScript tools next to `typescript@latest`, runs each one on a small project, and publishes the exact error and the fix that worked. The tests started on 22 December 2026 and are set to run once a day.
 
@@ -82,7 +82,7 @@ It needs Node 20 or newer and has no dependencies. It installs nothing in your p
 
 ## The matrix
 
-Each tool links to its page with the exact error text, the commands and the logs. The daily run rewrites this table.
+Each tool links to its page with the exact error text, the commands and the logs. Every full run rewrites this table.
 
 <!-- matrix:start -->
 **70 tools, last full run 22 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 23 · ✅ Passed, own TypeScript: 12 · ❌ Installs, then fails: 24 · ❌ Install refused: 11
@@ -119,7 +119,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [rollup-plugin-typescript2](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/rollup-plugin-typescript2/) | 0.37.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [@rollup/plugin-typescript](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/rollup-plugin-typescript/) | 12.4.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [Stryker TypeScript checker](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/stryker-typescript-checker/) | 10.2.0 | ❌ Installs, then fails | TypeScript 6 alias |
-| [svelte-check](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/svelte-check/) | 4.8.2 | ❌ Installs, then fails | TypeScript 6 alias or adding `@sveltejs/ts-content-mapper` |
+| [svelte-check](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/svelte-check/) | 4.8.2 | ❌ Installs, then fails | TypeScript 6 alias or adding `@sveltejs/ts-content-mapper` and a `tsconfig.json` entry |
 | [@sveltejs/package](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/sveltejs-package/) | 4.0.1 | ✅ Passed | Nothing to fix |
 | [@swc-node/register](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/swc-node-register/) | 1.12.1 | ❌ Install refused | TypeScript 6 alias |
 | [TanStack Query for React (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tanstack-react-query/) | 5.108.9 | ✅ Passed | Nothing to fix |
@@ -192,8 +192,9 @@ Fixtures in the category `types` test a library, not a tool: TypeScript's own `t
 ## Data
 
 - [`matrix.json`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/data/matrix.json): the current result for every tool, with errors, fixes and log tails
-- `data/history.csv`: one row per tool per daily run
+- `data/history.csv`: one row per tool per full run
 - `data/changes.json`: every change of verdict or tool version, also as an [Atom feed](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/feed.xml)
+- `data/upstream.json`: what each tool's own project says about TypeScript 7, with the state of its issues and pull requests; `upstream.yml` is set to read them again once a day
 - `data/errors.json`: every error message a tool has printed since we started, with the release that last printed it. Each one keeps its page on the site.
 
 ## Corrections and suggestions

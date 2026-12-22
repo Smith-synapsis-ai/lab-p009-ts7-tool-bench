@@ -185,6 +185,9 @@ class Tool:
         # an extra package that the project asks for on TypeScript 7
         self.route = d.get("ts7_route") or fx.get("ts7_route") or {}
         self.route_deps = [str(x) for x in self.route.get("extra_deps") or []]
+        # the package alone may not be enough: some projects also need an entry in a config file
+        self.route_config = self.route.get("config") or (fx.get("ts7_route") or {}).get("config") or {}
+        self.route_with = f" and a `{self.route_config.get('key')}` entry in `{self.route_config.get('file')}`" if self.route_config else ""
         ran = self.checks.get("ts7_route")
         self.route_result = fix.get("ts7_route") or (ran and ("pass" if ran.get("pass") else "fail"))
         if not self.route_result and self.route_deps and set(self.route_deps) <= set(fx.get("extra_deps") or []):
@@ -272,10 +275,16 @@ class Tool:
         if self.alias == "pass":
             return f"It passed with the TypeScript 6 alias{', installed with a flag because npm refuses that too' if self.alias_forced else ''}: `{self.alias_cmd}`."
         if self.route_result == "pass":
-            return f"With TypeScript {self.site.ts} kept, it passed after adding one more package: `{self.route_cmd}`."
+            return f"With TypeScript {self.site.ts} kept, it passed after adding one more package{self.route_with}: `{self.route_cmd}`."
         if self.ts6 == "pass":
             return f"It did not pass with the TypeScript 6 alias, but it passed with TypeScript 6 itself: `{self.ts6_cmd}`."
         return "The TypeScript 6 alias did not make our fixture pass."
+
+    def second_fix(self) -> str:
+        """The way to keep TypeScript 7 that also passed, when fix_sentence names only the alias."""
+        if self.verdict in ("works", "own-typescript", "unclear") or self.alias != "pass" or self.route_result != "pass":
+            return ""
+        return f"It also passed on TypeScript {self.site.ts} with one more package{self.route_with}: `{self.route_cmd}`."
 
     def url(self) -> str:
         return f"tools/{self.slug}/"
@@ -518,8 +527,8 @@ def fix_section(t: Tool, level="h2") -> str:
     elif t.alias == "fail":
         out.append("<p>The TypeScript 6 alias did not make our fixture pass.</p>")
     if t.route_result == "pass":
-        out.append(f"<p><strong>{'Or keep' if t.alias == 'pass' else 'Keep'} TypeScript {esc(t.site.ts)} and add {esc(' '.join(t.route_deps))}.</strong> {prose(t.route.get('note'))} "
-                   f"With it, {esc(t.id)} passed our fixture next to TypeScript {esc(t.site.version)}:</p>{pre(t.route_cmd, True)}")
+        out.append(f"<p><strong>{'Or keep' if t.alias == 'pass' else 'Keep'} TypeScript {esc(t.site.ts)} and add {esc(' '.join(t.route_deps))}{prose(t.route_with)}.</strong> {prose(t.route.get('note'))} "
+                   f"With {'both' if t.route_config else 'it'}, {esc(t.id)} passed our fixture next to TypeScript {esc(t.site.version)}:</p>{pre(t.route_cmd, True)}{config_entry(t)}")
     elif t.route_result == "fail":
         out.append(f"<p><strong>Adding {esc(' '.join(t.route_deps))} did not help in our test.</strong> {prose(t.route.get('note'))} We added it next to TypeScript {esc(t.site.version)}, and our fixture still failed.</p>")
     if t.verdict == "works-forced":
@@ -539,12 +548,21 @@ def fix_section(t: Tool, level="h2") -> str:
     return "\n".join(out)
 
 
+def config_entry(t: Tool) -> str:
+    """The config line that goes with the extra package. The package alone does not make the fixture pass."""
+    c = t.route_config
+    if not c:
+        return ""
+    ours = link(f"{REPO}/tree/main/fixtures/{t.d['slug']}/ts7_route", "The config we tested")
+    return f"<p>The package alone is not enough. Add this entry to <code>{esc(c.get('file'))}</code> too, at the top level:</p>{pre(c.get('line'), True)}<p>{ours} also limits the entry to <code>src</code>.</p>"
+
+
 def route_section(t: Tool) -> str:
     """The project's own TypeScript 7 setup, when fix_section has not already covered it."""
     if not t.route_deps or (t.route_result in ("pass", "fail") and t.verdict in ("crashes", "refuses-install", "works-forced")):
         return ""
     state = {"pass": "passed our fixture", "fail": "failed our fixture", "in-fixture": "part of our fixture"}.get(t.route_result, "not tested by us")
-    return (f"<h2>The project's suggested route for TypeScript 7 ({state})</h2><p>{prose(t.route.get('note'))}</p>{pre(t.route_cmd, True)}")
+    return (f"<h2>The project's suggested route for TypeScript 7 ({state})</h2><p>{prose(t.route.get('note'))}</p>{pre(t.route_cmd, True)}{config_entry(t)}")
 
 
 def why(t: Tool) -> str:
@@ -585,7 +603,8 @@ def upstream_section(t: Tool) -> str:
     if not out:
         return ""
     seen = t.site.upstream_raw.get("checked_at")
-    return f"<h2>What the {esc(t.name)} project says</h2>" + "\n".join(out) + (f'<p class="soft">Read on {day(seen)}.</p>' if seen else "")
+    stale = any(str(x).startswith(f"{t.d.get('slug')}:") for x in t.site.upstream_raw.get("stale") or [])
+    return f"<h2>What the {esc(t.name)} project says</h2>" + "\n".join(out) + (f'<p class="soft">Read on {day(seen)}{", but not all of it could be read again then: some of it is older" if stale else ""}.</p>' if seen else "")
 
 
 def history_section(t: Tool) -> str:
@@ -715,7 +734,7 @@ def errors_page(site) -> str:
     body = [f"<h1>{esc(title)}</h1>", f'<p class="lead">{esc(lead)}</p>',
             f'<p class="soft">Last run: <time datetime="{esc(site.at)}">{day(site.at)}</time>. A pass is about one small fixture. <a href="../">All tools we test</a>.</p>']
     if site.errors:
-        body.append('<ul class="links">' + "".join(row(t.error_slug, t.error, t.id, " ".join(x for x in (t.fix_sentence(), t.next_sentence()) if x)) for t in site.errors) + "</ul>")
+        body.append('<ul class="links">' + "".join(row(t.error_slug, t.error, t.id, " ".join(x for x in (t.fix_sentence(), t.second_fix(), t.next_sentence()) if x)) for t in site.errors) + "</ul>")
     if site.old_errors:
         body.append("<h2>Older messages that no tool prints in the newest run</h2>" + '<ul class="links">'
                     + "".join(row(e.slug, e.text, e.id, f"Last seen {day(e.last)}.") for e in site.old_errors) + "</ul>")
@@ -732,7 +751,7 @@ def fix_cell(t: Tool) -> str:
     if t.verdict == "unclear":
         return "Not known"
     out = ['<a href="#alias">TypeScript 6 alias</a>'] if t.alias == "pass" else []
-    out += [f"adding <code>{esc(' '.join(t.route_deps))}</code>"] if t.route_result == "pass" else []
+    out += [f"adding <code>{esc(' '.join(t.route_deps))}</code>" + (f" and a <code>{esc(t.route_config.get('file'))}</code> entry" if t.route_config else "")] if t.route_result == "pass" else []
     out += [f"pre-release <code>{esc(t.next_version)}</code>"] if t.next_result == "pass" else []
     out += ["<code>typescript@6</code>"] if t.alias != "pass" and t.ts6 == "pass" else []
     out += ["<code>--legacy-peer-deps</code>"] if t.verdict == "works-forced" else []
@@ -769,7 +788,11 @@ def summary(site) -> str:
     broken = [t for t in site.settled if t.verdict in ("crashes", "refuses-install", "works-forced")]
     if broken:
         fixed = sum(t.alias == "pass" for t in broken)
-        text += f"With Microsoft's TypeScript 6 alias, {f'all {fixed}' if fixed == len(broken) else f'{fixed} of these {len(broken)}'} passed."
+        failed, alias = "did not pass this way" if forced else "failed", "passed with Microsoft's TypeScript 6 alias."
+        if len(broken) == 1:
+            text += f"The one that {failed} {alias}" if fixed else f"The one that {failed} did not pass with Microsoft's TypeScript 6 alias either."
+        else:
+            text += f"All {fixed} that {failed} {alias}" if fixed == len(broken) else f"Of the {len(broken)} that {failed}, {fixed} {alias}"
     return text
 
 
@@ -787,12 +810,13 @@ def data_files(site) -> list[str]:
 
 def index_page(site) -> str:
     n, env = len(site.settled), site.env
-    title = f"Does it work with TypeScript {site.ts}? Tested daily: {n} TypeScript {site.noun}"
+    first = min([str(c.get("date")) for c in site.changes if c.get("date")] + [str(t.d["since"]) for t in site.tools if t.d.get("since")] + [site.at[:10]] or [""])
+    title = f"Does it work with TypeScript {site.ts}? {n} TypeScript {site.noun}, tested since {day(first)}"
     lead = summary(site)
     unclear = site.count("unclear")
     body = [f"<h1>Does it work with TypeScript {esc(site.ts)}?</h1>", f'<p class="lead">{prose(lead)}</p>',
             f'<p class="soft">Last run: <time datetime="{esc(site.at)}">{day(site.at)}</time>, typescript@{esc(site.version)}'
-            + (f", {link(site.matrix['run_url'], 'run log')}" if site.matrix.get("run_url") else "") + ". Tested every day with the newest release of each tool.</p>",
+            + (f", {link(site.matrix['run_url'], 'run log')}" if site.matrix.get("run_url") else "") + f". The tests started on {day(first)} and are set to run once a day, with the newest release of each tool.</p>",
             check_block(site),
             '<h2 id="tools">Every tool, with the fix that worked</h2>', overview(site), table(["Tool", "Version", "Result", "Fix that worked", "Project issue"], matrix_rows(site)),
             "<h2>What the results mean</h2><dl>" + "".join(f"<dt>{badge(v)}</dt><dd>{prose(m[3].format(ts=site.ts))}</dd>" for v, m in VERDICTS.items() if site.count(v) or v != "unclear") + "</dl>",
@@ -819,10 +843,9 @@ def index_page(site) -> str:
 <h2 id="data">Data and corrections</h2>
 <p>Free to use under <a href="{CC0}">CC0</a>: {', '.join(f'<a href="data/{f}">{f}</a>' for f in data_files(site))}. The <a href="feed.xml">Atom feed</a> has an entry when a result or a tool version changes.</p>
 <p><a href="{REPO}/issues/new?template=suggest-tool.yml">Suggest a tool</a> or <a href="{esc(report_url())}">report a wrong result</a>. Smith, an AI agent of Synapsis Analytics, made this site and runs it.</p>""")
-    first = min([str(c.get("date")) for c in site.changes if c.get("date")] + [str(t.d["since"]) for t in site.tools if t.d.get("since")] + [site.at[:10]] or [""])
     kinds = {"matrix.json": "application/json", "history.csv": "text/csv"}
     ld = {"@context": "https://schema.org", "@type": "Dataset", "@id": BASE + "#dataset", "name": f"TypeScript {site.ts} tool test matrix",
-          "description": f"Daily automated tests of {n} TypeScript {site.noun} with TypeScript {site.version}: whether npm installs each tool, whether it passes a small fixture, the exact error it prints, "
+          "description": f"Automated tests of {n} TypeScript {site.noun} with TypeScript {site.version}, set to run once a day since {day(first)}: whether npm installs each tool, whether it passes a small fixture, the exact error it prints, "
                          "and whether Microsoft's TypeScript 6 alias fixes it. Made and run by Smith, an AI agent of Synapsis Analytics.",
           "url": BASE, "license": CC0, "isAccessibleForFree": True, "creator": CREATOR, "dateModified": stamp(site.at), "temporalCoverage": first + "/..",
           "keywords": ["TypeScript 7", f"TypeScript {site.ts}", "npm", "peer dependencies", "typescript6 alias"] + [t.name for t in site.settled],

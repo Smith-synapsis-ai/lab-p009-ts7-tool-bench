@@ -17,7 +17,7 @@ const ALIAS = "typescript@npm:@typescript/typescript6";
 const SECTIONS = ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"];
 const HELP = `npx -y --allow-git=root github:${REPO} [folder or package.json] [options]
 
-Looks up your dependencies in a daily test bench: did the tool pass our fixture with
+Looks up your dependencies in an automated test bench: did the tool pass our fixture with
 TypeScript 7.1, and if not, which fix worked? Reads one package.json (default: the one
 in this folder) and downloads the public results. It sends nothing about your project.
 
@@ -67,7 +67,7 @@ export function inRange(version, range) {
   if (!v) return null;
   if (text === version) return true;
   if (v[4]) return null;
-  if (text === "latest") return true;                      // we test the latest release every day
+  if (text === "latest") return true;                      // we test the latest release
   const at = v.slice(1, 4).map(Number);
   let unknown = false;
   for (const part of text.split("||")) {
@@ -119,8 +119,9 @@ export function fixes(t) {
     out.push({ kind, text: text + (legacy && mode !== "forced" ? " with --legacy-peer-deps" : ""), command: command + (legacy ? " --legacy-peer-deps" : "") });
   };
   const extra = (t.ts7_route?.extra_deps || []).join(" ");
+  const config = t.ts7_route?.config?.file;
   if (fix.alias === "pass") add("typescript-6-alias", "alias", "TS 6 alias", `npm i -D ${ALIAS}`);
-  if (fix.ts7_route === "pass" && extra) add("extra-package", "ts7_route", `adding ${extra}`, `npm i -D ${extra}`);
+  if (fix.ts7_route === "pass" && extra) add("extra-package", "ts7_route", `adding ${extra}${config ? ` and a ${config} entry` : ""}`, `npm i -D ${extra}`);
   if (fix.next === "pass" && t.next?.version) add("pre-release", "next", `pre-release ${t.next.version}`, `npm i -D ${t.package}@${t.next.version} typescript@latest`);
   if (fix.alias !== "pass" && fix.ts6 === "pass") add("typescript-6", "ts6", "typescript@6 (not the alias)", "npm i -D typescript@6");
   if (t.verdict === "works-forced") add("forced-install", "forced", "--legacy-peer-deps", `npm i -D ${t.package} typescript@latest`);

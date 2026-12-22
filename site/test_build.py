@@ -117,7 +117,7 @@ class Build(unittest.TestCase):
 
     def test_titles(self):
         self.make()
-        self.assertEqual(self.pages["index.html"].title, "Does it work with TypeScript 7.1? Tested daily: 7 TypeScript tools")
+        self.assertEqual(self.pages["index.html"].title, "Does it work with TypeScript 7.1? 7 TypeScript tools, tested since 22 Dec 2026")
         self.assertEqual(self.pages["tools/ts-jest/index.html"].title, "Does ts-jest work with TypeScript 7.1? – tested 22 Dec 2026")
         err = next(p for n, p in self.pages.items() if n.startswith("errors/ts-node"))
         self.assertTrue(err.title.startswith("TypeError: Cannot read properties of undefined (reading 'fileExists')"))
@@ -270,6 +270,36 @@ class Build(unittest.TestCase):
         self.assertIn("You do not need the TypeScript 6 alias", text("ts-loader"))
         self.assertIn("suggested route for TypeScript 7 (not tested by us)", text("ts-jest"))
 
+    def test_every_fix_that_passed_is_on_the_errors_page(self):
+        """The list of errors named only the alias when a second way had passed too; an extra package may also need a config entry."""
+        config = {"file": "tsconfig.json", "key": "contentMappers", "line": '"contentMappers": [{ "package": "mapper" }]'}
+        fix = {"alias": "pass", "ts7_route": "pass"}
+        m = self.real(ts_node={"ts7_route": {"extra_deps": ["helper"], "note": "x"}, "fix": fix}, vue_tsc={"ts7_route": {"extra_deps": ["mapper"], "note": "x", "config": config}, "fix": fix})
+        self.make(m)
+        listing = self.pages["errors/index.html"].text
+        self.assertIn("It also passed on TypeScript 7.1 with one more package: npm i -D helper.", listing)
+        self.assertIn("with one more package and a contentMappers entry in tsconfig.json: npm i -D mapper.", listing)
+        self.assertIn("adding mapper and a tsconfig.json entry", self.pages["index.html"].text)
+        self.assertNotIn("adding helper and a", self.pages["index.html"].text)
+        self.assertIn("The package alone is not enough", self.pages["tools/vue-tsc/index.html"].text)
+        self.assertIn(config["line"], self.pages["tools/vue-tsc/index.html"].text)
+        self.assertNotIn("The package alone is not enough", self.pages["tools/ts-node/index.html"].text)
+
+    def test_the_alias_count_names_its_group(self):
+        """"32 of these 35" read as the 35 that passed, but it meant the 35 that failed."""
+        site = lambda *rows: bp.summary(type("S", (), {"settled": [type("T", (), {"verdict": v, "alias": a}) for v, a in rows], "noun": "tools", "version": "7.1.2",
+                                                       "count": lambda self, *vs: sum(v in vs for v, _ in rows)})())
+        self.assertIn("Of the 2 that failed, 1 passed with Microsoft's TypeScript 6 alias.", site(("crashes", "pass"), ("crashes", "fail"), ("works", None)))
+        self.assertIn("All 2 that failed passed with Microsoft's TypeScript 6 alias.", site(("crashes", "pass"), ("refuses-install", "pass")))
+        self.assertIn("Of the 2 that did not pass this way, 1 passed", site(("crashes", "pass"), ("works-forced", "fail")))
+        self.assertIn("The one that failed did not pass with", site(("crashes", "fail"), ("works", None)))
+
+    def test_partly_read_upstream_says_so(self):
+        up = {"checked_at": "2026-12-23T08:11:00Z", "stale": ["ts-node: #1"], "tools": {s: {"notes": "A note."} for s in ("ts-node", "ts-jest")}}
+        self.make(self.real(), up)
+        self.assertIn("Read on 23 Dec 2026, but not all of it could be read again then", self.pages["tools/ts-node/index.html"].text)
+        self.assertIn("Read on 23 Dec 2026.", self.pages["tools/ts-jest/index.html"].text)
+
     def test_pre_release(self):
         """fix.next is listed as a fix, and never changes the verdict."""
         pre = lambda res: {"next": {"version": "10.0.0-alpha.1", "tag": "alpha", "error": None if res == "pass" else "Error: still broken"}, "fix": {"alias": "pass", "next": res}}
@@ -336,7 +366,7 @@ class Build(unittest.TestCase):
         m = self.real(ts_node={"category": "types", "uses_ts_api": False}, ts_loader={"category": "no such thing"})
         self.make(m)
         p = self.pages["index.html"]
-        self.assertTrue(p.title.endswith("TypeScript tools and libraries"))
+        self.assertIn("TypeScript tools and libraries, tested since", p.title)
         ids = [i for i in p.ids if i.startswith("c-")]
         self.assertEqual(ids, [f"c-{c}" for c in bp.CATEGORIES if f"c-{c}" in ids])
         self.assertEqual({h for h in p.links if h.startswith("#c-")}, {"#" + i for i in ids})
@@ -370,6 +400,32 @@ class Build(unittest.TestCase):
         """We report what a fixture did; we do not call a tool supported or compatible."""
         source = (HERE / "build_pages.py").read_text(encoding="utf-8")
         self.assertIsNone(re.search(r"supported|compatib", source, re.I))
+
+
+class RealData(unittest.TestCase):
+    """The repository's own data, built as it is published."""
+
+    # Sentences that a fact check on 22 Dec 2026 found to be wrong or misleading. They must not come back.
+    WRONG = (r"opened it as pull request #3163", r"\d+ of these \d+ passed", r"runs TypeScript 6\.0 and 7\.0", r"gives no timeline", r"tested (daily|every day)")
+
+    @unittest.skipUnless((HERE.parent / "data" / "matrix.json").exists(), "no published data yet")
+    def test_wrong_sentences_do_not_come_back(self):
+        root = HERE.parent
+        tmp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp)
+        with contextlib.redirect_stdout(io.StringIO()):
+            bp.build(root, tmp / "out")
+        texts = {p.relative_to(tmp / "out").as_posix(): p.read_text(encoding="utf-8") for p in (tmp / "out").rglob("*") if p.suffix in (".html", ".xml", ".json")}
+        texts.update({f: (root / f).read_text(encoding="utf-8") for f in ("README.md", "tools/upstream/issues.json")})
+        self.assertGreater(len(texts), 50)
+        for name, text in texts.items():
+            for wrong in self.WRONG:
+                self.assertIsNone(re.search(wrong, " ".join(text.split()), re.I), f"{name}: {wrong}")
+            for block in re.findall(r"<pre class=wrap><code>(.*?)</code></pre>", text, re.S) if name.endswith(".html") else []:
+                self.assertFalse(block.endswith(" Either"), name)
+        errors = [t.get("error") or "" for t in json.loads(texts["data/matrix.json"])["tools"]] + [e["text"] for e in json.loads(texts["data/errors.json"]).values()]
+        for error in errors:
+            self.assertFalse(error.rstrip().endswith(" Either"), error)
 
 
 if __name__ == "__main__":

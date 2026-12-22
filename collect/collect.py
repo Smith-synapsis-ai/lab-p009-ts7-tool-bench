@@ -73,9 +73,18 @@ STRONG = [
 WRAPPER = re.compile(r":$|\bModule (build failed|parse failed|error|warning)\s*(\(from [^)]*\))?$", re.I)
 
 
+def drop_lead_in(line, following):
+    """"It failed. Either" + a list on the next lines -> "It failed.": the start of a sentence that goes on in a list says nothing alone."""
+    if not re.match(r"\s*[-*•]\s", following) or re.search(r"[.!?:;)\]}'\"`]$", line):
+        return line
+    whole = re.match(r"(.*[.!?])\s+\S.*$", line)
+    return whole[1] if whole else line
+
+
 def pick_error(log):
     """The first line that names the real failure, or None. A line that only introduces the failure is the last choice of its group."""
-    lines = [tidy_line(x) for x in clean(log).splitlines()]
+    raw = clean(log).splitlines()
+    lines = [drop_lead_in(tidy_line(x), after) for x, after in zip(raw, raw[1:] + [""])]
     lines = [x for x in lines if x and not NOISE.match(x)]
     for group in STRONG:
         found = [x for x in lines if group.search(x)]
@@ -217,7 +226,9 @@ def fix_text(verdict, pkg, fix, ts, alias_forced=False, ts6=None, route=None, al
         t = f"Passed our fixture with a forced install: npm i -D {pkg} typescript@latest --legacy-peer-deps"
         return t + (f" It also passed with the TypeScript 6 alias: {cmd}" if fix["alias"] == "pass" else "")
     if fix.get("ts7_route") == "pass" and route:
-        keep = f" With TypeScript {v} kept, it passed after adding: npm i -D {' '.join(route['extra_deps'])}. {route.get('note', '')}".rstrip()
+        config = route.get("config") or {}
+        entry = f", and in {config['file']}: {config['line']}" if config else ""
+        keep = f" With TypeScript {v} kept, it passed after adding: npm i -D {' '.join(route['extra_deps'])}{entry}. {route.get('note', '')}".rstrip()
         return (alias + "." + keep) if fix["alias"] == "pass" else keep.strip()
     if fix.get("ts7_route") == "fail" and route and fix["alias"] == "pass":
         return f"{alias}. Keeping TypeScript {v} and adding {' '.join(route['extra_deps'])} did not make our fixture pass."
