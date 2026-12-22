@@ -1,7 +1,7 @@
 {
   "slug": "vite-plugin-dts",
   "mode": "latest",
-  "at": "2026-12-22T08:43:56Z",
+  "at": "2026-12-22T15:19:37Z",
   "package": "vite-plugin-dts",
   "tool_version": "5.1.2",
   "peer_typescript": "",
@@ -23,11 +23,11 @@
   "command": "npx vite build",
   "install": {
     "exit": 0,
-    "seconds": 5,
+    "seconds": 6,
     "eresolve": false,
     "peer_warning": true,
     "legacy_peer_deps": false,
-    "log_tail": "npm warn ERESOLVE overriding peer dependency\nnpm warn ERESOLVE overriding peer dependency\n\nadded 56 packages in 5s"
+    "log_tail": "npm warn ERESOLVE overriding peer dependency\nnpm warn ERESOLVE overriding peer dependency\n\nadded 56 packages in 6s"
   },
   "run": {
     "ran": true,
@@ -36,7 +36,7 @@
     "missing": [
       "dist/answer.d.ts:/doubled: number/"
     ],
-    "log_tail": "\u001b[31mfailed to load config from /tmp/tmp.MNkpgFYJVB/vite.config.mjs\u001b[39m\n\u001b[31merror during build:\n  Error: [unplugin-dts] The installed \"typescript\" package does not provide the JavaScript Compiler API (this happens with TypeScript 7+), and the fallback \"@typescript/typescript6\" was not found.\n  Please install it alongside TypeScript 7:\n    npm install -D @typescript/typescript6\n  This allows TypeScript 7 to be used for compilation while keeping the JS API available for tooling.\n  See: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0-beta/\n      at loadTs (file:///tmp/tmp.MNkpgFYJVB/node_modules/unplugin-dts/dist/shared/unplugin-dts.BdKczvjp.mjs:49:10)\n      at requireTsLoader (file:///tmp/tmp.MNkpgFYJVB/node_modules/unplugin-dts/dist/shared/unplugin-dts.BdKczvjp.mjs:53:13)\n      at file:///tmp/tmp.MNkpgFYJVB/node_modules/unplugin-dts/dist/shared/unplugin-dts.BdKczvjp.mjs:57:23\n      at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n      at async node:internal/modules/esm/loader:650:26\n      at async loadConfigFromBundledFile (file:///tmp/tmp.MNkpgFYJVB/node_modules/vite/dist/node/chunks/node.js:39828:12)\n      at async bundleAndLoadConfigFile (file:///tmp/tmp.MNkpgFYJVB/node_modules/vite/dist/node/chunks/node.js:39674:21)\n      at async loadConfigFromFile (file:///tmp/tmp.MNkpgFYJVB/node_modules/vite/dist/node/chunks/node.js:39634:42)\n      at async resolveConfig (file:///tmp/tmp.MNkpgFYJVB/node_modules/vite/dist/node/chunks/node.js:39233:22)\n      at async createBuilder (file:///tmp/tmp.MNkpgFYJVB/node_modules/vite/dist/node/chunks/node.js:36569:17)\u001b[39m\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory"
+    "log_tail": "\u001b[31mfailed to load config from /tmp/tmp.qQYFBkr6bH/vite.config.mjs\u001b[39m\n\u001b[31merror during build:\n  Error: [unplugin-dts] The installed \"typescript\" package does not provide the JavaScript Compiler API (this happens with TypeScript 7+), and the fallback \"@typescript/typescript6\" was not found.\n  Please install it alongside TypeScript 7:\n    npm install -D @typescript/typescript6\n  This allows TypeScript 7 to be used for compilation while keeping the JS API available for tooling.\n  See: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0-beta/\n      at loadTs (file:///tmp/tmp.qQYFBkr6bH/node_modules/unplugin-dts/dist/shared/unplugin-dts.BdKczvjp.mjs:49:10)\n      at requireTsLoader (file:///tmp/tmp.qQYFBkr6bH/node_modules/unplugin-dts/dist/shared/unplugin-dts.BdKczvjp.mjs:53:13)\n      at file:///tmp/tmp.qQYFBkr6bH/node_modules/unplugin-dts/dist/shared/unplugin-dts.BdKczvjp.mjs:57:23\n      at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n      at async node:internal/modules/esm/loader:650:26\n      at async loadConfigFromBundledFile (file:///tmp/tmp.qQYFBkr6bH/node_modules/vite/dist/node/chunks/node.js:39828:12)\n      at async bundleAndLoadConfigFile (file:///tmp/tmp.qQYFBkr6bH/node_modules/vite/dist/node/chunks/node.js:39674:21)\n      at async loadConfigFromFile (file:///tmp/tmp.qQYFBkr6bH/node_modules/vite/dist/node/chunks/node.js:39634:42)\n      at async resolveConfig (file:///tmp/tmp.qQYFBkr6bH/node_modules/vite/dist/node/chunks/node.js:39233:22)\n      at async createBuilder (file:///tmp/tmp.qQYFBkr6bH/node_modules/vite/dist/node/chunks/node.js:36569:17)\u001b[39m\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory"
   },
   "pass": false
 }

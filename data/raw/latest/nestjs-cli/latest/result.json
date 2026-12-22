@@ -1,9 +1,9 @@
 {
   "slug": "nestjs-cli",
   "mode": "latest",
-  "at": "2026-12-22T08:42:27Z",
+  "at": "2026-12-22T15:18:13Z",
   "package": "@nestjs/cli",
-  "tool_version": "12.0.15",
+  "tool_version": "12.1.0",
   "peer_typescript": "",
   "typescript": {
     "name": "typescript",
@@ -32,18 +32,18 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 114 packages in 6s"
+    "log_tail": "\nadded 127 packages in 6s"
   },
   "run": {
     "ran": true,
     "exit": 1,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [
       "dist/main.js",
       "dist/app.controller.js",
       "output:/fixture-ok/"
     ],
-    "log_tail": "\n\u001b[48;2;210;0;75m\u001b[1m\u001b[38;2;0;0;0m Error \u001b[39m\u001b[22m\u001b[49m The installed TypeScript version (7.1.2) does not expose the programmatic compiler API that the Nest CLI requires. TypeScript 7.0 ships the \"tsc\" executable only; the compiler API is expected to return in 7.1. Please install TypeScript 6 (e.g. \"npm i -D typescript@^6\") until then."
+    "log_tail": "\n\u001b[48;2;210;0;75m\u001b[1m\u001b[38;2;0;0;0m Error \u001b[39m\u001b[22m\u001b[49m The installed TypeScript version (7.1.2) does not expose the programmatic compiler API that the Nest CLI requires. TypeScript 7 moved that API to new entry points, which the CLI doesn't support yet. Please install TypeScript 6 (e.g. \"npm i -D typescript@^6\")."
   },
   "pass": false
 }

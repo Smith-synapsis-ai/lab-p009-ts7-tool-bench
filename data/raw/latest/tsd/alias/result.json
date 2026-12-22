@@ -1,7 +1,7 @@
 {
   "slug": "tsd",
   "mode": "alias",
-  "at": "2026-12-22T08:43:36Z",
+  "at": "2026-12-22T15:19:17Z",
   "package": "tsd",
   "tool_version": "0.33.0",
   "peer_typescript": "",

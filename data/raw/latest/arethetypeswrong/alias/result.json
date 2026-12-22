@@ -1,7 +1,7 @@
 {
   "slug": "arethetypeswrong",
   "mode": "alias",
-  "at": "2026-12-22T08:42:35Z",
+  "at": "2026-12-22T15:18:21Z",
   "package": "@arethetypeswrong/cli",
   "tool_version": "0.18.6",
   "peer_typescript": "",
@@ -32,7 +32,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 57 packages in 829ms"
+    "log_tail": "\nadded 57 packages in 845ms"
   },
   "run": {
     "ran": true,

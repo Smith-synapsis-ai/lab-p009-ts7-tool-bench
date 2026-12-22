@@ -1,7 +1,7 @@
 {
   "slug": "vue-tsc",
   "mode": "latest",
-  "at": "2026-12-22T08:43:50Z",
+  "at": "2026-12-22T15:19:40Z",
   "package": "vue-tsc",
   "tool_version": "3.4.4",
   "peer_typescript": ">=5.0.0",
@@ -23,18 +23,18 @@
   "command": "npx vue-tsc -p tsconfig.json",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": true,
     "legacy_peer_deps": false,
-    "log_tail": "npm warn ERESOLVE overriding peer dependency\nnpm warn ERESOLVE overriding peer dependency\n\nadded 40 packages in 3s"
+    "log_tail": "npm warn ERESOLVE overriding peer dependency\nnpm warn ERESOLVE overriding peer dependency\n\nadded 40 packages in 4s"
   },
   "run": {
     "ran": true,
     "exit": 1,
     "seconds": 0,
     "missing": [],
-    "log_tail": "/tmp/tmp.82idSmaPvT/node_modules/vue-tsc/index.js:71\n                throw err;\n                ^\n\nError [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './lib/tsc' is not defined by \"exports\" in /tmp/tmp.82idSmaPvT/node_modules/typescript/package.json\n    at exportsNotFound (node:internal/modules/esm/resolve:282:10)\n    at packageExportsResolve (node:internal/modules/esm/resolve:630:9)\n    at resolveExports (node:internal/modules/cjs/loader:765:36)\n    at Module._findPath (node:internal/modules/cjs/loader:832:31)\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1596:27)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at require.resolve (node:internal/modules/helpers:336:31)\n    at resolveTscPath (/tmp/tmp.82idSmaPvT/node_modules/vue-tsc/index.js:100:43)\n    at main (/tmp/tmp.82idSmaPvT/node_modules/vue-tsc/index.js:47:45) {\n  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'\n}\n\nNode.js v26.13.1"
+    "log_tail": "/tmp/tmp.LX9XJWhZfE/node_modules/vue-tsc/index.js:71\n                throw err;\n                ^\n\nError [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './lib/tsc' is not defined by \"exports\" in /tmp/tmp.LX9XJWhZfE/node_modules/typescript/package.json\n    at exportsNotFound (node:internal/modules/esm/resolve:282:10)\n    at packageExportsResolve (node:internal/modules/esm/resolve:630:9)\n    at resolveExports (node:internal/modules/cjs/loader:765:36)\n    at Module._findPath (node:internal/modules/cjs/loader:832:31)\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1596:27)\n    at wrapResolveFilename (node:internal/modules/cjs/loader:1145:27)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1196:12)\n    at require.resolve (node:internal/modules/helpers:336:31)\n    at resolveTscPath (/tmp/tmp.LX9XJWhZfE/node_modules/vue-tsc/index.js:100:43)\n    at main (/tmp/tmp.LX9XJWhZfE/node_modules/vue-tsc/index.js:47:45) {\n  code: 'ERR_PACKAGE_PATH_NOT_EXPORTED'\n}\n\nNode.js v26.13.1"
   },
   "pass": false
 }

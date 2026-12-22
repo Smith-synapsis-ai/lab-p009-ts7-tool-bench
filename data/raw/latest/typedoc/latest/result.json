@@ -1,7 +1,7 @@
 {
   "slug": "typedoc",
   "mode": "latest",
-  "at": "2026-12-22T08:43:34Z",
+  "at": "2026-12-22T15:19:23Z",
   "package": "typedoc",
   "tool_version": "",
   "peer_typescript": "",
@@ -19,7 +19,7 @@
     "eresolve": true,
     "peer_warning": true,
     "legacy_peer_deps": false,
-    "log_tail": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\"5.0.x || 5.1.x || 5.2.x || 5.3.x || 5.4.x || 5.5.x || 5.6.x || 5.7.x || 5.8.x || 5.9.x || 6.0.x\" from typedoc@0.28.20\nnpm error node_modules/typedoc\nnpm error   typedoc@\"0.28.20\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T08_43_32_192Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T08_43_32_192Z-debug-0.log"
+    "log_tail": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\"5.0.x || 5.1.x || 5.2.x || 5.3.x || 5.4.x || 5.5.x || 5.6.x || 5.7.x || 5.8.x || 5.9.x || 6.0.x\" from typedoc@0.28.20\nnpm error node_modules/typedoc\nnpm error   typedoc@\"0.28.20\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T15_19_20_903Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T15_19_20_903Z-debug-0.log"
   },
   "run": {
     "ran": false,

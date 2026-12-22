@@ -1,7 +1,7 @@
 {
   "slug": "typescript-eslint",
   "mode": "alias",
-  "at": "2026-12-22T08:43:47Z",
+  "at": "2026-12-22T15:19:31Z",
   "package": "typescript-eslint",
   "tool_version": "8.77.0",
   "peer_typescript": ">=4.8.4 <6.1.0",
@@ -34,7 +34,7 @@
     "exit": 0,
     "seconds": 2,
     "missing": [],
-    "log_tail": "\n--- second step, a deliberate mistake that must be reported: npx eslint src/bad.ts\n\n/tmp/tmp.c3461ob8Zt/src/bad.ts\n  4:1  error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises\n\n✖ 1 problem (1 error, 0 warnings)\n\n--- exit 1"
+    "log_tail": "\n--- second step, a deliberate mistake that must be reported: npx eslint src/bad.ts\n\n/tmp/tmp.ny9CayZSFv/src/bad.ts\n  4:1  error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises\n\n✖ 1 problem (1 error, 0 warnings)\n\n--- exit 1"
   },
   "pass": true
 }

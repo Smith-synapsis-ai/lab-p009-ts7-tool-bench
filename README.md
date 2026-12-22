@@ -104,7 +104,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [microbundle](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/microbundle/) | 0.15.1 | ❌ Installs, then fails | TypeScript 6 alias |
 | [@microsoft/api-extractor](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/api-extractor/) | 7.61.2 | ✅ Passed, own TypeScript | Nothing to fix |
 | [MikroORM reflection](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/mikro-orm-reflection/) | 7.2.16 | ✅ Passed, own TypeScript | Nothing to fix |
-| [NestJS CLI (nest build)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/nestjs-cli/) | 12.0.15 | ❌ Installs, then fails | TypeScript 6 alias |
+| [NestJS CLI (nest build)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/nestjs-cli/) | 12.1.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [Next.js (next build)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/next/) | 16.5.3 | ✅ Passed | Nothing to fix |
 | [ng-packagr](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ng-packagr/) | 22.3.0 | ❌ Install refused | TypeScript 6 alias |
 | [Nx (@nx/js:tsc)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/nx-js/) | 24.1.1 | ❌ Install refused | TypeScript 6 alias |

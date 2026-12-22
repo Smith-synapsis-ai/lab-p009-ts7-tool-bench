@@ -1,7 +1,7 @@
 {
   "slug": "svelte-check",
   "mode": "latest",
-  "at": "2026-12-22T08:42:52Z",
+  "at": "2026-12-22T15:18:45Z",
   "package": "svelte-check",
   "tool_version": "4.8.2",
   "peer_typescript": "^5.0.0 || ^6.0.0 || ^7.1.0",
@@ -23,18 +23,18 @@
   "command": "npx svelte-check --tsconfig ./tsconfig.json",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 28 packages in 2s"
+    "log_tail": "\nadded 28 packages in 4s"
   },
   "run": {
     "ran": true,
     "exit": 1,
     "seconds": 1,
     "missing": [],
-    "log_tail": "svelte-check: experimental TypeScript 7 support, with TypeScript 7.1.2 (typescript)\nSvelteCheckTs7Error: No Svelte file is part of the TypeScript program of /tmp/tmp.6dmIO4MNFK/tsconfig.json, and it doesn't have a \"contentMappers\" entry, so TypeScript 7 doesn't check Svelte files. Either\n- add this to the tsconfig that includes your Svelte files (top level, next to \"compilerOptions\"):\n    \"contentMappers\": [{ \"package\": \"@sveltejs/ts-content-mapper\" }]\n  and install the content mapper: npm install --save-dev @sveltejs/ts-content-mapper\n- or, if this tsconfig isn't meant for Svelte files, point --tsconfig (or --workspace) at the tsconfig that includes your Svelte files"
+    "log_tail": "svelte-check: experimental TypeScript 7 support, with TypeScript 7.1.2 (typescript)\nSvelteCheckTs7Error: No Svelte file is part of the TypeScript program of /tmp/tmp.hYdxB4HMUO/tsconfig.json, and it doesn't have a \"contentMappers\" entry, so TypeScript 7 doesn't check Svelte files. Either\n- add this to the tsconfig that includes your Svelte files (top level, next to \"compilerOptions\"):\n    \"contentMappers\": [{ \"package\": \"@sveltejs/ts-content-mapper\" }]\n  and install the content mapper: npm install --save-dev @sveltejs/ts-content-mapper\n- or, if this tsconfig isn't meant for Svelte files, point --tsconfig (or --workspace) at the tsconfig that includes your Svelte files"
   },
   "pass": false
 }

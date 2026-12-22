@@ -1,7 +1,7 @@
 {
   "slug": "hey-api-openapi-ts",
   "mode": "next",
-  "at": "2026-12-22T08:42:26Z",
+  "at": "2026-12-22T15:18:16Z",
   "package": "@hey-api/openapi-ts",
   "tool_version": "0.0.0-next-20260930190945",
   "peer_typescript": "",
@@ -27,14 +27,14 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 47 packages in 1s"
+    "log_tail": "\nadded 47 packages in 906ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
-    "log_tail": "@hey-api/openapi-ts v0.0.0-next-20260930190945\n\n[Job 1] ~ Generating...\n[Job 1]   [1] openapi.yaml\n[Job 1] ✓ ./client · 4 files · 41ms\nfixture-ok"
+    "log_tail": "@hey-api/openapi-ts v0.0.0-next-20260930190945\n\n[Job 1] ~ Generating...\n[Job 1]   [1] openapi.yaml\n[Job 1] ✓ ./client · 4 files · 36ms\nfixture-ok"
   },
   "pass": true
 }

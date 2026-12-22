@@ -1,7 +1,7 @@
 {
   "slug": "typescript-vfs",
   "mode": "alias",
-  "at": "2026-12-22T08:43:39Z",
+  "at": "2026-12-22T15:19:25Z",
   "package": "@typescript/vfs",
   "tool_version": "1.6.6",
   "peer_typescript": "*",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 5 packages in 861ms"
+    "log_tail": "\nadded 5 packages in 749ms"
   },
   "run": {
     "ran": true,

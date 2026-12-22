@@ -1,7 +1,7 @@
 {
   "slug": "ts-jest",
   "mode": "alias",
-  "at": "2026-12-22T08:43:21Z",
+  "at": "2026-12-22T15:19:03Z",
   "package": "ts-jest",
   "tool_version": "29.4.15",
   "peer_typescript": ">=4.3 <7",
@@ -32,9 +32,9 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "missing": [],
-    "log_tail": "PASS src/answer.test.ts\n  ✓ answer is typed and doubled (1 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        0.934 s\nRan all test suites."
+    "log_tail": "PASS src/answer.test.ts\n  ✓ answer is typed and doubled (2 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        1.075 s\nRan all test suites."
   },
   "pass": true
 }

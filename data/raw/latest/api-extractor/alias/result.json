@@ -1,7 +1,7 @@
 {
   "slug": "api-extractor",
   "mode": "alias",
-  "at": "2026-12-22T08:42:34Z",
+  "at": "2026-12-22T15:18:18Z",
   "package": "@microsoft/api-extractor",
   "tool_version": "7.61.2",
   "peer_typescript": "",
@@ -32,12 +32,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 42 packages in 1s"
+    "log_tail": "\nadded 42 packages in 2s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 2,
+    "seconds": 3,
     "missing": [],
     "log_tail": "\n\u001b[1mapi-extractor 7.61.2 \u001b[36m - https://api-extractor.com/\u001b[39m\n\u001b[22m\nUsing configuration from ./api-extractor.json\nAnalysis will use the bundled TypeScript version 6.0.3\n\nAPI Extractor completed successfully\n\n--- dist/bundle.d.ts\n/** @packageDocumentation Fixture. */\r\n\r\n/** An answer. @public */\r\nexport declare interface Answer {\r\n    label: string;\r\n    value: number;\r\n}\r\n\r\n/** Makes an answer. @public */\r\nexport declare function answer(value: number): {\r\n    doubled: number;\r\n    label: string;\r\n    value: number;\r\n};\r\n\r\nexport { }\r"
   },

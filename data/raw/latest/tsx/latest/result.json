@@ -1,7 +1,7 @@
 {
   "slug": "tsx",
   "mode": "latest",
-  "at": "2026-12-22T08:43:29Z",
+  "at": "2026-12-22T15:19:23Z",
   "package": "tsx",
   "tool_version": "4.23.16",
   "peer_typescript": "",
@@ -23,7 +23,7 @@
   "command": "npx tsx src/index.ts",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -32,7 +32,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "fixture-ok 42 points"
   },

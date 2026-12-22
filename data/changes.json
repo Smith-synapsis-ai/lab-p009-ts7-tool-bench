@@ -1,6 +1,14 @@
 [
  {
   "date": "2026-12-22",
+  "slug": "nestjs-cli",
+  "to": "crashes",
+  "tool_version": "12.1.0",
+  "from": "crashes",
+  "text": "NestJS CLI (nest build) 12.0.15 -> 12.1.0: result unchanged (crashes)."
+ },
+ {
+  "date": "2026-12-22",
   "slug": "arethetypeswrong",
   "to": "own-typescript",
   "tool_version": "0.18.6",

@@ -1,7 +1,7 @@
 {
   "slug": "bunchee",
   "mode": "alias",
-  "at": "2026-12-22T08:42:29Z",
+  "at": "2026-12-22T15:18:08Z",
   "package": "bunchee",
   "tool_version": "7.2.1",
   "peer_typescript": "^5.0 || ^6.0 || ^7.0",
@@ -23,11 +23,11 @@
   "command": "npx bunchee && grep -rq 'doubled: number' dist --include='*.d.ts' && echo 'fixture-ok types'",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 56 packages in 2s"
+    "log_tail": "\nadded 56 packages in 1s"
   },
   "run": {
     "ran": true,
@@ -38,7 +38,7 @@
       "dist/index.d.ts",
       "output:/fixture-ok types/"
     ],
-    "log_tail": "\u001b[31m⨯\u001b[39m TypeError [ERR_INVALID_ARG_TYPE]: The \"paths[1]\" argument must be of type string. Received undefined\n    at resolve (node:path:1257:7)\n    at resolveTsc (file:///tmp/tmp.e70aCb5Ypb/node_modules/bunchee/dist/bundle-mvj4n4fx.js:3952:14)\n    at createDeclarationEmitter (file:///tmp/tmp.e70aCb5Ypb/node_modules/bunchee/dist/bundle-mvj4n4fx.js:3844:30)\n    at createDtsPlugin (file:///tmp/tmp.e70aCb5Ypb/node_modules/bunchee/dist/bundle-mvj4n4fx.js:4175:21)\n    at buildInputConfig (file:///tmp/tmp.e70aCb5Ypb/node_modules/bunchee/dist/bundle-mvj4n4fx.js:4316:117)\n    at buildMergedConfig (file:///tmp/tmp.e70aCb5Ypb/node_modules/bunchee/dist/bundle-mvj4n4fx.js:4787:54)\n    at buildMergedConfigs (file:///tmp/tmp.e70aCb5Ypb/node_modules/bunchee/dist/bundle-mvj4n4fx.js:4702:28)\n    at createMergedRollupJobs (file:///tmp/tmp.e70aCb5Ypb/node_modules/bunchee/dist/bundle-mvj4n4fx.js:4843:48)\n    at async bundle (file:///tmp/tmp.e70aCb5Ypb/node_modules/bunchee/dist/bundle-mvj4n4fx.js:5974:27)\n    at async run (file:///tmp/tmp.e70aCb5Ypb/node_modules/bunchee/dist/bin/cli.js:917:9)"
+    "log_tail": "\u001b[31m⨯\u001b[39m TypeError [ERR_INVALID_ARG_TYPE]: The \"paths[1]\" argument must be of type string. Received undefined\n    at resolve (node:path:1257:7)\n    at resolveTsc (file:///tmp/tmp.RgHUKH2JH4/node_modules/bunchee/dist/bundle-mvj4n4fx.js:3952:14)\n    at createDeclarationEmitter (file:///tmp/tmp.RgHUKH2JH4/node_modules/bunchee/dist/bundle-mvj4n4fx.js:3844:30)\n    at createDtsPlugin (file:///tmp/tmp.RgHUKH2JH4/node_modules/bunchee/dist/bundle-mvj4n4fx.js:4175:21)\n    at buildInputConfig (file:///tmp/tmp.RgHUKH2JH4/node_modules/bunchee/dist/bundle-mvj4n4fx.js:4316:117)\n    at buildMergedConfig (file:///tmp/tmp.RgHUKH2JH4/node_modules/bunchee/dist/bundle-mvj4n4fx.js:4787:54)\n    at buildMergedConfigs (file:///tmp/tmp.RgHUKH2JH4/node_modules/bunchee/dist/bundle-mvj4n4fx.js:4702:28)\n    at createMergedRollupJobs (file:///tmp/tmp.RgHUKH2JH4/node_modules/bunchee/dist/bundle-mvj4n4fx.js:4843:48)\n    at async bundle (file:///tmp/tmp.RgHUKH2JH4/node_modules/bunchee/dist/bundle-mvj4n4fx.js:5974:27)\n    at async run (file:///tmp/tmp.RgHUKH2JH4/node_modules/bunchee/dist/bin/cli.js:917:9)"
   },
   "pass": false
 }

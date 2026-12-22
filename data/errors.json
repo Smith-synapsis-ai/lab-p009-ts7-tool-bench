@@ -60,10 +60,10 @@
   "last_seen": "2026-12-22"
  },
  "nestjs-cli-the-installed-typescript-version-does-not-expose-the": {
-  "text": "Error The installed TypeScript version (7.1.2) does not expose the programmatic compiler API that the Nest CLI requires. TypeScript 7.0 ships the \"tsc\" executable only; the compiler API is expected to return in 7.1. Please install TypeScript 6 (e.g. \"npm i -D typescript@^6\") until then.",
+  "text": "Error The installed TypeScript version (7.1.2) does not expose the programmatic compiler API that the Nest CLI requires. TypeScript 7 moved that API to new entry points, which the CLI doesn't support yet. Please install TypeScript 6 (e.g. \"npm i -D typescript@^6\").",
   "slug": "nestjs-cli",
   "name": "NestJS CLI (nest build)",
-  "tool_version": "12.0.15",
+  "tool_version": "12.1.0",
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",

@@ -1,7 +1,7 @@
 {
   "slug": "svelte-check",
   "mode": "ts7_route",
-  "at": "2026-12-22T08:43:01Z",
+  "at": "2026-12-22T15:18:58Z",
   "package": "svelte-check",
   "tool_version": "4.8.2",
   "peer_typescript": "^5.0.0 || ^6.0.0 || ^7.1.0",
@@ -23,18 +23,18 @@
   "command": "npx svelte-check --tsconfig ./tsconfig.json",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 33 packages in 1s"
+    "log_tail": "\nadded 33 packages in 2s"
   },
   "run": {
     "ran": true,
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "svelte-check: experimental TypeScript 7 support, with TypeScript 7.1.2 (typescript)\nLoading svelte-check in workspace: /tmp/tmp.iagvLZSej3\nGetting Svelte diagnostics...\n\n\u001b[32msvelte-check found 0 errors and 0 warnings\n\u001b[39m\n--- second step, a deliberate mistake that must be reported: npx svelte-check --tsconfig ./tsconfig.bad.json\nsvelte-check: experimental TypeScript 7 support, with TypeScript 7.1.2 (typescript)\nLoading svelte-check in workspace: /tmp/tmp.iagvLZSej3\nGetting Svelte diagnostics...\n\n/tmp/tmp.iagvLZSej3/\u001b[32msrc/Bad.svelte\u001b[39m:3:9\n\u001b[31mError\u001b[39m: Type 'number' is not assignable to type 'string'. (ts)\n\u001b[36m  let { value }: { value: number } = $props();\n  const \u001b[35mdoubled\u001b[36m: string = $derived(value * 2);\n</script>\u001b[39m\n\n====================================\n\u001b[31msvelte-check found 1 error and 0 warnings in 1 file\n\u001b[39m--- exit 1"
+    "log_tail": "svelte-check: experimental TypeScript 7 support, with TypeScript 7.1.2 (typescript)\nLoading svelte-check in workspace: /tmp/tmp.amg86SpcQa\nGetting Svelte diagnostics...\n\n\u001b[32msvelte-check found 0 errors and 0 warnings\n\u001b[39m\n--- second step, a deliberate mistake that must be reported: npx svelte-check --tsconfig ./tsconfig.bad.json\nsvelte-check: experimental TypeScript 7 support, with TypeScript 7.1.2 (typescript)\nLoading svelte-check in workspace: /tmp/tmp.amg86SpcQa\nGetting Svelte diagnostics...\n\n/tmp/tmp.amg86SpcQa/\u001b[32msrc/Bad.svelte\u001b[39m:3:9\n\u001b[31mError\u001b[39m: Type 'number' is not assignable to type 'string'. (ts)\n\u001b[36m  let { value }: { value: number } = $props();\n  const \u001b[35mdoubled\u001b[36m: string = $derived(value * 2);\n</script>\u001b[39m\n\n====================================\n\u001b[31msvelte-check found 1 error and 0 warnings in 1 file\n\u001b[39m--- exit 1"
   },
   "pass": true
 }
