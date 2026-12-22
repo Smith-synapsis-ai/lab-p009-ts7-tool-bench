@@ -416,7 +416,7 @@ def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
 </head>
 <body{' class="wide"' if wide else ''}>
 {banner}<header>
-<nav aria-label="Site"><a href="{up or './'}">All tools</a><a href="{up}#errors">Error messages</a><a href="{up}feed.xml">Feed of changes</a><a href="{REPO}">Source on GitHub</a></nav>
+<nav aria-label="Site"><a href="{up or './'}">All tools</a><a href="{up}errors/">Error messages</a><a href="{up}feed.xml">Feed of changes</a><a href="{REPO}">Source on GitHub</a></nav>
 </header>
 <main>
 {body}
@@ -445,6 +445,12 @@ def alias_block(site, heading="h2") -> str:
 <p>This keeps TypeScript 6 in <code>node_modules</code> under the name <code>typescript</code>, so tools that need the old JavaScript compiler API still find it. The package comes from Microsoft, which <a href="{MS70}">describes this setup</a>.</p>
 <p><strong>The alias package has no <code>typescript/bin/tsc</code> file.</strong> Its own command is <code>tsc6</code>, so a tool or script that opens <code>typescript/bin/tsc</code> breaks{example}. In our test with npm, <code>npx tsc</code> still ran TypeScript 6, because npm also links the command of a package that the alias depends on. We have not tested other package managers; <code>tsc6</code> is the safe name.</p>
 <p>To also have TypeScript 7 for <code>tsc</code>, Microsoft suggests adding <code>npm i -D @typescript/native@npm:typescript</code>. We test the alias on its own, not that pair.</p>"""
+
+
+def faq(path: str, at: str, qa) -> dict:
+    """The questions a page answers, as JSON-LD. `qa` is a list of (question, answer) in the page's own words."""
+    return {"@context": "https://schema.org", "@type": "FAQPage", "url": BASE + path, "dateModified": stamp(at),
+            "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in qa]}
 
 
 # ------------------------------------------------------------------ tool pages
@@ -635,12 +641,10 @@ def tool_page(t: Tool) -> str:
     if near:
         body.append('<h2>Similar tools</h2><ul class="links">' + "".join(f'<li><a href="../{x.slug}/">Does {esc(x.name)} work with TypeScript {esc(site.ts)}?</a> {badge(x.verdict)}</li>' for x in near) + "</ul>")
     fix = " ".join(x for x in (fix, t.next_sentence()) if x)
-    faq = [(q, " ".join(x for x in (lead, fix) if x))]
+    asked = [(q, " ".join(x for x in (lead, fix) if x))]
     if fix and t.error:
-        faq.append((f"How do I fix \"{clip(t.headline, 160)}\"?", fix))
-    ld = {"@context": "https://schema.org", "@type": "FAQPage", "url": BASE + t.url(), "dateModified": stamp(site.at),
-          "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": plain(b)}} for a, b in faq]}
-    return page(site, t.url(), f"{q} – tested {day(t.at)}", f"{lead} {fix} Package: {t.package}.", "\n".join(x for x in body if x), [ld], index=t.verdict != "unclear")
+        asked.append((f"How do I fix \"{clip(t.headline, 160)}\"?", fix))
+    return page(site, t.url(), f"{q} – tested {day(t.at)}", f"{lead} {fix} Package: {t.package}.", "\n".join(x for x in body if x), [faq(t.url(), site.at, asked)], index=t.verdict != "unclear")
 
 
 # ------------------------------------------------------------------ error pages
@@ -659,21 +663,26 @@ def error_page(t: Tool) -> str:
     if same:
         body.append('<h2>Other tools with the same message</h2><ul class="links">' + "".join(f'<li><a href="../{x.error_slug}/">{esc(x.name)}</a></li>' for x in same) + "</ul>")
     body.append(f'<h2>The full test</h2><p><a href="../../{t.url()}">Does {esc(t.name)} work with TypeScript {esc(site.ts)}?</a> has every check, the versions and the logs.</p>')
-    return page(site, f"errors/{t.error_slug}/", f"{clip(head, 95)} – TypeScript {site.ts}, {t.name}", f"{lead} {fix} Exact text: {clip(head, 120)}", "\n".join(x for x in body if x))
+    path = f"errors/{t.error_slug}/"
+    ld = faq(path, site.at, [(f"How do I fix \"{clip(head, 160)}\"?", " ".join(x for x in (lead, fix) if x))])
+    return page(site, path, f"{clip(head, 95)} – TypeScript {site.ts}, {t.name}", f"{lead} {fix} Exact text: {clip(head, 120)}", "\n".join(x for x in body if x), [ld])
 
 
 def old_error_page(e: OldError) -> str:
     """The text is not in the newest results. Say so first, then what the tool does today."""
     site, t = e.site, e.tool
     seen = f"We last saw this error on {day(e.last)}, from {e.id} with TypeScript {e.ts}."
-    fix = extra = ""
+    fix = extra = update = ""
     if not t:
         today = f"We no longer test {e.name}, so we do not know if it still prints this."
     else:
         if t.verdict in ("works", "own-typescript"):
             newer = t.version != e.version
             today = f"{t.id}, tested on {day(t.at)}, no longer prints it: {'that release' if newer else 'the same release'} passed our fixture with TypeScript {site.version}."
-            fix = (f"<h2>How to fix it</h2><p>Update {esc(t.name)}. This release passed our fixture:</p>" + pre(f"npm i -D {t.package}@{t.version}", True)) if newer and t.version else ""
+            if newer and t.version:
+                command = f"npm i -D {t.package}@{t.version}"
+                update = f"Update {t.name}. This release passed our fixture: {command}"
+                fix = f"<h2>How to fix it</h2><p>Update {esc(t.name)}. This release passed our fixture:</p>" + pre(command, True)
         elif t.verdict == "unclear":
             today = f"Our newest test of {t.id}, on {day(t.at)}, gave no verdict."
         else:
@@ -687,7 +696,32 @@ def old_error_page(e: OldError) -> str:
         body.append(f'<p class="soft">Seen in our tests from {day(e.first)} to {day(e.last)}.</p>')
     body.append(f'<h2>The full test</h2><p><a href="../../{t.url()}">Does {esc(t.name)} work with TypeScript {esc(site.ts)}?</a> has every check, the versions and the logs of the newest run.</p>' if t
                 else '<p><a href="../../">All tools we test now</a></p>')
-    return page(site, f"errors/{e.slug}/", f"{clip(e.headline, 95)} – TypeScript {'.'.join(e.ts.split('.')[:2])}, {e.id}, last seen {day(e.last)}", f"{seen} {today}", "\n".join(x for x in body if x))
+    path = f"errors/{e.slug}/"
+    ld = faq(path, site.at, [(f"Does {e.name} still print \"{clip(e.headline, 160)}\"?", " ".join(x for x in (seen, today, update) if x))])
+    return page(site, path, f"{clip(e.headline, 95)} – TypeScript {'.'.join(e.ts.split('.')[:2])}, {e.id}, last seen {day(e.last)}", f"{seen} {today}", "\n".join(x for x in body if x), [ld])
+
+
+# ------------------------------------------------------------------ the list of errors
+
+def errors_page(site) -> str:
+    """Every error page in one place: the exact text, the tool that printed it and what worked."""
+    title = f"TypeScript {site.ts} errors from popular tools, with the fix that worked"
+    lead = (f"The exact text that failing tools printed with TypeScript {site.version} in our tests. Under each message: the tool, and what worked in our test, or that nothing we tried did."
+            if site.errors else f"No tool we test prints an error with TypeScript {site.version} in the newest run.")
+
+    def row(path, text, who, note):
+        return f'<li><a href="{path}/"><code>{esc(text)}</code></a><br><span class="soft">{esc(who)}.</span> {prose(note)}</li>'
+
+    body = [f"<h1>{esc(title)}</h1>", f'<p class="lead">{esc(lead)}</p>',
+            f'<p class="soft">Last run: <time datetime="{esc(site.at)}">{day(site.at)}</time>. A pass is about one small fixture. <a href="../">All tools we test</a>.</p>']
+    if site.errors:
+        body.append('<ul class="links">' + "".join(row(t.error_slug, t.error, t.id, " ".join(x for x in (t.fix_sentence(), t.next_sentence()) if x)) for t in site.errors) + "</ul>")
+    if site.old_errors:
+        body.append("<h2>Older messages that no tool prints in the newest run</h2>" + '<ul class="links">'
+                    + "".join(row(e.slug, e.text, e.id, f"Last seen {day(e.last)}.") for e in site.old_errors) + "</ul>")
+    ld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title, "description": lead, "url": BASE + "errors/", "dateModified": stamp(site.at),
+          "license": CC0, "creator": CREATOR}
+    return page(site, "errors/", title, lead, "\n".join(body), [ld])
 
 
 # ------------------------------------------------------------------ index, feed, sitemap, 404
@@ -764,7 +798,7 @@ def index_page(site) -> str:
             "<h2>What the results mean</h2><dl>" + "".join(f"<dt>{badge(v)}</dt><dd>{prose(m[3].format(ts=site.ts))}</dd>" for v, m in VERDICTS.items() if site.count(v) or v != "unclear") + "</dl>",
             f"<p>{esc(some(unclear, 'tool'))} {'is' if unclear == 1 else 'are'} not settled and not counted above.</p>" if unclear else "", alias_block(site)]
     if site.errors:
-        body.append('<h2 id="errors">Error messages we saw</h2><p>The exact text each failing tool printed. Open one for the cause and the fix.</p><ul class="links">'
+        body.append('<h2 id="errors">Error messages we saw</h2><p>The exact text each failing tool printed. Open one for the cause and the fix, or see <a href="errors/">all errors with their fixes on one page</a>.</p><ul class="links">'
                     + "".join(f'<li><a href="errors/{t.error_slug}/"><code>{esc(clip(t.headline, 160))}</code></a> <span class="soft">{esc(t.name)}</span></li>' for t in site.errors) + "</ul>")
     if site.old_errors:
         body.append(f"<details><summary>{some(len(site.old_errors), 'older message')} that no tool prints in the newest run</summary>" + '<ul class="links">'
@@ -839,7 +873,7 @@ def build(root: Path, out: Path) -> list[str]:
         raise SystemExit("build_pages: --out would delete the repository")
     if out.exists():
         shutil.rmtree(out)
-    pages = {"": index_page(site)}
+    pages = {"": index_page(site), "errors/": errors_page(site)}
     pages.update({t.url(): tool_page(t) for t in site.tools})
     pages.update({f"errors/{t.error_slug}/": error_page(t) for t in site.errors})
     pages.update({f"errors/{e.slug}/": old_error_page(e) for e in site.old_errors})

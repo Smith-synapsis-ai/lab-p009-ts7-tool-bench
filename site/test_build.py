@@ -106,6 +106,7 @@ class Build(unittest.TestCase):
         self.make()
         for name, p in self.pages.items():
             kind = "home" if name == "index.html" else {"tools": "tool", "errors": "error"}.get(name.split("/")[0], "other")
+            kind = "other" if name == "errors/index.html" else kind
             sheets = [a["href"] for t, a in p.tags if t == "link" and a.get("rel") == "stylesheet"]
             self.assertEqual(sheets, [f"{bp.METER}{kind}.css"], name)
             self.assertEqual([a.get("media") for t, a in p.tags if t == "link" and a.get("rel") == "stylesheet"], ["print"], name)     # must not hold back the page
@@ -131,6 +132,20 @@ class Build(unittest.TestCase):
             self.assertEqual(p.ld[0]["@type"], "FAQPage")
             answer = p.ld[0]["mainEntity"][0]["acceptedAnswer"]["text"]
             self.assertIn(answer.split(": ", 1)[1].split(".  ")[0][:60], p.text)
+
+    def test_errors_list_and_error_json_ld(self):
+        self.make(self.real())
+        listing = self.pages["errors/index.html"]
+        self.assertEqual(listing.title, "TypeScript 7.1 errors from popular tools, with the fix that worked")
+        self.assertIn(f"<loc>{bp.BASE}errors/</loc>", (self.out / "sitemap.xml").read_text())
+        for t in SAMPLE["tools"]:
+            if not t["error_slug"]:
+                continue
+            self.assertIn(f"{t['error_slug']}/", listing.links)
+            self.assertIn(t["error"].strip(), listing.text)
+            p = self.pages[f"errors/{t['error_slug']}/index.html"]
+            self.assertEqual((p.ld[0]["@type"], p.ld[0]["url"]), ("FAQPage", f"{bp.BASE}errors/{t['error_slug']}/"))
+            self.assertIn("How do I fix", p.ld[0]["mainEntity"][0]["name"])
 
     def test_links_inside_the_site_resolve(self):
         self.make(self.real(), UPSTREAM, [{"date": "2026-12-22", "slug": "ts-node", "from": None, "to": "crashes"}])
@@ -282,7 +297,7 @@ class Build(unittest.TestCase):
                   SAMPLE["tools"][0]["error_slug"] or "x": {**old, "slug": SAMPLE["tools"][0]["slug"]}}
         self.make(self.real(), None, [], None, errors)
         now = {t["error_slug"] for t in SAMPLE["tools"] if t["error_slug"]}
-        got = {p.split("/")[1] for p in self.pages if p.startswith("errors/")}
+        got = {p.split("/")[1] for p in self.pages if p.startswith("errors/") and p != "errors/index.html"}
         self.assertEqual(got, now | set(errors))
         node, fixed, gone = (self.pages[f"errors/{s}/index.html"] for s in ("ts-node-old", "tsx-old", "gone-old"))
         for p in (node, fixed, gone):
@@ -298,6 +313,10 @@ class Build(unittest.TestCase):
         self.assertNotIn("<script>alert", (self.out / "errors/gone-old/index.html").read_text())
         self.assertIn("3 older messages that no tool prints in the newest run", self.pages["index.html"].text)
         self.assertIn("errors/gone-old/", (self.out / "sitemap.xml").read_text())
+        for p, slug in ((node, "ts-node-old"), (fixed, "tsx-old"), (gone, "gone-old")):
+            self.assertEqual((p.ld[0]["@type"], p.ld[0]["url"]), ("FAQPage", f"{bp.BASE}errors/{slug}/"))
+        self.assertIn("npm i -D ts-loader@", fixed.ld[0]["mainEntity"][0]["acceptedAnswer"]["text"])
+        self.assertIn("../gone-old/", ["../" + h for h in self.pages["errors/index.html"].links if h == "gone-old/"])
         self.assertTrue((self.out / "data/errors.json").exists())
 
     def test_alias_has_no_bin_tsc_file(self):
