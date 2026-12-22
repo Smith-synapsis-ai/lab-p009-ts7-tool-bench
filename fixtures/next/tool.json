@@ -12,10 +12,14 @@
     "@types/node"
   ],
   "timeout_s": 600,
-  "command": "export NEXT_TELEMETRY_DISABLED=1; npx next build && test -f .next/BUILD_ID && echo build-ok && mkdir app/broken && cp broken-page.txt app/broken/page.tsx && { npx next build; test $? -ne 0; } && echo fixture-ok",
+  "command": "NEXT_TELEMETRY_DISABLED=1 npx next build",
   "expect_files": [
-    "app/broken/page.tsx"
+    ".next/BUILD_ID"
   ],
-  "expect_output": "Type 'string' is not assignable to type 'number'",
+  "expect_output": "Finished TypeScript",
+  "expect_failure": {
+    "command": "mkdir app/broken && cp broken-page.txt app/broken/page.tsx && NEXT_TELEMETRY_DISABLED=1 npx next build",
+    "output": "Type 'string' is not assignable to type 'number'"
+  },
   "what_is_tested": "Runs next build with type checking on for a one-page app router project, then adds a page with a type error and checks that the second build reports it."
 }

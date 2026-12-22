@@ -3,9 +3,13 @@
   "package": "tsd",
   "name": "tsd",
   "category": "test",
-  "uses_ts_api": false,
-  "command": "npx tsd && echo good-ok && { npx tsd --files wrong.test-d.ts; test $? -ne 0; } && echo fixture-ok",
-  "expect_output": "Parameter type .*string.* is not identical to argument type .*number",
+  "uses_ts_api": true,
+  "command": "npx tsd && echo fixture-ok",
+  "expect_output": "fixture-ok",
+  "expect_failure": {
+    "command": "npx tsd --files wrong.test-d.ts",
+    "output": "Argument of type number is not assignable to parameter of type string"
+  },
   "what_is_tested": "Checks a correct type test (must pass) and a wrong one (must be reported) for a one-function declaration file.",
   "notes": "tsd runs its own TypeScript build (@tsd/typescript) and does not load the project's typescript package."
 }

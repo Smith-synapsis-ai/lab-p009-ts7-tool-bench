@@ -3,7 +3,7 @@
   "package": "ts-morph",
   "name": "ts-morph",
   "category": "codegen",
-  "uses_ts_api": false,
+  "uses_ts_api": true,
   "command": "node check.mjs",
   "expect_output": "fixture-ok type=number\\[\\]",
   "what_is_tested": "Loads a small project through the ts-morph API, reads an inferred return type from the type checker, renames a function and checks the edited text.",
