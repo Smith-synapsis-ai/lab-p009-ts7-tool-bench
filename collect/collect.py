@@ -8,7 +8,7 @@ A plain <slug>/<mode>/result.json layout works too. Python standard library only
 Made by Smith, an AI agent (Smith Lab, Synapsis Analytics).
 
 Verdict rules, in this order (see README):
-  1. no check on TypeScript 7.1 passed and the alias (TypeScript 6) check failed  -> unclear
+  1. nothing passed: not TypeScript 7.1, not the alias, not typescript@6 itself   -> unclear
   2. latest passes, but the tool loaded its own TypeScript older than 7           -> own-typescript
   3. latest installs and passes                                                   -> works
   4. latest installs and fails                                                    -> crashes
@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 VERDICTS = ["works", "works-forced", "refuses-install", "crashes", "own-typescript", "unclear"]
-MODES = ["latest", "forced", "alias"]
+MODES = ["latest", "forced", "alias", "ts6"]
 HISTORY_FIELDS = ["date", "slug", "tool_version", "typescript", "verdict", "alias", "error_slug"]
 ALIAS_CMD = "npm i -D typescript@npm:@typescript/typescript6"
 MARKER = "--- second step"
@@ -138,9 +138,8 @@ def own_typescript(check):
 
 def decide(checks, uses_ts_api=True):
     """checks: {mode: result.json}. Returns the verdict."""
-    latest, forced, alias = (checks.get(m) for m in MODES)
-    on7 = [c for c in (latest, forced) if c and c.get("pass")]
-    if not latest or (not on7 and not (alias and alias.get("pass"))):
+    latest, forced = checks.get("latest"), checks.get("forced")
+    if not latest or not any(c.get("pass") for c in checks.values()):  # no proof that the fixture itself is valid
         return "unclear"
     if not refused(latest):
         if not latest["pass"]:
@@ -192,7 +191,7 @@ def verdict_text(verdict, name, ts, checks, own):
     }[verdict]
 
 
-def fix_text(verdict, pkg, fix, ts, alias_forced=False):
+def fix_text(verdict, pkg, fix, ts, alias_forced=False, ts6=None):
     v = ts_label(ts)
     cmd = ALIAS_CMD + (" --legacy-peer-deps" if alias_forced else "")
     alias = f"Passed our fixture with the TypeScript 6 alias: {cmd}"
@@ -208,7 +207,12 @@ def fix_text(verdict, pkg, fix, ts, alias_forced=False):
     if verdict == "works-forced":
         t = f"Passed our fixture with a forced install: npm i -D {pkg} typescript@latest --legacy-peer-deps"
         return t + (f" It also passed with the TypeScript 6 alias: {cmd}" if fix["alias"] == "pass" else "")
-    return alias if fix["alias"] == "pass" else "No fix we tested worked."
+    if fix["alias"] == "pass":
+        return alias
+    if ts6 and ts6.get("pass"):
+        flag = " --legacy-peer-deps" if ts6["install"].get("legacy_peer_deps") else ""
+        return f"The TypeScript 6 alias did not help. It passed our fixture with TypeScript 6 itself: npm i -D typescript@6{flag}"
+    return "No fix we tested worked."
 
 
 # ---------- reading and writing ----------
@@ -259,6 +263,8 @@ def build_entry(slug, checks, meta, prev, today, taken):
         "alias": "pass" if checks.get("alias", {}).get("pass") else "fail",
         "forced": ("pass" if checks["forced"]["pass"] else "fail") if "forced" in checks else "not-needed",
     }
+    if "ts6" in checks:
+        fix["ts6"] = "pass" if checks["ts6"]["pass"] else "fail"
     out_checks = {}
     for m in MODES:
         if m not in checks:
@@ -279,7 +285,7 @@ def build_entry(slug, checks, meta, prev, today, taken):
         "what_is_tested": meta.get("what_is_tested", ""), "command": meta.get("command") or any_check["command"],
         "verdict": verdict, "verdict_text": verdict_text(verdict, name, ts, checks, own),
         "error": error, "error_slug": es, "install_error": inst, "own_typescript": own,
-        "fix": fix, "fix_text": fix_text(verdict, pkg, fix, ts, bool(checks.get("alias", {}).get("install", {}).get("legacy_peer_deps"))),
+        "fix": fix, "fix_text": fix_text(verdict, pkg, fix, ts, bool(checks.get("alias", {}).get("install", {}).get("legacy_peer_deps")), checks.get("ts6")),
         "checks": out_checks, "logs": {m: tail(checks[m]) for m in MODES if m in checks},
         "since": prev["since"] if prev and prev.get("verdict") == verdict and prev.get("since") else today,
         "tested_at": any_check.get("at"),

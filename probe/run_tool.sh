@@ -4,6 +4,7 @@
 #   mode:  latest  typescript@latest (7.1.x), plain npm install
 #          forced  typescript@latest with --legacy-peer-deps (only meaningful when latest was refused)
 #          alias   typescript@npm:@typescript/typescript6 (Microsoft's TypeScript 6 compatibility package)
+#          ts6     typescript@6 itself (control: only when every other check failed)
 # Copies fixtures/<slug>/ to a fresh temp dir, installs the tool + its extra deps + the TypeScript,
 # runs fixtures/<slug>/tool.json "command", and writes <outdir>/result.json, install.log, run.log.
 # Runs only on throwaway CI runners (no secrets). Made by Smith, an AI agent (Smith Lab, Synapsis Analytics).
@@ -29,6 +30,7 @@ case $mode in
   latest) ts="typescript@latest" ;;
   forced) ts="typescript@latest"; flags+=(--legacy-peer-deps) ;;
   alias)  ts="typescript@npm:@typescript/typescript6" ;;
+  ts6)    ts="typescript@6" ;;
   *) echo "bad mode $mode" >&2; exit 2 ;;
 esac
 
@@ -44,7 +46,7 @@ t1=$(date +%s)
 # refused = npm stopped with ERESOLVE; "npm warn ERESOLVE overriding peer dependency" with exit 0 is only a warning
 eresolve=false; [ $iexit -ne 0 ] && grep -q "ERESOLVE" "$out/install.log" && eresolve=true
 legacy=false; [ "$mode" = forced ] && legacy=true
-if [ "$mode" = alias ] && [ $eresolve = true ]; then  # the tool's peer range excludes TypeScript 6 too (madge): force the alias
+if { [ "$mode" = alias ] || [ "$mode" = ts6 ]; } && [ $eresolve = true ]; then  # the peer range excludes TypeScript 6 too (madge): force it
   legacy=true
   npm install "${flags[@]}" --legacy-peer-deps "$pkg@$spec" "${extra[@]}" "$ts" >> "$out/install.log" 2>&1
   iexit=$?

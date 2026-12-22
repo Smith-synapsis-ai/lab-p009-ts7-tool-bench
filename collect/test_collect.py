@@ -40,6 +40,12 @@ class Verdicts(unittest.TestCase):
     def test_tool_that_needs_ts7_is_not_unclear(self):  # ts-loader 10
         self.assertEqual(c.decide({"latest": OK, "alias": ALIAS_BAD}), "works")
 
+    def test_alias_fails_but_ts6_passes(self):  # ts-patch rejects the alias package by name
+        ts6 = dict(check(True, ts="6.0.3"))
+        self.assertEqual(c.decide({"latest": BAD, "alias": ALIAS_BAD, "ts6": ts6}), "crashes")
+        self.assertIn("typescript@6", c.fix_text("crashes", "x", {"alias": "fail", "forced": "not-needed"}, "7.1.2", False, ts6))
+        self.assertEqual(c.decide({"latest": BAD, "alias": ALIAS_BAD, "ts6": ALIAS_BAD}), "unclear")
+
     def test_own_typescript(self):
         own = check(True, own=NESTED)
         self.assertEqual(c.decide({"latest": own, "alias": ALIAS_OK}), "own-typescript")
