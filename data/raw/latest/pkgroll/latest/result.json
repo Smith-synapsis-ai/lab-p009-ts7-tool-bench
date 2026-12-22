@@ -1,0 +1,43 @@
+{
+  "slug": "pkgroll",
+  "mode": "latest",
+  "at": "2026-12-22T08:42:52Z",
+  "package": "pkgroll",
+  "tool_version": "2.29.1",
+  "peer_typescript": "^4.1 || ^5.0 || ^6.0 || ^7.0",
+  "typescript": {
+    "name": "typescript",
+    "version": "7.1.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "typescript",
+      "version": "7.1.2"
+    },
+    "nested": [],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx pkgroll",
+  "install": {
+    "exit": 0,
+    "seconds": 4,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "\nadded 58 packages in 4s"
+  },
+  "run": {
+    "ran": true,
+    "exit": 1,
+    "seconds": 0,
+    "missing": [
+      "dist/index.js",
+      "dist/index.d.ts:/doubled: number/"
+    ],
+    "log_tail": "Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.\nTypeScript 7 does not ship a compiler API, so please additionally install the compatibility package:\n  npm install -D @typescript/typescript6\n\n--- dist/index.d.ts\ncat: dist/index.d.ts: No such file or directory"
+  },
+  "pass": false
+}

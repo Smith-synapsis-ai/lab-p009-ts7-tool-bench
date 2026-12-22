@@ -1,7 +1,7 @@
 {
   "slug": "fork-ts-checker-webpack-plugin",
   "mode": "alias",
-  "at": "2026-12-22T07:50:57Z",
+  "at": "2026-12-22T08:42:33Z",
   "package": "fork-ts-checker-webpack-plugin",
   "tool_version": "9.2.4",
   "peer_typescript": ">3.6.0",
@@ -23,18 +23,18 @@
   "command": "npx webpack",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.\nnpm warn deprecated memfs@3.6.0: this will be v4\n\nadded 113 packages in 2s"
+    "log_tail": "npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.\nnpm warn deprecated memfs@3.6.0: this will be v4\n\nadded 113 packages in 3s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "missing": [],
-    "log_tail": "asset \u001b[1m\u001b[32mmain.js\u001b[39m\u001b[22m 21 bytes \u001b[1m\u001b[32m[emitted]\u001b[39m\u001b[22m \u001b[1m\u001b[32m[minimized]\u001b[39m\u001b[22m (name: main)\n\u001b[1m./src/entry.js\u001b[39m\u001b[22m 22 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\nwebpack 5.114.2 compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 604 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx webpack\nassets by status 21 bytes \u001b[1m\u001b[32m[cached]\u001b[39m\u001b[22m 1 asset\n\u001b[1m./src/entry.js\u001b[39m\u001b[22m 22 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1m./src/bad.ts:1:14\u001b[39m\u001b[22m\nTS2322: Type 'string' is not assignable to type 'number'.\n  \u001b[0m\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1 |\u001b[39m \u001b[36mexport\u001b[39m \u001b[36mconst\u001b[39m wrong\u001b[33m:\u001b[39m number \u001b[33m=\u001b[39m \u001b[32m\"not a number\"\u001b[39m\u001b[33m;\u001b[39m\n   \u001b[90m   |\u001b[39m              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n   \u001b[90m 2 |\u001b[39m\u001b[0m\n\nwebpack 5.114.2 compiled with \u001b[1m\u001b[31m1 error\u001b[39m\u001b[22m in 495 ms\n--- exit 1"
+    "log_tail": "asset \u001b[1m\u001b[32mmain.js\u001b[39m\u001b[22m 21 bytes \u001b[1m\u001b[32m[emitted]\u001b[39m\u001b[22m \u001b[1m\u001b[32m[minimized]\u001b[39m\u001b[22m (name: main)\n\u001b[1m./src/entry.js\u001b[39m\u001b[22m 22 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\nwebpack 5.114.2 compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 1103 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx webpack\nassets by status 21 bytes \u001b[1m\u001b[32m[cached]\u001b[39m\u001b[22m 1 asset\n\u001b[1m./src/entry.js\u001b[39m\u001b[22m 22 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1m./src/bad.ts:1:14\u001b[39m\u001b[22m\nTS2322: Type 'string' is not assignable to type 'number'.\n  \u001b[0m\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1 |\u001b[39m \u001b[36mexport\u001b[39m \u001b[36mconst\u001b[39m wrong\u001b[33m:\u001b[39m number \u001b[33m=\u001b[39m \u001b[32m\"not a number\"\u001b[39m\u001b[33m;\u001b[39m\n   \u001b[90m   |\u001b[39m              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n   \u001b[90m 2 |\u001b[39m\u001b[0m\n\nwebpack 5.114.2 compiled with \u001b[1m\u001b[31m1 error\u001b[39m\u001b[22m in 750 ms\n--- exit 1"
   },
   "pass": true
 }

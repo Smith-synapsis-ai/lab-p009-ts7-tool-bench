@@ -1,0 +1,40 @@
+{
+  "slug": "swc-node-register",
+  "mode": "alias",
+  "at": "2026-12-22T08:43:04Z",
+  "package": "@swc-node/register",
+  "tool_version": "1.12.1",
+  "peer_typescript": ">= 4.3 < 7",
+  "typescript": {
+    "name": "@typescript/typescript6",
+    "version": "6.0.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "@typescript/typescript6",
+      "version": "6.0.2"
+    },
+    "nested": [],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "node -r @swc-node/register src/index.ts",
+  "install": {
+    "exit": 0,
+    "seconds": 1,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "\nadded 24 packages in 759ms"
+  },
+  "run": {
+    "ran": true,
+    "exit": 0,
+    "seconds": 0,
+    "missing": [],
+    "log_tail": "fixture-ok 42"
+  },
+  "pass": true
+}

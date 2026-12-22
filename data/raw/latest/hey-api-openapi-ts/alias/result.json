@@ -1,0 +1,40 @@
+{
+  "slug": "hey-api-openapi-ts",
+  "mode": "alias",
+  "at": "2026-12-22T08:42:25Z",
+  "package": "@hey-api/openapi-ts",
+  "tool_version": "0.99.0",
+  "peer_typescript": ">=5.5.3 || >=6.0.0 || 6.0.1-rc",
+  "typescript": {
+    "name": "@typescript/typescript6",
+    "version": "6.0.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "@typescript/typescript6",
+      "version": "6.0.2"
+    },
+    "nested": [],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx openapi-ts -i openapi.yaml -o client && grep -q 'email?: string' client/types.gen.ts && grep -q 'getUser' client/sdk.gen.ts && echo fixture-ok",
+  "install": {
+    "exit": 0,
+    "seconds": 1,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "\nadded 53 packages in 937ms"
+  },
+  "run": {
+    "ran": true,
+    "exit": 0,
+    "seconds": 1,
+    "missing": [],
+    "log_tail": "\u001b[90m@hey-api/openapi-ts v0.99.0\u001b[39m\n\n\u001b[90m[Job 1] \u001b[39m\u001b[90m~\u001b[39m \u001b[36mGenerating...\u001b[39m\n\u001b[90m[Job 1] \u001b[39m\u001b[36m  [1] \u001b[39mopenapi.yaml\n\u001b[90m[Job 1] \u001b[39m\u001b[32m✓\u001b[39m \u001b[96m./client\u001b[39m \u001b[90m· 4 files · 48ms\u001b[39m\nfixture-ok"
+  },
+  "pass": true
+}

@@ -29,6 +29,16 @@
   "first_seen": "2026-12-22",
   "last_seen": "2026-12-22"
  },
+ "hey-api-openapi-ts-cannot-read-properties-of-undefined-reading-anykeyword": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'AnyKeyword')",
+  "slug": "hey-api-openapi-ts",
+  "name": "Hey API openapi-ts",
+  "tool_version": "0.99.0",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
  "madge-cannot-read-properties-of-undefined-reading-cjs": {
   "text": "TypeError: Cannot read properties of undefined (reading 'Cjs')",
   "slug": "madge",
@@ -36,6 +46,16 @@
   "tool_version": "8.0.0",
   "typescript": "7.1.2",
   "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "microbundle-cannot-read-properties-of-undefined-reading-fileexists": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
+  "slug": "microbundle",
+  "name": "microbundle",
+  "tool_version": "0.15.1",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
   "first_seen": "2026-12-22",
   "last_seen": "2026-12-22"
  },
@@ -49,6 +69,26 @@
   "first_seen": "2026-12-22",
   "last_seen": "2026-12-22"
  },
+ "ng-packagr-typescript-1-default-createmoduleresolutioncache-is-not-a-function": {
+  "text": "TypeError: typescript_1.default.createModuleResolutionCache is not a function",
+  "slug": "ng-packagr",
+  "name": "ng-packagr",
+  "tool_version": "22.3.0",
+  "typescript": "7.1.2",
+  "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "nx-js-nx-cannot-read-properties-of-undefined-reading-readfile": {
+  "text": "NX Cannot read properties of undefined (reading 'readFile')",
+  "slug": "nx-js",
+  "name": "Nx (@nx/js:tsc)",
+  "tool_version": "24.1.1",
+  "typescript": "7.1.2",
+  "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
  "openapi-typescript-cannot-read-properties-of-undefined-reading-createkeywordtypenode": {
   "text": "TypeError: Cannot read properties of undefined (reading 'createKeywordTypeNode')",
   "slug": "openapi-typescript",
@@ -56,6 +96,16 @@
   "tool_version": "7.13.0",
   "typescript": "7.1.2",
   "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "pkgroll-rollup-plugin-dts-requires-the-typescript-compiler-api": {
+  "text": "Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.",
+  "slug": "pkgroll",
+  "name": "pkgroll",
+  "tool_version": "2.29.1",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
   "first_seen": "2026-12-22",
   "last_seen": "2026-12-22"
  },
@@ -99,11 +149,41 @@
   "first_seen": "2026-12-22",
   "last_seen": "2026-12-22"
  },
+ "stryker-typescript-checker-error-an-error-occurred-during-initialization-of-the": {
+  "text": "StrykerError: Error: An error occurred during initialization of the \"typescript\" checker. Inner error: TypeError: Cannot read properties of undefined (reading 'fileExists')",
+  "slug": "stryker-typescript-checker",
+  "name": "Stryker TypeScript checker",
+  "tool_version": "10.2.0",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
  "svelte-check-no-svelte-file-is-part-of-the-typescript": {
   "text": "SvelteCheckTs7Error: No Svelte file is part of the TypeScript program of ./tsconfig.json, and it doesn't have a \"contentMappers\" entry, so TypeScript 7 doesn't check Svelte files. Either",
   "slug": "svelte-check",
   "name": "svelte-check",
   "tool_version": "4.8.2",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "swc-node-register-cannot-read-properties-of-undefined-reading-js": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'Js')",
+  "slug": "swc-node-register",
+  "name": "@swc-node/register",
+  "tool_version": "1.12.1",
+  "typescript": "7.1.2",
+  "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "ts-api-utils-cannot-read-properties-of-undefined-reading-intrinsic": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'Intrinsic')",
+  "slug": "ts-api-utils",
+  "name": "ts-api-utils",
+  "tool_version": "2.5.0",
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
@@ -129,11 +209,31 @@
   "first_seen": "2026-12-22",
   "last_seen": "2026-12-22"
  },
+ "ts-node-dev-cannot-read-properties-of-undefined-reading-fileexists": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
+  "slug": "ts-node-dev",
+  "name": "ts-node-dev",
+  "tool_version": "2.0.0",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
  "ts-patch-cannot-read-properties-of-undefined-reading-linefeed": {
   "text": "TypeError: Cannot read properties of undefined (reading 'LineFeed')",
   "slug": "ts-patch",
   "name": "ts-patch",
   "tool_version": "4.0.1",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "ts-unused-exports-cannot-read-properties-of-undefined-reading-unknown": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'Unknown')",
+  "slug": "ts-unused-exports",
+  "name": "ts-unused-exports",
+  "tool_version": "11.0.1",
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
@@ -169,11 +269,71 @@
   "first_seen": "2026-12-22",
   "last_seen": "2026-12-22"
  },
+ "typescript-language-server-request-initialize-failed-with-message-the-typescript-of": {
+  "text": "Error: Request initialize failed with message: The TypeScript of the workspace (TypeScript 7.1.2 at \"./node_modules/typescript/lib\") provides no tsserver.js. No other valid TypeScript installation was found. Exiting.",
+  "slug": "typescript-language-server",
+  "name": "typescript-language-server",
+  "tool_version": "6.1.0",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "typescript-transform-paths-cannot-read-properties-of-undefined-reading-linefeed": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'LineFeed')",
+  "slug": "typescript-transform-paths",
+  "name": "typescript-transform-paths",
+  "tool_version": "4.0.0",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "typescript-vfs-ts-getdefaultcompileroptions-is-not-a-function": {
+  "text": "TypeError: ts.getDefaultCompilerOptions is not a function",
+  "slug": "typescript-vfs",
+  "name": "@typescript/vfs",
+  "tool_version": "1.6.6",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "unbuild-rollup-plugin-dts-requires-the-typescript-compiler-api": {
+  "text": "Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.",
+  "slug": "unbuild",
+  "name": "unbuild",
+  "tool_version": "3.6.1",
+  "typescript": "7.1.2",
+  "verdict": "refuses-install",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "vercel-ncc-cannot-read-properties-of-undefined-reading-fileexists": {
+  "text": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
+  "slug": "vercel-ncc",
+  "name": "@vercel/ncc",
+  "tool_version": "0.45.1",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
  "vite-plugin-dts-unplugin-dts-the-installed-typescript-package-does-not": {
   "text": "Error: [unplugin-dts] The installed \"typescript\" package does not provide the JavaScript Compiler API (this happens with TypeScript 7+), and the fallback \"@typescript/typescript6\" was not found.",
   "slug": "vite-plugin-dts",
   "name": "vite-plugin-dts",
   "tool_version": "5.1.2",
+  "typescript": "7.1.2",
+  "verdict": "crashes",
+  "first_seen": "2026-12-22",
+  "last_seen": "2026-12-22"
+ },
+ "vitejs-plugin-vue-no-fs-option-provided-to-compilescript-in-non": {
+  "text": "Error: [@vue/compiler-sfc] No fs option provided to `compileScript` in non-Node environment. File system access is required for resolving imported types.",
+  "slug": "vitejs-plugin-vue",
+  "name": "@vitejs/plugin-vue",
+  "tool_version": "6.1.2",
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",

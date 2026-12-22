@@ -1,7 +1,7 @@
 {
   "slug": "rollup-plugin-typescript2",
   "mode": "latest",
-  "at": "2026-12-22T07:50:48Z",
+  "at": "2026-12-22T08:42:51Z",
   "package": "rollup-plugin-typescript2",
   "tool_version": "0.37.0",
   "peer_typescript": ">=2.4.0",
@@ -27,18 +27,18 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 25 packages in 3s"
+    "log_tail": "\nadded 25 packages in 4s"
   },
   "run": {
     "ran": true,
     "exit": 1,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [
       "dist/index.js",
       "dist/index.d.ts",
       "dist/answer.d.ts:/doubled: number/"
     ],
-    "log_tail": "\u001b[1m\u001b[31m[!] \u001b[1mTypeError: tsModule.createDocumentRegistry is not a function\u001b[22m\u001b[1m\u001b[39m\u001b[22m\n\u001b[2m    at typescript (/tmp/tmp.BX0LW9plFh/node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:28019:33)\n    at file:///tmp/tmp.BX0LW9plFh/rollup.config.mjs?003e3c03-3b73-4ea8-9986-a98b69a86545:3:90\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async getConfigFileExport (/tmp/tmp.BX0LW9plFh/node_modules/rollup/dist/shared/setEnvironment.js:481:17)\n    at async Object.loadConfigFile (/tmp/tmp.BX0LW9plFh/node_modules/rollup/dist/shared/setEnvironment.js:435:59)\n    at async getConfigs (/tmp/tmp.BX0LW9plFh/node_modules/rollup/dist/bin/rollup:2007:39)\n    at async runRollup (/tmp/tmp.BX0LW9plFh/node_modules/rollup/dist/bin/rollup:1962:43)\u001b[22m\n\n\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory"
+    "log_tail": "\u001b[1m\u001b[31m[!] \u001b[1mTypeError: tsModule.createDocumentRegistry is not a function\u001b[22m\u001b[1m\u001b[39m\u001b[22m\n\u001b[2m    at typescript (/tmp/tmp.6pbGmR8u7g/node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:28019:33)\n    at file:///tmp/tmp.6pbGmR8u7g/rollup.config.mjs?0b574911-31d7-4360-9fdc-187fe2c8874c:3:90\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async getConfigFileExport (/tmp/tmp.6pbGmR8u7g/node_modules/rollup/dist/shared/setEnvironment.js:481:17)\n    at async Object.loadConfigFile (/tmp/tmp.6pbGmR8u7g/node_modules/rollup/dist/shared/setEnvironment.js:435:59)\n    at async getConfigs (/tmp/tmp.6pbGmR8u7g/node_modules/rollup/dist/bin/rollup:2007:39)\n    at async runRollup (/tmp/tmp.6pbGmR8u7g/node_modules/rollup/dist/bin/rollup:1962:43)\u001b[22m\n\n\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory"
   },
   "pass": false
 }

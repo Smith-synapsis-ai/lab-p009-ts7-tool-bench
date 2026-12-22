@@ -1,0 +1,40 @@
+{
+  "slug": "ng-packagr",
+  "mode": "alias",
+  "at": "2026-12-22T08:42:54Z",
+  "package": "ng-packagr",
+  "tool_version": "22.3.0",
+  "peer_typescript": ">=6.0 <6.1",
+  "typescript": {
+    "name": "@typescript/typescript6",
+    "version": "6.0.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "@typescript/typescript6",
+      "version": "6.0.2"
+    },
+    "nested": [],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx ng-packagr -p lib/ng-package.json -c lib/tsconfig.json",
+  "install": {
+    "exit": 0,
+    "seconds": 3,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "npm warn deprecated dts-resolver@3.0.0: Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration\nnpm warn deprecated ng-packagr@22.3.0: This package is deprecated. Use the Angular CLI library builder (@angular/build:library) instead.\n\nadded 149 packages in 3s"
+  },
+  "run": {
+    "ran": true,
+    "exit": 0,
+    "seconds": 2,
+    "missing": [],
+    "log_tail": "------------------------------------------------------------------------------\n- Compiling with Angular sources in partial compilation mode.\n✔ Compiling with Angular sources in partial compilation mode.\n✔ Generating FESM and DTS bundles\n- Copying assets\n✔ Copying assets\n- Writing package manifest\n✔ Writing package manifest\n✔ Built fixture-lib\n\n------------------------------------------------------------------------------\nBuilt Angular Package\n- from: /tmp/tmp.5zGEW76xnA/lib\n- to:   /tmp/tmp.5zGEW76xnA/dist\n------------------------------------------------------------------------------\n\nBuild at: 2026-12-22T08:42:54.245Z - Time: 903ms\n\n\n--- dist/fesm2022/fixture-lib.mjs\nimport * as i0 from \"@angular/core\";\nimport { Component } from \"@angular/core\";\nvar AnswerComponent = class AnswerComponent {\n\ttitle = \"fixture\";\n\tcount = 42;\n\tstatic ɵfac = i0.ɵɵngDeclareFactory({\n\t\tminVersion: \"12.0.0\",\n\t\tversion: \"22.3.4\",\n\t\tngImport: i0,\n\t\ttype: AnswerComponent,\n\t\tdeps: [],\n\t\ttarget: i0.ɵɵFactoryTarget.Component\n\t});\n\tstatic ɵcmp = i0.ɵɵngDeclareComponent({\n\t\tminVersion: \"17.0.0\",\n\t\tversion: \"22.3.4\",\n\t\ttype: AnswerComponent,\n\t\tisStandalone: true,\n\t\tselector: \"fixture-answer\",\n\t\tngImport: i0,\n\t\ttemplate: `<p>{{ title }}</p>@if (count > 1) { <p>{{ count }} items</p> }`,\n\t\tisInline: true\n\t});\n};\ni0.ɵɵngDeclareClassMetadata({\n\tminVersion: \"12.0.0\",\n\tversion: \"22.3.4\",\n\tngImport: i0,\n\ttype: AnswerComponent,\n\tdecorators: [{\n\t\ttype: Component,\n\t\targs: [{\n\t\t\tselector: \"fixture-answer\",\n\t\t\ttemplate: `<p>{{ title }}</p>@if (count > 1) { <p>{{ count }} items</p> }`\n\t\t}]\n\t}]\n});\nexport { AnswerComponent };\n\n//# sourceMappingURL=fixture-lib.mjs.map"
+  },
+  "pass": true
+}

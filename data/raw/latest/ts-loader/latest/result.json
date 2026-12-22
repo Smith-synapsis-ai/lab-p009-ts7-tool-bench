@@ -1,7 +1,7 @@
 {
   "slug": "ts-loader",
   "mode": "latest",
-  "at": "2026-12-22T07:51:06Z",
+  "at": "2026-12-22T08:43:12Z",
   "package": "ts-loader",
   "tool_version": "10.0.0",
   "peer_typescript": ">=7.1.2 || >=7.2.0-0",
@@ -32,9 +32,9 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "missing": [],
-    "log_tail": "asset \u001b[1m\u001b[32mmain.js\u001b[39m\u001b[22m 130 bytes \u001b[1m\u001b[32m[emitted]\u001b[39m\u001b[22m \u001b[1m\u001b[32m[minimized]\u001b[39m\u001b[22m (name: main)\norphan modules 121 bytes \u001b[1m\u001b[33m[orphan]\u001b[39m\u001b[22m 1 module\n\u001b[1m./src/index.ts + 1 modules\u001b[39m\u001b[22m 219 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\nwebpack 5.114.2 compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 596 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx webpack\nassets by status 0 bytes \u001b[1m\u001b[32m[cached]\u001b[39m\u001b[22m 1 asset\n\u001b[1m./src/bad.ts\u001b[39m\u001b[22m 37 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m \u001b[1m\u001b[31m[1 error]\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1m/tmp/tmp.wvtUqY3nFb/src/bad.ts\u001b[39m\u001b[22m\n\u001b[1m./src/bad.ts\u001b[39m\u001b[22m \u001b[1m\u001b[32m1:13-18\u001b[39m\u001b[22m\n\u001b[90m[tsl] \u001b[39m\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m\u001b[1m\u001b[31m in \u001b[39m\u001b[22m\u001b[1m\u001b[36m/tmp/tmp.wvtUqY3nFb/src/bad.ts(1,14)\u001b[39m\u001b[22m\n\u001b[1m\u001b[31m      TS2322: Type 'string' is not assignable to type 'number'.\u001b[39m\u001b[22m\nts-loader-default_6217e3e2424fe7d2\n\nwebpack 5.114.2 compiled with \u001b[1m\u001b[31m1 error\u001b[39m\u001b[22m in 404 ms\n--- exit 1"
+    "log_tail": "asset \u001b[1m\u001b[32mmain.js\u001b[39m\u001b[22m 130 bytes \u001b[1m\u001b[32m[emitted]\u001b[39m\u001b[22m \u001b[1m\u001b[32m[minimized]\u001b[39m\u001b[22m (name: main)\norphan modules 121 bytes \u001b[1m\u001b[33m[orphan]\u001b[39m\u001b[22m 1 module\n\u001b[1m./src/index.ts + 1 modules\u001b[39m\u001b[22m 219 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\nwebpack 5.114.2 compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 416 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx webpack\nassets by status 0 bytes \u001b[1m\u001b[32m[cached]\u001b[39m\u001b[22m 1 asset\n\u001b[1m./src/bad.ts\u001b[39m\u001b[22m 37 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m \u001b[1m\u001b[31m[1 error]\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1m/tmp/tmp.7fbtd90fNI/src/bad.ts\u001b[39m\u001b[22m\n\u001b[1m./src/bad.ts\u001b[39m\u001b[22m \u001b[1m\u001b[32m1:13-18\u001b[39m\u001b[22m\n\u001b[90m[tsl] \u001b[39m\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m\u001b[1m\u001b[31m in \u001b[39m\u001b[22m\u001b[1m\u001b[36m/tmp/tmp.7fbtd90fNI/src/bad.ts(1,14)\u001b[39m\u001b[22m\n\u001b[1m\u001b[31m      TS2322: Type 'string' is not assignable to type 'number'.\u001b[39m\u001b[22m\nts-loader-default_6217e3e2424fe7d2\n\nwebpack 5.114.2 compiled with \u001b[1m\u001b[31m1 error\u001b[39m\u001b[22m in 277 ms\n--- exit 1"
   },
   "pass": true
 }

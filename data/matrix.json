@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-22T07:55:05Z",
- "run_url": "https://github.com/Smith-synapsis-ai/lab-p009-ts7-tool-bench/actions/runs/51004159350",
+ "generated_at": "2026-12-22T08:47:28Z",
+ "run_url": "https://github.com/Smith-synapsis-ai/lab-p009-ts7-tool-bench/actions/runs/51013416245",
  "environment": {
   "typescript_latest": "7.1.2",
   "alias": "@typescript/typescript6@6.0.2",
@@ -9,11 +9,11 @@
   "os": "ubuntu-24.04"
  },
  "counts": {
-  "works": 10,
+  "works": 23,
   "works-forced": 0,
-  "refuses-install": 7,
-  "crashes": 12,
-  "own-typescript": 6,
+  "refuses-install": 11,
+  "crashes": 24,
+  "own-typescript": 12,
   "unclear": 0
  },
  "tools": [
@@ -39,6 +39,7 @@
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 1,
@@ -75,12 +76,12 @@
     }
    },
    "logs": {
-    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE could not resolve\nnpm error\nnpm error While resolving: @angular/compiler-cli@22.3.4\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peerOptional typescript@\">=6.0 <6.1\" from @angular/compiler-cli@22.3.4\nnpm error node_modules/@angular/compiler-cli\nnpm error   @angular/compiler-cli@\"22.3.4\" from the root project\nnpm error\nnpm error Conflicting peer dependency: typescript@6.0.3\nnpm error node_modules/typescript\nnpm error   peerOptional typescript@\">=6.0 <6.1\" from @angular/compiler-cli@22.3.4\nnpm error   node_modules/@angular/compiler-cli\nnpm error     @angular/compiler-cli@\"22.3.4\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T07_50_49_348Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T07_50_49_348Z-debug-0.log",
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE could not resolve\nnpm error\nnpm error While resolving: @angular/compiler-cli@22.3.4\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peerOptional typescript@\">=6.0 <6.1\" from @angular/compiler-cli@22.3.4\nnpm error node_modules/@angular/compiler-cli\nnpm error   @angular/compiler-cli@\"22.3.4\" from the root project\nnpm error\nnpm error Conflicting peer dependency: typescript@6.0.3\nnpm error node_modules/typescript\nnpm error   peerOptional typescript@\">=6.0 <6.1\" from @angular/compiler-cli@22.3.4\nnpm error   node_modules/@angular/compiler-cli\nnpm error     @angular/compiler-cli@\"22.3.4\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T08_42_21_571Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T08_42_21_571Z-debug-0.log",
     "forced": "TypeError: ts2.parseCommandLine is not a function\n    at readCommandLineAndConfiguration (./node_modules/@angular/compiler-cli/bundles/chunk-CRVRYXJR.js:303:23)\n    at readNgcCommandLineAndConfiguration (./node_modules/@angular/compiler-cli/bundles/chunk-CRVRYXJR.js:293:18)\n    at main (./node_modules/@angular/compiler-cli/bundles/chunk-CRVRYXJR.js:252:99)\n    at runNgcComamnd (./node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js:29:22)\n    at ./node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js:31:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)",
     "alias": "fixture-ok"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:03Z"
+   "tested_at": "2026-12-22T08:42:32Z"
   },
   {
    "slug": "api-extractor",
@@ -108,6 +109,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -135,7 +137,63 @@
     "alias": "api-extractor 7.61.2  - https://api-extractor.com/\n\nUsing configuration from ./api-extractor.json\nAnalysis will use the bundled TypeScript version 6.0.3\n\nAPI Extractor completed successfully\n\n--- dist/bundle.d.ts\n/** @packageDocumentation Fixture. */\n\n/** An answer. @public */\nexport declare interface Answer {\n    label: string;\n    value: number;\n}\n\n/** Makes an answer. @public */\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { }"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:58Z"
+   "tested_at": "2026-12-22T08:42:34Z"
+  },
+  {
+   "slug": "arethetypeswrong",
+   "name": "Are the types wrong? (attw)",
+   "package": "@arethetypeswrong/cli",
+   "category": "analysis",
+   "tool_version": "0.18.6",
+   "peer_typescript": "",
+   "uses_ts_api": true,
+   "what_is_tested": "Checks a small npm package with correct types (must pass) and one whose ES module entry has CommonJS types (must be reported).",
+   "command": "npx attw --pack good --format ascii && echo fixture-ok",
+   "verdict": "own-typescript",
+   "verdict_text": "It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 5.6.1-rc, not yours.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": {
+    "version": "5.6.1-rc",
+    "how": "nested",
+    "path": "@arethetypeswrong/core/node_modules/typescript"
+   },
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "attw-good v1.0.0\n\n No problems found 🌟\n\n\n\"attw-good\"\n\nnode10: 🟢 \nnode16 (from CJS): 🟢 (CJS)\nnode16 (from ESM): 🟢 (CJS)\nbundler: 🟢 \n\n***********************************\nfixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx attw --pack bad --format ascii\n\nattw-bad v1.0.0\n\n🎭 Import resolved to a CommonJS type declaration file, but an ESM JavaScript file. https://github.com/arethetypeswrong/arethetypeswrong.github.io/blob/main/docs/problems/FalseCJS.md\n\n\n\"attw-bad\"\n\nnode10: 🟢 \nnode16 (from CJS): 🟢 (CJS)\nnode16 (from ESM): 🎭 Masquerading as CJS\nbundler: 🟢 \n\n***********************************\n--- exit 1",
+    "alias": "attw-good v1.0.0\n\n No problems found 🌟\n\n\n\"attw-good\"\n\nnode10: 🟢 \nnode16 (from CJS): 🟢 (CJS)\nnode16 (from ESM): 🟢 (CJS)\nbundler: 🟢 \n\n***********************************\nfixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx attw --pack bad --format ascii\n\nattw-bad v1.0.0\n\n🎭 Import resolved to a CommonJS type declaration file, but an ESM JavaScript file. https://github.com/arethetypeswrong/arethetypeswrong.github.io/blob/main/docs/problems/FalseCJS.md\n\n\n\"attw-bad\"\n\nnode10: 🟢 \nnode16 (from CJS): 🟢 (CJS)\nnode16 (from ESM): 🎭 Masquerading as CJS\nbundler: 🟢 \n\n***********************************\n--- exit 1"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:42:35Z"
   },
   {
    "slug": "astro-check",
@@ -159,6 +217,7 @@
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 1,
@@ -192,12 +251,68 @@
     }
    },
    "logs": {
-    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\"^5.0.0 || ^6.0.0\" from @astrojs/check@0.9.12\nnpm error node_modules/@astrojs/check\nnpm error   @astrojs/check@\"0.9.12\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T07_50_49_974Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T07_50_49_974Z-debug-0.log",
-    "forced": "07:50:59 [ERROR] [check] astro check does not currently support TypeScript 7.0. To continue using astro check, install TypeScript 6 instead.\n\nastro check will be deprecated in a future Astro release. Experimental support for type-checking Astro files with TypeScript 7.1+ is available through @astrojs/ts-content-mapper. See its README for setup instructions:\nhttps://github.com/withastro/astro/tree/main/packages/language-tools/ts-content-mapper#usage",
-    "alias": "07:51:04 [types] Generated 80ms\n07:51:04 [check] Getting diagnostics for Astro files in ./good...\nResult (2 files): \n- 0 errors\n- 0 warnings\n- 0 hints\n\n\n--- second step, a deliberate mistake that must be reported: npx astro check --root bad\n07:51:06 [types] Generated 88ms\n07:51:06 [check] Getting diagnostics for Astro files in ./bad...\nbad/src/pages/index.astro:3:7 - error ts(2322): Type 'number' is not assignable to type 'string'.\n\n3 const doubled: string = value * 2;\n        ~~~~~~~\n\nResult (2 files): \n- 1 error\n- 0 warnings\n- 0 hints\n\n--- exit 1"
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\"^5.0.0 || ^6.0.0\" from @astrojs/check@0.9.12\nnpm error node_modules/@astrojs/check\nnpm error   @astrojs/check@\"0.9.12\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T08_42_28_019Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T08_42_28_019Z-debug-0.log",
+    "forced": "08:42:38 [ERROR] [check] astro check does not currently support TypeScript 7.0. To continue using astro check, install TypeScript 6 instead.\n\nastro check will be deprecated in a future Astro release. Experimental support for type-checking Astro files with TypeScript 7.1+ is available through @astrojs/ts-content-mapper. See its README for setup instructions:\nhttps://github.com/withastro/astro/tree/main/packages/language-tools/ts-content-mapper#usage",
+    "alias": "08:42:42 [types] Generated 80ms\n08:42:42 [check] Getting diagnostics for Astro files in ./good...\nResult (2 files): \n- 0 errors\n- 0 warnings\n- 0 hints\n\n\n--- second step, a deliberate mistake that must be reported: npx astro check --root bad\n08:42:45 [types] Generated 77ms\n08:42:45 [check] Getting diagnostics for Astro files in ./bad...\nbad/src/pages/index.astro:3:7 - error ts(2322): Type 'number' is not assignable to type 'string'.\n\n3 const doubled: string = value * 2;\n        ~~~~~~~\n\nResult (2 files): \n- 1 error\n- 0 warnings\n- 0 hints\n\n--- exit 1"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:07Z"
+   "tested_at": "2026-12-22T08:42:46Z"
+  },
+  {
+   "slug": "bunchee",
+   "name": "bunchee",
+   "package": "bunchee",
+   "category": "bundler",
+   "tool_version": "7.2.1",
+   "peer_typescript": "^5.0 || ^6.0 || ^7.0",
+   "uses_ts_api": false,
+   "what_is_tested": "Bundles a two-file TypeScript library with bunchee, with a types export, and checks the emitted declaration files, including an inferred return type.",
+   "command": "npx bunchee && grep -rq 'doubled: number' dist --include='*.d.ts' && echo 'fixture-ok types'",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1. It did not pass with the TypeScript 6 alias, so do not add the alias for this tool.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "dist/index.js",
+      "dist/index.d.ts",
+      "output:/fixture-ok types/"
+     ],
+     "pass": false,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "Exports  File             Size\n.        dist/index.js    174 B\n         dist/index.d.ts  207 B\nfixture-ok types",
+    "alias": "⨯ TypeError [ERR_INVALID_ARG_TYPE]: The \"paths[1]\" argument must be of type string. Received undefined\n    at resolve (node:path:1257:7)\n    at resolveTsc (./node_modules/bunchee/dist/bundle-mvj4n4fx.js:3952:14)\n    at createDeclarationEmitter (./node_modules/bunchee/dist/bundle-mvj4n4fx.js:3844:30)\n    at createDtsPlugin (./node_modules/bunchee/dist/bundle-mvj4n4fx.js:4175:21)\n    at buildInputConfig (./node_modules/bunchee/dist/bundle-mvj4n4fx.js:4316:117)\n    at buildMergedConfig (./node_modules/bunchee/dist/bundle-mvj4n4fx.js:4787:54)\n    at buildMergedConfigs (./node_modules/bunchee/dist/bundle-mvj4n4fx.js:4702:28)\n    at createMergedRollupJobs (./node_modules/bunchee/dist/bundle-mvj4n4fx.js:4843:48)\n    at async bundle (./node_modules/bunchee/dist/bundle-mvj4n4fx.js:5974:27)\n    at async run (./node_modules/bunchee/dist/bin/cli.js:917:9)"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:42:29Z"
   },
   {
    "slug": "dependency-cruiser",
@@ -221,6 +336,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -248,7 +364,59 @@
     "alias": "src/index.ts → src/types.ts"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:46Z"
+   "tested_at": "2026-12-22T08:42:32Z"
+  },
+  {
+   "slug": "drizzle-orm",
+   "name": "Drizzle ORM (types)",
+   "package": "drizzle-orm",
+   "category": "types",
+   "tool_version": "0.45.4",
+   "peer_typescript": "",
+   "uses_ts_api": false,
+   "what_is_tested": "Type-checks one file with tsc --noEmit that defines two PostgreSQL tables with a relation and infers the rows of a join and of a relational query, and checks that a wrong insert is reported.",
+   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.json && echo fixture-ok",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(5,82): error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Object literal may only specify known properties, and 'id' does not exist in type '{ id?: number | Placeholder<string, any> | SQL<unknown> | undefined; name: string | Placeholder<string, any> | SQL<unknown>; }[]'.\n--- exit 2",
+    "alias": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(5,73): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(value: { name: string | SQL<unknown> | Placeholder<string, any>; id?: number | SQL<unknown> | Placeholder<string, any> | undefined; }): PgInsertBase<PgTableWithColumns<{ name: \"users\"; schema: undefined; columns: { ...; }; dialect: \"pg\"; }>, ... 4 more ..., never>', gave the following error.\n    Argument of type '{ id: number; }' is not assignable to parameter of type '{ name: string | SQL<unknown> | Placeholder<string, any>; id?: number | SQL<unknown> | Placeholder<string, any> | undefined; }'.\n      Property 'name' is missing in type '{ id: number; }' but required in type '{ name: string | SQL<unknown> | Placeholder<string, any>; id?: number | SQL<unknown> | Placeholder<string, any> | undefined; }'.\n  Overload 2 of 2, '(values: { name: string | SQL<unknown> | Placeholder<string, any>; id?: number | SQL<unknown> | Placeholder<string, any> | undefined; }[]): PgInsertBase<PgTableWithColumns<{ name: \"users\"; schema: undefined; columns: { ...; }; dialect: \"pg\"; }>, ... 4 more ..., never>', gave the following error.\n    Object literal may only specify known properties, and 'id' does not exist in type '{ name: string | SQL<unknown> | Placeholder<string, any>; id?: number | SQL<unknown> | Placeholder<string, any> | undefined; }[]'.\n--- exit 2"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:42:37Z"
   },
   {
    "slug": "dts-bundle-generator",
@@ -276,6 +444,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -299,11 +468,63 @@
     }
    },
    "logs": {
-    "latest": "Compiling input files...\nProcessing src/index.ts\nWriting src/index.ts -> dist/bundle.d.ts\nChecking generated files...\nDone in 2.82s\n\n--- dist/bundle.d.ts\n// Generated by dts-bundle-generator v10.0.0\n\nexport interface Answer {\n\tlabel: string;\n\tvalue: number;\n}\nexport declare function answer(value: number): {\n\tdoubled: number;\n\tlabel: string;\n\tvalue: number;\n};\n\nexport {};",
-    "alias": "Compiling input files...\nProcessing src/index.ts\nWriting src/index.ts -> dist/bundle.d.ts\nChecking generated files...\nDone in 2.88s\n\n--- dist/bundle.d.ts\n// Generated by dts-bundle-generator v10.0.0\n\nexport interface Answer {\n\tlabel: string;\n\tvalue: number;\n}\nexport declare function answer(value: number): {\n\tdoubled: number;\n\tlabel: string;\n\tvalue: number;\n};\n\nexport {};"
+    "latest": "Compiling input files...\nProcessing src/index.ts\nWriting src/index.ts -> dist/bundle.d.ts\nChecking generated files...\nDone in 1.87s\n\n--- dist/bundle.d.ts\n// Generated by dts-bundle-generator v10.0.0\n\nexport interface Answer {\n\tlabel: string;\n\tvalue: number;\n}\nexport declare function answer(value: number): {\n\tdoubled: number;\n\tlabel: string;\n\tvalue: number;\n};\n\nexport {};",
+    "alias": "Compiling input files...\nProcessing src/index.ts\nWriting src/index.ts -> dist/bundle.d.ts\nChecking generated files...\nDone in 1.91s\n\n--- dist/bundle.d.ts\n// Generated by dts-bundle-generator v10.0.0\n\nexport interface Answer {\n\tlabel: string;\n\tvalue: number;\n}\nexport declare function answer(value: number): {\n\tdoubled: number;\n\tlabel: string;\n\tvalue: number;\n};\n\nexport {};"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:55Z"
+   "tested_at": "2026-12-22T08:42:35Z"
+  },
+  {
+   "slug": "effect",
+   "name": "Effect (types)",
+   "package": "effect",
+   "category": "types",
+   "tool_version": "4.2.1",
+   "peer_typescript": "",
+   "uses_ts_api": false,
+   "what_is_tested": "Type-checks one file with tsc --noEmit that uses Effect.gen, tagged errors, a service, a layer and a schema, and checks that a missing service is reported.",
+   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.json && echo fixture-ok",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(8,58): error TS2345: Argument of type 'Effect<number, never, Clock>' is not assignable to parameter of type 'Effect<number, never, never>'.\n  Type 'Clock' is not assignable to type 'never'.\n--- exit 2",
+    "alias": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(8,58): error TS2345: Argument of type 'Effect<number, never, Clock>' is not assignable to parameter of type 'Effect<number, never, never>'.\n  Type 'Clock' is not assignable to type 'never'.\n--- exit 2"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:42:35Z"
   },
   {
    "slug": "fork-ts-checker-webpack-plugin",
@@ -323,10 +544,17 @@
    "own_typescript": null,
    "fix": {
     "alias": "pass",
-    "forced": "not-needed"
+    "forced": "not-needed",
+    "next": "pass"
    },
-   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6. The pre-release 10.0.0-alpha.1 (npm tag alpha) passed our fixture on TypeScript 7.1: npm i -D fork-ts-checker-webpack-plugin@10.0.0-alpha.1 typescript@latest",
    "ts7_route": null,
+   "next": {
+    "version": "10.0.0-alpha.1",
+    "tag": "alpha",
+    "peer_typescript": ">=7.1.0-beta",
+    "error": null
+   },
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -347,14 +575,98 @@
      "missing": [],
      "pass": true,
      "typescript": "6.0.2"
+    },
+    "next": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
     }
    },
    "logs": {
-    "latest": "TypeError: typescript_1.typescript.readConfigFile is not a function\nTypeError: typescript_1.typescript.readConfigFile is not a function\nassets by status 21 bytes [cached] 1 asset\n./src/entry.js 22 bytes [built] [code generated]\n\nERROR in TypeError: typescript_1.typescript.readConfigFile is not a function\n\nERROR in TypeError: typescript_1.typescript.readConfigFile is not a function\n\nwebpack 5.114.2 compiled with 2 errors in 277 ms",
-    "alias": "asset main.js 21 bytes [emitted] [minimized] (name: main)\n./src/entry.js 22 bytes [built] [code generated]\nwebpack 5.114.2 compiled successfully in 604 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx webpack\nassets by status 21 bytes [cached] 1 asset\n./src/entry.js 22 bytes [built] [code generated]\n\nERROR in ./src/bad.ts:1:14\nTS2322: Type 'string' is not assignable to type 'number'.\n  > 1 | export const wrong: number = \"not a number\";\n      |              ^^^^^\n    2 |\n\nwebpack 5.114.2 compiled with 1 error in 495 ms\n--- exit 1"
+    "latest": "TypeError: typescript_1.typescript.readConfigFile is not a function\nTypeError: typescript_1.typescript.readConfigFile is not a function\nassets by status 21 bytes [cached] 1 asset\n./src/entry.js 22 bytes [built] [code generated]\n\nERROR in TypeError: typescript_1.typescript.readConfigFile is not a function\n\nERROR in TypeError: typescript_1.typescript.readConfigFile is not a function\n\nwebpack 5.114.2 compiled with 2 errors in 413 ms",
+    "alias": "asset main.js 21 bytes [emitted] [minimized] (name: main)\n./src/entry.js 22 bytes [built] [code generated]\nwebpack 5.114.2 compiled successfully in 1103 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx webpack\nassets by status 21 bytes [cached] 1 asset\n./src/entry.js 22 bytes [built] [code generated]\n\nERROR in ./src/bad.ts:1:14\nTS2322: Type 'string' is not assignable to type 'number'.\n  > 1 | export const wrong: number = \"not a number\";\n      |              ^^^^^\n    2 |\n\nwebpack 5.114.2 compiled with 1 error in 750 ms\n--- exit 1",
+    "next": "asset main.js 21 bytes [emitted] [minimized] (name: main)\n./src/entry.js 22 bytes [built] [code generated]\nwebpack 5.114.2 compiled successfully in 441 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx webpack\nassets by status 21 bytes [cached] 1 asset\n./src/entry.js 22 bytes [built] [code generated]\n\nERROR in ./src/bad.ts:1:14\nTS2322: Type 'string' is not assignable to type 'number'.\n  > 1 | export const wrong: number = \"not a number\";\n      |              ^^^^^\n    2 |\n\nwebpack 5.114.2 compiled with 1 error in 367 ms\n--- exit 1"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:57Z"
+   "tested_at": "2026-12-22T08:42:33Z"
+  },
+  {
+   "slug": "hey-api-openapi-ts",
+   "name": "Hey API openapi-ts",
+   "package": "@hey-api/openapi-ts",
+   "category": "codegen",
+   "tool_version": "0.99.0",
+   "peer_typescript": ">=5.5.3 || >=6.0.0 || 6.0.1-rc",
+   "uses_ts_api": true,
+   "what_is_tested": "Generates a typed client from an OpenAPI file with one path and one schema, and checks the generated type and function.",
+   "command": "npx openapi-ts -i openapi.yaml -o client && grep -q 'email?: string' client/types.gen.ts && grep -q 'getUser' client/sdk.gen.ts && echo fixture-ok",
+   "verdict": "crashes",
+   "verdict_text": "npm installs it next to TypeScript 7.1 without an error, then it fails our fixture.",
+   "error": "TypeError: Cannot read properties of undefined (reading 'AnyKeyword')",
+   "error_slug": "hey-api-openapi-ts-cannot-read-properties-of-undefined-reading-anykeyword",
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed",
+    "next": "pass"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6. The pre-release 0.0.0-next-20260930190945 (npm tag next) passed our fixture on TypeScript 7.1: npm i -D @hey-api/openapi-ts@0.0.0-next-20260930190945 typescript@latest",
+   "ts7_route": null,
+   "next": {
+    "version": "0.0.0-next-20260930190945",
+    "tag": "next",
+    "peer_typescript": "",
+    "error": null
+   },
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "client/types.gen.ts",
+      "client/sdk.gen.ts",
+      "output:/fixture-ok/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    },
+    "next": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    }
+   },
+   "logs": {
+    "latest": "./node_modules/@hey-api/openapi-ts/dist/init-D6Y8JFUS.mjs:4017\n\tany: ts.SyntaxKind.AnyKeyword,\n\t                   ^\n\nTypeError: Cannot read properties of undefined (reading 'AnyKeyword')\n    at ./node_modules/@hey-api/openapi-ts/dist/init-D6Y8JFUS.mjs:4017:21\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1",
+    "alias": "@hey-api/openapi-ts v0.99.0\n\n[Job 1] ~ Generating...\n[Job 1]   [1] openapi.yaml\n[Job 1] ✓ ./client · 4 files · 48ms\nfixture-ok",
+    "next": "@hey-api/openapi-ts v0.0.0-next-20260930190945\n\n[Job 1] ~ Generating...\n[Job 1]   [1] openapi.yaml\n[Job 1] ✓ ./client · 4 files · 41ms\nfixture-ok"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:42:25Z"
   },
   {
    "slug": "knip",
@@ -378,6 +690,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -405,7 +718,7 @@
     "alias": "Unused exports (1)\nunusedHelper  src/util.ts:3:14"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:49Z"
+   "tested_at": "2026-12-22T08:42:26Z"
   },
   {
    "slug": "madge",
@@ -429,6 +742,7 @@
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6 --legacy-peer-deps (npm refuses the alias without that flag)",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 1,
@@ -464,12 +778,124 @@
     }
    },
    "logs": {
-    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE could not resolve\nnpm error\nnpm error While resolving: madge@8.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peerOptional typescript@\"^5.4.4\" from madge@8.0.0\nnpm error node_modules/madge\nnpm error   madge@\"8.0.0\" from the root project\nnpm error\nnpm error Conflicting peer dependency: typescript@5.9.3\nnpm error node_modules/typescript\nnpm error   peerOptional typescript@\"^5.4.4\" from madge@8.0.0\nnpm error   node_modules/madge\nnpm error     madge@\"8.0.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T07_50_42_168Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T07_50_42_168Z-debug-0.log",
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE could not resolve\nnpm error\nnpm error While resolving: madge@8.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peerOptional typescript@\"^5.4.4\" from madge@8.0.0\nnpm error node_modules/madge\nnpm error   madge@\"8.0.0\" from the root project\nnpm error\nnpm error Conflicting peer dependency: typescript@5.9.3\nnpm error node_modules/typescript\nnpm error   peerOptional typescript@\"^5.4.4\" from madge@8.0.0\nnpm error   node_modules/madge\nnpm error     madge@\"8.0.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T08_42_20_322Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T08_42_20_322Z-debug-0.log",
     "forced": "./node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:66\n    ts.Extension.Cjs,\n                 ^\n\nTypeError: Cannot read properties of undefined (reading 'Cjs')\n    at Object.<anonymous> (./node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:66:18)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (./node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1",
     "alias": "{\n  \"index.ts\": [\n    \"lib/helper.ts\"\n  ],\n  \"lib/helper.ts\": []\n}\nfixture-ok"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:53Z"
+   "tested_at": "2026-12-22T08:42:30Z"
+  },
+  {
+   "slug": "microbundle",
+   "name": "microbundle",
+   "package": "microbundle",
+   "category": "bundler",
+   "tool_version": "0.15.1",
+   "peer_typescript": "",
+   "uses_ts_api": true,
+   "what_is_tested": "Builds a two-file TypeScript library with microbundle and checks the emitted .d.ts, including an inferred return type. The fixture pins picomatch 2.3.1 (npm overrides): with picomatch 2.3.2, which a fresh install gets since March 2026, microbundle 0.15.1 failed our fixture on TypeScript 6 too.",
+   "command": "npx microbundle -f esm,cjs --no-compress",
+   "verdict": "crashes",
+   "verdict_text": "npm installs it next to TypeScript 7.1 without an error, then it fails our fixture.",
+   "error": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
+   "error_slug": "microbundle-cannot-read-properties-of-undefined-reading-fileexists",
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "dist/index.js",
+      "dist/index.module.js",
+      "dist/answer.d.ts:/doubled: number/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "TypeError: Cannot read properties of undefined (reading 'fileExists')\n\n    at parseTsConfig (./node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:29593:78)\n    at Object.options (./node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:29697:73)\n    at ./node_modules/rollup/dist/shared/rollup.js:23849:32\n    at async ./node_modules/rollup/dist/shared/rollup.js:23849:88\n    at async getInputOptions (./node_modules/rollup/dist/shared/rollup.js:23842:61)\n    at async rollupInternal (./node_modules/rollup/dist/shared/rollup.js:23787:72)\n    at async ./node_modules/microbundle/dist/cli.js:685:18\n\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory",
+    "alias": "Build \"fixture\" to dist:\n        289 B: index.js.gz\n        236 B: index.js.br\n        285 B: index.module.js.gz\n        233 B: index.module.js.br\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:42:39Z"
+  },
+  {
+   "slug": "mikro-orm-reflection",
+   "name": "MikroORM reflection",
+   "package": "@mikro-orm/reflection",
+   "category": "analysis",
+   "tool_version": "7.2.16",
+   "peer_typescript": "",
+   "uses_ts_api": true,
+   "what_is_tested": "Compiles one entity whose decorators name no types, and lets TsMorphMetadataProvider read the property types from the declaration file (no database connection).",
+   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T -p tsconfig.json && node check.mjs",
+   "verdict": "own-typescript",
+   "verdict_text": "It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 6.0, not yours.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": {
+    "version": "6.0",
+    "how": "bundled",
+    "path": "@ts-morph/common/dist/typescript.js"
+   },
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "{ name: 'string', bio: [ 'string', true ], tags: [ 'string[]', true ] }\nfixture-ok name:string bio:optional tags:array",
+    "alias": "{ name: 'string', bio: [ 'string', true ], tags: [ 'string[]', true ] }\nfixture-ok name:string bio:optional tags:array"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:42:29Z"
   },
   {
    "slug": "nestjs-cli",
@@ -493,6 +919,7 @@
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -524,7 +951,7 @@
     "alias": "fixture-ok"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:53Z"
+   "tested_at": "2026-12-22T08:42:31Z"
   },
   {
    "slug": "next",
@@ -548,6 +975,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -571,11 +999,141 @@
     }
    },
    "logs": {
-    "latest": "▲ Next.js 16.5.3 (Turbopack)\n✓ Running next.config took 15ms\n⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 1843ms\n  Running TypeScript ...\n\n  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.\n  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:\n\n  \t- allowJs was set to true\n  \t- include was updated to add '.next/dev/types/**/*.ts'\n\n  Finished TypeScript in 355ms ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/3) ...\n✓ Generating static pages using 3 workers (3/3) in 124ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n└ ○ /_not-found\n\n\n○  (Static)  prerendered as static content\n\n\n--- second step, a deliberate mistake that must be reported: mkdir app/broken && cp broken-page.txt app/broken/page.tsx && NEXT_TELEMETRY_DISABLED=1 npx next build\n▲ Next.js 16.5.3 (Turbopack)\n✓ Running next.config took 13ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 341ms\n  Running TypeScript ...\napp/broken/page.tsx(1,7): error TS2322: Type 'string' is not assignable to type 'number'.\nFailed to type check.\n\n--- exit 1",
-    "alias": "▲ Next.js 16.5.3 (Turbopack)\n✓ Running next.config took 15ms\n⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 1883ms\n  Running TypeScript ...\n\n  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.\n  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:\n\n  \t- allowJs was set to true\n  \t- include was updated to add '.next/dev/types/**/*.ts'\n\n  Finished TypeScript in 1457ms ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/3) ...\n✓ Generating static pages using 3 workers (3/3) in 136ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n└ ○ /_not-found\n\n\n○  (Static)  prerendered as static content\n\n\n--- second step, a deliberate mistake that must be reported: mkdir app/broken && cp broken-page.txt app/broken/page.tsx && NEXT_TELEMETRY_DISABLED=1 npx next build\n▲ Next.js 16.5.3 (Turbopack)\n✓ Running next.config took 15ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 327ms\n  Running TypeScript ...\napp/broken/page.tsx(1,7): error TS2322: Type 'string' is not assignable to type 'number'.\nFailed to type check.\n\n--- exit 1"
+    "latest": "▲ Next.js 16.5.3 (Turbopack)\n✓ Running next.config took 11ms\n⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 1394ms\n  Running TypeScript ...\n\n  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.\n  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:\n\n  \t- allowJs was set to true\n  \t- include was updated to add '.next/dev/types/**/*.ts'\n\n  Finished TypeScript in 268ms ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/3) ...\n✓ Generating static pages using 3 workers (3/3) in 95ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n└ ○ /_not-found\n\n\n○  (Static)  prerendered as static content\n\n\n--- second step, a deliberate mistake that must be reported: mkdir app/broken && cp broken-page.txt app/broken/page.tsx && NEXT_TELEMETRY_DISABLED=1 npx next build\n▲ Next.js 16.5.3 (Turbopack)\n✓ Running next.config took 11ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 278ms\n  Running TypeScript ...\napp/broken/page.tsx(1,7): error TS2322: Type 'string' is not assignable to type 'number'.\nFailed to type check.\n\n--- exit 1",
+    "alias": "▲ Next.js 16.5.3 (Turbopack)\n✓ Running next.config took 12ms\n⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 1363ms\n  Running TypeScript ...\n\n  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.\n  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:\n\n  \t- allowJs was set to true\n  \t- include was updated to add '.next/dev/types/**/*.ts'\n\n  Finished TypeScript in 1076ms ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/3) ...\n✓ Generating static pages using 3 workers (3/3) in 86ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n└ ○ /_not-found\n\n\n○  (Static)  prerendered as static content\n\n\n--- second step, a deliberate mistake that must be reported: mkdir app/broken && cp broken-page.txt app/broken/page.tsx && NEXT_TELEMETRY_DISABLED=1 npx next build\n▲ Next.js 16.5.3 (Turbopack)\n✓ Running next.config took 11ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 268ms\n  Running TypeScript ...\napp/broken/page.tsx(1,7): error TS2322: Type 'string' is not assignable to type 'number'.\nFailed to type check.\n\n--- exit 1"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:13Z"
+   "tested_at": "2026-12-22T08:43:06Z"
+  },
+  {
+   "slug": "ng-packagr",
+   "name": "ng-packagr",
+   "package": "ng-packagr",
+   "category": "framework",
+   "tool_version": "22.3.0",
+   "peer_typescript": ">=6.0 <6.1",
+   "uses_ts_api": true,
+   "what_is_tested": "Builds an Angular library with one standalone component in the Angular Package Format with ng-packagr, and checks that the bundle holds the partially compiled component.",
+   "command": "npx ng-packagr -p lib/ng-package.json -c lib/tsconfig.json",
+   "verdict": "refuses-install",
+   "verdict_text": "npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced.",
+   "error": "TypeError: typescript_1.default.createModuleResolutionCache is not a function",
+   "error_slug": "ng-packagr-typescript-1-default-createmoduleresolutioncache-is-not-a-function",
+   "install_error": "npm error ERESOLVE unable to resolve dependency tree: peer typescript@\">=6.0 <6.1\" from ng-packagr@22.3.0",
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "fail"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 1,
+     "eresolve": true,
+     "peer_warning": true,
+     "legacy_peer_deps": false,
+     "run_exit": null,
+     "missing": [],
+     "pass": false,
+     "typescript": null
+    },
+    "forced": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": true,
+     "run_exit": 1,
+     "missing": [
+      "dist/fesm2022/fixture-lib.mjs:/ngDeclareComponent/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=6.0 <6.1\" from ng-packagr@22.3.0\nnpm error node_modules/ng-packagr\nnpm error   ng-packagr@\"22.3.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T08_42_39_704Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T08_42_39_704Z-debug-0.log",
+    "forced": "Building Angular Package\n./node_modules/ng-packagr/src/lib/ng-package/nodes.js:92\n        moduleResolutionCache: typescript_1.default.createModuleResolutionCache(process.cwd(), s => s),\n                                                    ^\n\nTypeError: typescript_1.default.createModuleResolutionCache is not a function\n    at <instance_members_initializer> (./node_modules/ng-packagr/src/lib/ng-package/nodes.js:92:53)\n    at new PackageNode (./node_modules/ng-packagr/src/lib/ng-package/nodes.js:88:1)\n    at ./node_modules/ng-packagr/src/lib/ng-package/package.transform.js:39:19\n    at ./node_modules/rxjs/dist/cjs/internal/util/pipe.js:21:56\n    at Array.reduce (<anonymous>)\n    at piped (./node_modules/rxjs/dist/cjs/internal/util/pipe.js:21:20)\n    at Observable.pipe (./node_modules/rxjs/dist/cjs/internal/Observable.js:79:48)\n    at NgPackagr.buildAsObservable (./node_modules/ng-packagr/src/lib/packagr.js:106:63)\n    at NgPackagr.build (./node_modules/ng-packagr/src/lib/packagr.js:84:21)\n    at build (./node_modules/ng-packagr/src/lib/commands/build.command.js:14:90)\n\nNode.js v26.13.1\n\n--- dist/fesm2022/fixture-lib.mjs\ncat: dist/fesm2022/fixture-lib.mjs: No such file or directory",
+    "alias": "------------------------------------------------------------------------------\n- Compiling with Angular sources in partial compilation mode.\n✔ Compiling with Angular sources in partial compilation mode.\n✔ Generating FESM and DTS bundles\n- Copying assets\n✔ Copying assets\n- Writing package manifest\n✔ Writing package manifest\n✔ Built fixture-lib\n\n------------------------------------------------------------------------------\nBuilt Angular Package\n- from: ./lib\n- to:   ./dist\n------------------------------------------------------------------------------\n\nBuild at: 2026-12-22T08:42:54.245Z - Time: 903ms\n\n\n--- dist/fesm2022/fixture-lib.mjs\nimport * as i0 from \"@angular/core\";\nimport { Component } from \"@angular/core\";\nvar AnswerComponent = class AnswerComponent {\n\ttitle = \"fixture\";\n\tcount = 42;\n\tstatic ɵfac = i0.ɵɵngDeclareFactory({\n\t\tminVersion: \"12.0.0\",\n\t\tversion: \"22.3.4\",\n\t\tngImport: i0,\n\t\ttype: AnswerComponent,\n\t\tdeps: [],\n\t\ttarget: i0.ɵɵFactoryTarget.Component\n\t});\n\tstatic ɵcmp = i0.ɵɵngDeclareComponent({\n\t\tminVersion: \"17.0.0\",\n\t\tversion: \"22.3.4\",\n\t\ttype: AnswerComponent,\n\t\tisStandalone: true,\n\t\tselector: \"fixture-answer\",\n\t\tngImport: i0,\n\t\ttemplate: `<p>{{ title }}</p>@if (count > 1) { <p>{{ count }} items</p> }`,\n\t\tisInline: true\n\t});\n};\ni0.ɵɵngDeclareClassMetadata({\n\tminVersion: \"12.0.0\",\n\tversion: \"22.3.4\",\n\tngImport: i0,\n\ttype: AnswerComponent,\n\tdecorators: [{\n\t\ttype: Component,\n\t\targs: [{\n\t\t\tselector: \"fixture-answer\",\n\t\t\ttemplate: `<p>{{ title }}</p>@if (count > 1) { <p>{{ count }} items</p> }`\n\t\t}]\n\t}]\n});\nexport { AnswerComponent };\n\n//# sourceMappingURL=fixture-lib.mjs.map"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:42:54Z"
+  },
+  {
+   "slug": "nx-js",
+   "name": "Nx (@nx/js:tsc)",
+   "package": "@nx/js",
+   "category": "bundler",
+   "tool_version": "24.1.1",
+   "peer_typescript": "^5.8.0 || ^6.0.0",
+   "uses_ts_api": true,
+   "what_is_tested": "Builds one TypeScript library in an Nx workspace with the @nx/js:tsc executor (daemon and cloud off), checks the emitted .d.ts, then checks that a deliberate type error is reported.",
+   "command": "NX_DAEMON=false NX_NO_CLOUD=true npx nx build answer --skip-nx-cache --outputStyle=static",
+   "verdict": "refuses-install",
+   "verdict_text": "npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced.",
+   "error": "NX Cannot read properties of undefined (reading 'readFile')",
+   "error_slug": "nx-js-nx-cannot-read-properties-of-undefined-reading-readfile",
+   "install_error": "npm error ERESOLVE unable to resolve dependency tree: peerOptional typescript@\"^5.8.0 || ^6.0.0\" from @nx/js@24.1.1",
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "fail"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 1,
+     "eresolve": true,
+     "peer_warning": true,
+     "legacy_peer_deps": false,
+     "run_exit": null,
+     "missing": [],
+     "pass": false,
+     "typescript": null
+    },
+    "forced": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": true,
+     "run_exit": 1,
+     "missing": [
+      "dist/libs/answer/src/answer.d.ts:/doubled: number/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peerOptional typescript@\"^5.8.0 || ^6.0.0\" from @nx/js@24.1.1\nnpm error node_modules/@nx/js\nnpm error   @nx/js@\"24.1.1\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T08_42_40_873Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T08_42_40_873Z-debug-0.log",
+    "forced": "::group::❌ > nx run answer:build\n\n\n NX   Cannot read properties of undefined (reading 'readFile')\n\nPass --verbose to see the stacktrace.\n\n::endgroup::\n\n\n\n NX   Running target build for project answer failed\n\nFailed tasks:\n\n- answer:build\n\nHint: run the command with --verbose for more details.\n\n  Run duration:      239ms\n  Cache:             Skipped (--skip-nx-cache)\n  Critical path:     236ms (1 task)\n  Recoverable time:  <1ms\n\n--- dist/libs/answer/src/answer.d.ts\ncat: dist/libs/answer/src/answer.d.ts: No such file or directory",
+    "alias": "::group::✅ > nx run answer:build\n\nCompiling TypeScript files for project \"answer\"...\nDone compiling TypeScript files for project \"answer\".\n::endgroup::\n\n\n\n NX   Successfully ran target build for project answer\n\n\n  Run duration:      1.4s\n  Cache:             Skipped (--skip-nx-cache)\n  Critical path:     1.4s (1 task)\n  Recoverable time:  <1ms\n\n--- dist/libs/answer/src/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\n--- second step, a deliberate mistake that must be reported: NX_DAEMON=false NX_NO_CLOUD=true npx nx run answer:build-bad --skip-nx-cache --outputStyle=static\n\n::group::❌ > nx run answer:build-bad\n\nCompiling TypeScript files for project \"answer\"...\nlibs/answer/bad/index.ts:1:14 - error TS2322: Type 'string' is not assignable to type 'number'.\n\n1 export const wrong: number = \"not a number\";\n               ~~~~~\n\n::endgroup::\n\n\n\n NX   Running target build-bad for project answer failed\n\nFailed tasks:\n\n- answer:build-bad\n\nHint: run the command with --verbose for more details.\n\n  Run duration:      1.4s\n  Cache:             Skipped (--skip-nx-cache)\n  Critical path:     1.4s (1 task)\n  Recoverable time:  <1ms\n--- exit 1"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:01Z"
   },
   {
    "slug": "openapi-typescript",
@@ -599,6 +1157,7 @@
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 1,
@@ -635,12 +1194,304 @@
     }
    },
    "logs": {
-    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\"^5.x\" from openapi-typescript@7.13.0\nnpm error node_modules/openapi-typescript\nnpm error   openapi-typescript@\"7.13.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T07_50_47_340Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T07_50_47_340Z-debug-0.log",
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\"^5.x\" from openapi-typescript@7.13.0\nnpm error node_modules/openapi-typescript\nnpm error   openapi-typescript@\"7.13.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T08_42_42_646Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T08_42_42_646Z-debug-0.log",
     "forced": "./node_modules/openapi-typescript/dist/lib/ts.mjs:11\nconst BOOLEAN = ts.factory.createKeywordTypeNode(ts.SyntaxKind.BooleanKeyword);\n                           ^\n\nTypeError: Cannot read properties of undefined (reading 'createKeywordTypeNode')\n    at ./node_modules/openapi-typescript/dist/lib/ts.mjs:11:28\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1",
-    "alias": "✨ openapi-typescript 7.13.0\n🚀 openapi.yaml → schema.d.ts [18.1ms]\nfixture-ok"
+    "alias": "✨ openapi-typescript 7.13.0\n🚀 openapi.yaml → schema.d.ts [15.4ms]\nfixture-ok"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:53Z"
+   "tested_at": "2026-12-22T08:42:48Z"
+  },
+  {
+   "slug": "pkgroll",
+   "name": "pkgroll",
+   "package": "pkgroll",
+   "category": "bundler",
+   "tool_version": "2.29.1",
+   "peer_typescript": "^4.1 || ^5.0 || ^6.0 || ^7.0",
+   "uses_ts_api": true,
+   "what_is_tested": "Bundles a two-file TypeScript library with pkgroll, with a types export, and checks the bundled .d.ts, including an inferred return type.",
+   "command": "npx pkgroll",
+   "verdict": "crashes",
+   "verdict_text": "npm installs it next to TypeScript 7.1 without an error, then it fails our fixture.",
+   "error": "Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.",
+   "error_slug": "pkgroll-rollup-plugin-dts-requires-the-typescript-compiler-api",
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed",
+    "ts7_route": "pass"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6. With TypeScript 7.1 kept, it passed after adding: npm i -D @typescript/typescript6. For TypeScript 7 the pkgroll README asks for @typescript/typescript6 next to typescript; pkgroll uses it to bundle the declaration files.",
+   "ts7_route": {
+    "extra_deps": [
+     "@typescript/typescript6"
+    ],
+    "note": "For TypeScript 7 the pkgroll README asks for @typescript/typescript6 next to typescript; pkgroll uses it to bundle the declaration files."
+   },
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "dist/index.js",
+      "dist/index.d.ts:/doubled: number/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    },
+    "ts7_route": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    }
+   },
+   "logs": {
+    "latest": "Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.\nTypeScript 7 does not ship a compiler API, so please additionally install the compatibility package:\n  npm install -D @typescript/typescript6\n\n--- dist/index.d.ts\ncat: dist/index.d.ts: No such file or directory",
+    "alias": "--- dist/index.d.ts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };",
+    "ts7_route": "--- dist/index.d.ts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:42:54Z"
+  },
+  {
+   "slug": "prettier",
+   "name": "Prettier",
+   "package": "prettier",
+   "category": "other",
+   "tool_version": "3.10.3",
+   "peer_typescript": "",
+   "uses_ts_api": false,
+   "what_is_tested": "Formats one file with TypeScript-only syntax (enum, satisfies, generics, a decorator, a type-only import), compares it with the expected text, and checks that a syntax error is reported.",
+   "command": "npx prettier --write src/index.ts && diff src/index.ts expected.txt && echo fixture-ok",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "src/index.ts 57ms\nfixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx prettier --check broken.ts\nChecking formatting...\n[error] broken.ts: SyntaxError: Expression expected. (1:21)\n[error] > 1 | enum Size { Small = }\n[error]     |                     ^\n[error]   2 |\nError occurred when checking code style in the above file.\n--- exit 2",
+    "alias": "src/index.ts 58ms\nfixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx prettier --check broken.ts\nChecking formatting...\n[error] broken.ts: SyntaxError: Expression expected. (1:21)\n[error] > 1 | enum Size { Small = }\n[error]     |                     ^\n[error]   2 |\nError occurred when checking code style in the above file.\n--- exit 2"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:42:45Z"
+  },
+  {
+   "slug": "protobuf-ts",
+   "name": "protobuf-ts",
+   "package": "@protobuf-ts/plugin",
+   "category": "codegen",
+   "tool_version": "2.11.1",
+   "peer_typescript": "",
+   "uses_ts_api": true,
+   "what_is_tested": "Generates TypeScript from a .proto file with one message, with protoc from @protobuf-ts/protoc, and checks a generated field type.",
+   "command": "mkdir -p gen && npx protoc --ts_out gen --proto_path proto proto/person.proto && echo fixture-ok",
+   "verdict": "own-typescript",
+   "verdict_text": "It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 3.9.10, not yours.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": {
+    "version": "3.9.10",
+    "how": "nested",
+    "path": "@protobuf-ts/plugin/node_modules/typescript"
+   },
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "    constructor() {\n        super(\"fixture.v1.Person\", [\n            { no: 1, name: \"name\", kind: \"scalar\", T: 9 /*ScalarType.STRING*/ },\n            { no: 2, name: \"age\", kind: \"scalar\", opt: true, T: 5 /*ScalarType.INT32*/ },\n            { no: 3, name: \"emails\", kind: \"scalar\", repeat: 2 /*RepeatType.UNPACKED*/, T: 9 /*ScalarType.STRING*/ }\n        ]);\n    }\n    create(value?: PartialMessage<Person>): Person {\n        const message = globalThis.Object.create((this.messagePrototype!));\n        message.name = \"\";\n        message.emails = [];\n        if (value !== undefined)\n            reflectionMergePartial<Person>(this, message, value);\n        return message;\n    }\n    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: Person): Person {\n        let message = target ?? this.create(), end = reader.pos + length;\n        while (reader.pos < end) {\n            let [fieldNo, wireType] = reader.tag();\n            switch (fieldNo) {\n                case /* string name */ 1:\n                    message.name = reader.string();\n                    break;\n                case /* optional int32 age */ 2:\n                    message.age = reader.int32();\n                    break;\n                case /* repeated string emails */ 3:\n                    message.emails.push(reader.string());\n                    break;\n                default:\n                    let u = options.readUnknownField;\n                    if (u === \"throw\")\n                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);\n                    let d = reader.skip(wireType);\n                    if (u !== false)\n                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);\n            }\n        }\n        return message;\n    }\n    internalBinaryWrite(message: Person, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {\n        /* string name = 1; */\n        if (message.name !== \"\")\n            writer.tag(1, WireType.LengthDelimited).string(message.name);\n        /* optional int32 age = 2; */\n        if (message.age !== undefined)\n            writer.tag(2, WireType.Varint).int32(message.age);\n        /* repeated string emails = 3; */\n        for (let i = 0; i < message.emails.length; i++)\n            writer.tag(3, WireType.LengthDelimited).string(message.emails[i]);\n        let u = options.writeUnknownFields;\n        if (u !== false)\n            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);\n        return writer;\n    }\n}\n/**\n * @generated MessageType for protobuf message fixture.v1.Person\n */\nexport const Person = new Person$Type();",
+    "alias": "    constructor() {\n        super(\"fixture.v1.Person\", [\n            { no: 1, name: \"name\", kind: \"scalar\", T: 9 /*ScalarType.STRING*/ },\n            { no: 2, name: \"age\", kind: \"scalar\", opt: true, T: 5 /*ScalarType.INT32*/ },\n            { no: 3, name: \"emails\", kind: \"scalar\", repeat: 2 /*RepeatType.UNPACKED*/, T: 9 /*ScalarType.STRING*/ }\n        ]);\n    }\n    create(value?: PartialMessage<Person>): Person {\n        const message = globalThis.Object.create((this.messagePrototype!));\n        message.name = \"\";\n        message.emails = [];\n        if (value !== undefined)\n            reflectionMergePartial<Person>(this, message, value);\n        return message;\n    }\n    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: Person): Person {\n        let message = target ?? this.create(), end = reader.pos + length;\n        while (reader.pos < end) {\n            let [fieldNo, wireType] = reader.tag();\n            switch (fieldNo) {\n                case /* string name */ 1:\n                    message.name = reader.string();\n                    break;\n                case /* optional int32 age */ 2:\n                    message.age = reader.int32();\n                    break;\n                case /* repeated string emails */ 3:\n                    message.emails.push(reader.string());\n                    break;\n                default:\n                    let u = options.readUnknownField;\n                    if (u === \"throw\")\n                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);\n                    let d = reader.skip(wireType);\n                    if (u !== false)\n                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);\n            }\n        }\n        return message;\n    }\n    internalBinaryWrite(message: Person, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {\n        /* string name = 1; */\n        if (message.name !== \"\")\n            writer.tag(1, WireType.LengthDelimited).string(message.name);\n        /* optional int32 age = 2; */\n        if (message.age !== undefined)\n            writer.tag(2, WireType.Varint).int32(message.age);\n        /* repeated string emails = 3; */\n        for (let i = 0; i < message.emails.length; i++)\n            writer.tag(3, WireType.LengthDelimited).string(message.emails[i]);\n        let u = options.writeUnknownFields;\n        if (u !== false)\n            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);\n        return writer;\n    }\n}\n/**\n * @generated MessageType for protobuf message fixture.v1.Person\n */\nexport const Person = new Person$Type();"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:42:53Z"
+  },
+  {
+   "slug": "protoc-gen-es",
+   "name": "Protobuf-ES (protoc-gen-es)",
+   "package": "@bufbuild/protoc-gen-es",
+   "category": "codegen",
+   "tool_version": "2.17.0",
+   "peer_typescript": "",
+   "uses_ts_api": true,
+   "what_is_tested": "Runs buf generate with target=js+dts (the option that runs a TypeScript compiler) on one message, checks a generated type and loads the generated JavaScript.",
+   "command": "npx buf generate && node check.mjs",
+   "verdict": "own-typescript",
+   "verdict_text": "It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 5.4.5, not yours.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": {
+    "version": "5.4.5",
+    "how": "nested",
+    "path": "@bufbuild/protoplugin/node_modules/typescript"
+   },
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "fixture-ok Ada\n\n--- gen/person_pb.d.ts\n// @generated by protoc-gen-es v2.17.0 with parameter \"target=js+dts\"\n// @generated from file person.proto (package fixture.v1, syntax proto3)\n/* eslint-disable */\n\nimport type { GenFile, GenMessage } from \"@bufbuild/protobuf/codegenv2\";\nimport type { Message } from \"@bufbuild/protobuf\";\n\n/**\n * Describes the file person.proto.\n */\nexport declare const file_person: GenFile;\n\n/**\n * @generated from message fixture.v1.Person\n */\nexport declare type Person = Message<\"fixture.v1.Person\"> & {\n  /**\n   * @generated from field: string name = 1;\n   */\n  name: string;\n\n  /**\n   * @generated from field: optional int32 age = 2;\n   */\n  age?: number | undefined;\n\n  /**\n   * @generated from field: repeated string emails = 3;\n   */\n  emails: string[];\n};\n\n/**\n * Describes the message fixture.v1.Person.\n * Use `create(PersonSchema)` to create a new message.\n */\nexport declare const PersonSchema: GenMessage<Person>;",
+    "alias": "fixture-ok Ada\n\n--- gen/person_pb.d.ts\n// @generated by protoc-gen-es v2.17.0 with parameter \"target=js+dts\"\n// @generated from file person.proto (package fixture.v1, syntax proto3)\n/* eslint-disable */\n\nimport type { GenFile, GenMessage } from \"@bufbuild/protobuf/codegenv2\";\nimport type { Message } from \"@bufbuild/protobuf\";\n\n/**\n * Describes the file person.proto.\n */\nexport declare const file_person: GenFile;\n\n/**\n * @generated from message fixture.v1.Person\n */\nexport declare type Person = Message<\"fixture.v1.Person\"> & {\n  /**\n   * @generated from field: string name = 1;\n   */\n  name: string;\n\n  /**\n   * @generated from field: optional int32 age = 2;\n   */\n  age?: number | undefined;\n\n  /**\n   * @generated from field: repeated string emails = 3;\n   */\n  emails: string[];\n};\n\n/**\n * Describes the message fixture.v1.Person.\n * Use `create(PersonSchema)` to create a new message.\n */\nexport declare const PersonSchema: GenMessage<Person>;"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:42:47Z"
+  },
+  {
+   "slug": "quicktype",
+   "name": "quicktype",
+   "package": "quicktype",
+   "category": "codegen",
+   "tool_version": "26.0.0",
+   "peer_typescript": "",
+   "uses_ts_api": true,
+   "what_is_tested": "Reads one TypeScript interface (--src-lang typescript), writes a JSON Schema and checks its properties and required list.",
+   "command": "npx quicktype --src-lang typescript --lang schema --out schema.json src/types.ts && node check.mjs",
+   "verdict": "own-typescript",
+   "verdict_text": "It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 5.9.3, not yours.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": {
+    "version": "5.9.3",
+    "how": "nested",
+    "path": "quicktype-typescript-input/node_modules/typescript"
+   },
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "fixture-ok",
+    "alias": "fixture-ok"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:01Z"
   },
   {
    "slug": "react-docgen-typescript",
@@ -664,6 +1515,7 @@
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -693,7 +1545,7 @@
     "alias": "fixture-ok Button label:string size:\"small\" | \"large\" | undefined"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:48Z"
+   "tested_at": "2026-12-22T08:42:53Z"
   },
   {
    "slug": "rollup-plugin-dts",
@@ -723,6 +1575,7 @@
     ],
     "note": "On TypeScript 7 this tool falls back to the TypeScript 6 API when @typescript/typescript6 is installed next to typescript."
    },
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -759,11 +1612,11 @@
    },
    "logs": {
     "latest": "[!] Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.\nTypeScript 7 does not ship a compiler API, so please additionally install the compatibility package:\n  npm install -D @typescript/typescript6\n    at loadTypeScript (./node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:36:13)\n    at ./node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:51:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async getConfigFileExport (./node_modules/rollup/dist/shared/setEnvironment.js:481:17)\n    at async Object.loadConfigFile (./node_modules/rollup/dist/shared/setEnvironment.js:435:59)\n    at async getConfigs (./node_modules/rollup/dist/bin/rollup:1980:39)\n    at async runRollup (./node_modules/rollup/dist/bin/rollup:1951:43)\n\n\n\n--- dist/index.d.ts\ncat: dist/index.d.ts: No such file or directory",
-    "alias": "src/index.ts → dist/index.d.ts...\ncreated dist/index.d.ts in 448ms\n\n--- dist/index.d.ts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };",
-    "ts7_route": "src/index.ts → dist/index.d.ts...\ncreated dist/index.d.ts in 456ms\n\n--- dist/index.d.ts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };"
+    "alias": "src/index.ts → dist/index.d.ts...\ncreated dist/index.d.ts in 379ms\n\n--- dist/index.d.ts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };",
+    "ts7_route": "src/index.ts → dist/index.d.ts...\ncreated dist/index.d.ts in 384ms\n\n--- dist/index.d.ts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:50Z"
+   "tested_at": "2026-12-22T08:42:59Z"
   },
   {
    "slug": "rollup-plugin-typescript",
@@ -787,6 +1640,7 @@
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -815,10 +1669,10 @@
    },
    "logs": {
     "latest": "[!] TypeError: Cannot read properties of undefined (reading 'ES2015')\n    at ./node_modules/@rollup/plugin-typescript/dist/es/index.js:528:16\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async getConfigFileExport (./node_modules/rollup/dist/shared/setEnvironment.js:481:17)\n    at async Object.loadConfigFile (./node_modules/rollup/dist/shared/setEnvironment.js:435:59)\n    at async getConfigs (./node_modules/rollup/dist/bin/rollup:2007:39)\n    at async runRollup (./node_modules/rollup/dist/bin/rollup:1962:43)\n\n\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory",
-    "alias": "src/index.ts → dist...\ncreated dist in 364ms\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
+    "alias": "src/index.ts → dist...\ncreated dist in 426ms\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:54Z"
+   "tested_at": "2026-12-22T08:42:54Z"
   },
   {
    "slug": "rollup-plugin-typescript2",
@@ -842,6 +1696,7 @@
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -869,11 +1724,65 @@
     }
    },
    "logs": {
-    "latest": "[!] TypeError: tsModule.createDocumentRegistry is not a function\n    at typescript (./node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:28019:33)\n    at ./rollup.config.mjs?003e3c03-3b73-4ea8-9986-a98b69a86545:3:90\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async getConfigFileExport (./node_modules/rollup/dist/shared/setEnvironment.js:481:17)\n    at async Object.loadConfigFile (./node_modules/rollup/dist/shared/setEnvironment.js:435:59)\n    at async getConfigs (./node_modules/rollup/dist/bin/rollup:2007:39)\n    at async runRollup (./node_modules/rollup/dist/bin/rollup:1962:43)\n\n\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory",
-    "alias": "src/index.ts → dist...\ncreated dist in 545ms\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
+    "latest": "[!] TypeError: tsModule.createDocumentRegistry is not a function\n    at typescript (./node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:28019:33)\n    at ./rollup.config.mjs?0b574911-31d7-4360-9fdc-187fe2c8874c:3:90\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async getConfigFileExport (./node_modules/rollup/dist/shared/setEnvironment.js:481:17)\n    at async Object.loadConfigFile (./node_modules/rollup/dist/shared/setEnvironment.js:435:59)\n    at async getConfigs (./node_modules/rollup/dist/bin/rollup:2007:39)\n    at async runRollup (./node_modules/rollup/dist/bin/rollup:1962:43)\n\n\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory",
+    "alias": "src/index.ts → dist...\ncreated dist in 453ms\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:51Z"
+   "tested_at": "2026-12-22T08:42:53Z"
+  },
+  {
+   "slug": "stryker-typescript-checker",
+   "name": "Stryker TypeScript checker",
+   "package": "@stryker-mutator/typescript-checker",
+   "category": "test",
+   "tool_version": "10.2.0",
+   "peer_typescript": ">=3.6",
+   "uses_ts_api": true,
+   "what_is_tested": "Runs StrykerJS mutation testing on one TypeScript function with the typescript checker, and checks that at least one mutant is rejected as a compile error, which only the checker can do.",
+   "command": "npx stryker run && node count.mjs",
+   "verdict": "crashes",
+   "verdict_text": "npm installs it next to TypeScript 7.1 without an error, then it fails our fixture.",
+   "error": "StrykerError: Error: An error occurred during initialization of the \"typescript\" checker. Inner error: TypeError: Cannot read properties of undefined (reading 'fileExists')",
+   "error_slug": "stryker-typescript-checker-error-an-error-occurred-during-initialization-of-the",
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "output:/fixture-ok checker rejected a mutant/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "./node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy.js:124\n                        .reject(new StrykerError(message.error));\n                                ^\n\nStrykerError: Error: An error occurred during initialization of the \"typescript\" checker. Inner error: TypeError: Cannot read properties of undefined (reading 'fileExists')\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at TypescriptCompiler.guardTSConfigFileExists (./node_modules/@stryker-mutator/typescript-checker/dist/src/typescript-compiler.js:207:21)\n    at TypescriptCompiler.init (./node_modules/@stryker-mutator/typescript-checker/dist/src/typescript-compiler.js:30:14)\n    at TypescriptChecker.init (./node_modules/@stryker-mutator/typescript-checker/dist/src/typescript-checker.js:62:46)\n    at CheckerWorker.init (./node_modules/@stryker-mutator/core/dist/src/checker/checker-worker.js:16:31)\n    at ChildProcessProxyWorker.doCall (./node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy-worker.js:104:56)\n    at ChildProcessProxyWorker.handleCall (./node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy-worker.js:87:39)\n    at ChildProcessProxyWorker.handleMessage (./node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy-worker.js:42:22)\n    at process.emit (node:events:514:20)\n    at emit (node:internal/child_process:1004:14)\n    at process.processTicksAndRejections (node:internal/process/task_queues:91:21)\nError: An error occurred during initialization of the \"typescript\" checker. Inner error: TypeError: Cannot read properties of undefined (reading 'fileExists')\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at TypescriptCompiler.guardTSConfigFileExists (./node_modules/@stryker-mutator/typescript-checker/dist/src/typescript-compiler.js:207:21)\n    at TypescriptCompiler.init (./node_modules/@stryker-mutator/typescript-checker/dist/src/typescript-compiler.js:30:14)\n    at TypescriptChecker.init (./node_modules/@stryker-mutator/typescript-checker/dist/src/typescript-checker.js:62:46)\n    at CheckerWorker.init (./node_modules/@stryker-mutator/core/dist/src/checker/checker-worker.js:16:31)\n    at ChildProcessProxyWorker.doCall (./node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy-worker.js:104:56)\n    at ChildProcessProxyWorker.handleCall (./node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy-worker.js:87:39)\n    at ChildProcessProxyWorker.handleMessage (./node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy-worker.js:42:22)\n    at process.emit (node:events:514:20)\n    at emit (node:internal/child_process:1004:14)\n    at process.processTicksAndRejections (node:internal/process/task_queues:91:21)\n    at CheckerWorker.init (./node_modules/@stryker-mutator/core/dist/src/checker/checker-worker.js:19:23)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async ChildProcessProxyWorker.handleCall (./node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy-worker.js:87:28)\n    at ChildProcess.<anonymous> (./node_modules/@stryker-mutator/core/dist/src/child-proxy/child-process-proxy.js:124:33)\n    at ChildProcess.emit (node:events:514:20)\n    at emit (node:internal/child_process:1004:14)\n    at process.processTicksAndRejections (node:internal/process/task_queues:91:21) {\n  innerError: undefined\n}\n\nNode.js v26.13.1",
+    "alias": "All tests\n  ✓ All tests (killed 1)\n\nRan 0.50 tests per mutant on average.\n-----------|------------------|----------|-----------|------------|----------|----------|\n           | % Mutation score |          |           |            |          |          |\nFile       |  total | covered | # killed | # timeout | # survived | # no cov | # errors |\n-----------|--------|---------|----------|-----------|------------|----------|----------|\nAll files  | 100.00 |  100.00 |        1 |         0 |          0 |        0 |        1 |\n answer.ts | 100.00 |  100.00 |        1 |         0 |          0 |        0 |        1 |\n-----------|--------|---------|----------|-----------|------------|----------|----------|\nmutants: 2, compile errors: 1\nfixture-ok checker rejected a mutant"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:10Z"
   },
   {
    "slug": "svelte-check",
@@ -903,6 +1812,7 @@
     ],
     "note": "For TypeScript 7.1 the svelte-check README asks for @sveltejs/ts-content-mapper, also listed under contentMappers in tsconfig.json. It calls this support experimental."
    },
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -941,7 +1851,334 @@
     "ts7_route": "svelte-check: experimental TypeScript 7 support, with TypeScript 7.1.2 (typescript)\nLoading svelte-check in workspace: .\nGetting Svelte diagnostics...\n\nsvelte-check found 0 errors and 0 warnings\n\n--- second step, a deliberate mistake that must be reported: npx svelte-check --tsconfig ./tsconfig.bad.json\nsvelte-check: experimental TypeScript 7 support, with TypeScript 7.1.2 (typescript)\nLoading svelte-check in workspace: .\nGetting Svelte diagnostics...\n\n./src/Bad.svelte:3:9\nError: Type 'number' is not assignable to type 'string'. (ts)\n  let { value }: { value: number } = $props();\n  const doubled: string = $derived(value * 2);\n</script>\n\n====================================\nsvelte-check found 1 error and 0 warnings in 1 file\n--- exit 1"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:50:55Z"
+   "tested_at": "2026-12-22T08:42:58Z"
+  },
+  {
+   "slug": "sveltejs-package",
+   "name": "@sveltejs/package",
+   "package": "@sveltejs/package",
+   "category": "framework",
+   "tool_version": "4.0.1",
+   "peer_typescript": "",
+   "uses_ts_api": true,
+   "what_is_tested": "Packages a Svelte 5 component library (one typed component, one TypeScript file) with svelte-package and checks the generated declaration file of the component.",
+   "command": "npx svelte-package",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "src/lib -> dist\n\n--- dist/types/Answer.d.svelte.ts\ntype $$ComponentProps = {\n    value: number;\n};\ndeclare const Answer: import(\"svelte\").Component<$$ComponentProps, {}, \"\">;\ntype Answer = ReturnType<typeof Answer>;\nexport default Answer;",
+    "alias": "src/lib -> dist\n\n--- dist/types/Answer.d.svelte.ts\ntype $$ComponentProps = {\n    value: number;\n};\ndeclare const Answer: import(\"svelte\").Component<$$ComponentProps, {}, \"\">;\ntype Answer = ReturnType<typeof Answer>;\nexport default Answer;"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:00Z"
+  },
+  {
+   "slug": "swc-node-register",
+   "name": "@swc-node/register",
+   "package": "@swc-node/register",
+   "category": "runner",
+   "tool_version": "1.12.1",
+   "peer_typescript": ">= 4.3 < 7",
+   "uses_ts_api": true,
+   "what_is_tested": "Runs one TypeScript file with node -r @swc-node/register. The file uses an enum, which Node's own type stripping rejects, so only the register hook can make it run.",
+   "command": "node -r @swc-node/register src/index.ts",
+   "verdict": "refuses-install",
+   "verdict_text": "npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced.",
+   "error": "TypeError: Cannot read properties of undefined (reading 'Js')",
+   "error_slug": "swc-node-register-cannot-read-properties-of-undefined-reading-js",
+   "install_error": "npm error ERESOLVE unable to resolve dependency tree: peer typescript@\">= 4.3 < 7\" from @swc-node/register@1.12.1",
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "fail"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 1,
+     "eresolve": true,
+     "peer_warning": true,
+     "legacy_peer_deps": false,
+     "run_exit": null,
+     "missing": [],
+     "pass": false,
+     "typescript": null
+    },
+    "forced": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": true,
+     "run_exit": 1,
+     "missing": [
+      "output:/fixture-ok 42/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">= 4.3 < 7\" from @swc-node/register@1.12.1\nnpm error node_modules/@swc-node/register\nnpm error   @swc-node/register@\"1.12.1\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T08_42_58_816Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T08_42_58_816Z-debug-0.log",
+    "forced": "./node_modules/@swc-node/register/lib/transform-cache.js:60\nconst JS_RUNTIME_EXTENSIONS = new Set([ts.Extension.Js, ts.Extension.Mjs, ts.Extension.Cjs, '.es6', '.es']);\n                                                    ^\n\nTypeError: Cannot read properties of undefined (reading 'Js')\n    at Object.<anonymous> (./node_modules/@swc-node/register/lib/transform-cache.js:60:53)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (./node_modules/@swc-node/register/lib/register.js:44:27)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1",
+    "alias": "fixture-ok 42"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:04Z"
+  },
+  {
+   "slug": "tanstack-react-query",
+   "name": "TanStack Query for React (types)",
+   "package": "@tanstack/react-query",
+   "category": "types",
+   "tool_version": "5.108.9",
+   "peer_typescript": "",
+   "uses_ts_api": false,
+   "what_is_tested": "Type-checks one component with tsc --noEmit that uses queryOptions, useQuery with select, useSuspenseQuery and useMutation, and checks that a wrong use of the data is reported.",
+   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.json && echo fixture-ok",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.tsx(5,14): error TS18048: 'age.data' is possibly 'undefined'.\n--- exit 2",
+    "alias": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.tsx(5,14): error TS18048: 'age.data' is possibly 'undefined'.\n--- exit 2"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:13Z"
+  },
+  {
+   "slug": "trpc-server",
+   "name": "tRPC server (types)",
+   "package": "@trpc/server",
+   "category": "types",
+   "tool_version": "11.37.2",
+   "peer_typescript": ">=5.7.2",
+   "uses_ts_api": false,
+   "what_is_tested": "Type-checks one file with tsc --noEmit that builds a router with context, middleware and a nested router and infers its inputs and outputs, and checks that a wrong input is reported.",
+   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.json && echo fixture-ok",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(7,62): error TS2322: Type 'number' is not assignable to type 'string'.\n--- exit 2",
+    "alias": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(7,62): error TS2322: Type 'number' is not assignable to type 'string'.\n--- exit 2"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:06Z"
+  },
+  {
+   "slug": "ts-api-utils",
+   "name": "ts-api-utils",
+   "package": "ts-api-utils",
+   "category": "analysis",
+   "tool_version": "2.5.0",
+   "peer_typescript": ">=4.8.4",
+   "uses_ts_api": true,
+   "what_is_tested": "Parses and type-checks one file and calls three helpers: forEachComment, unionConstituents and isThenableType.",
+   "command": "node check.mjs",
+   "verdict": "crashes",
+   "verdict_text": "npm installs it next to TypeScript 7.1 without an error, then it fails our fixture.",
+   "error": "TypeError: Cannot read properties of undefined (reading 'Intrinsic')",
+   "error_slug": "ts-api-utils-cannot-read-properties-of-undefined-reading-intrinsic",
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "output:/fixture-ok comments=1 union=2 thenable=true/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "./node_modules/ts-api-utils/lib/index.js:781\nvar IntrinsicTypeFlags = ts9.TypeFlags.Intrinsic ?? ts9.TypeFlags.Any | ts9.TypeFlags.Unknown | ts9.TypeFlags.String | ts9.TypeFlags.Number | ts9.TypeFlags.BigInt | ts9.TypeFlags.Boolean | ts9.TypeFlags.BooleanLiteral | ts9.TypeFlags.ESSymbol | ts9.TypeFlags.Void | ts9.TypeFlags.Undefined | ts9.TypeFlags.Null | ts9.TypeFlags.Never | ts9.TypeFlags.NonPrimitive;\n                                       ^\n\nTypeError: Cannot read properties of undefined (reading 'Intrinsic')\n    at ./node_modules/ts-api-utils/lib/index.js:781:40\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1",
+    "alias": "fixture-ok comments=1 union=2 thenable=true"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:10Z"
+  },
+  {
+   "slug": "ts-checker-rspack-plugin",
+   "name": "ts-checker-rspack-plugin",
+   "package": "ts-checker-rspack-plugin",
+   "category": "bundler",
+   "tool_version": "2.0.1",
+   "peer_typescript": ">=5.8.0",
+   "uses_ts_api": true,
+   "what_is_tested": "Type-checks one TypeScript file during an Rspack build with ts-checker-rspack-plugin (no TypeScript loader involved), then checks that a deliberate type error is reported.",
+   "command": "npx rspack build",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "Rspack compiled successfully in 153 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx rspack build\nERROR in ./src/bad.ts:1:14\n  × TS2322: Type 'string' is not assignable to type 'number'.\n  │   > 1 | export const wrong: number = \"not a number\";\n  │       |              ^^^^^\n  │     2 |\n\n\nRspack compiled with 1 error in 152 ms\n--- exit 1",
+    "alias": "Rspack compiled successfully in 466 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx rspack build\nERROR in ./src/bad.ts:1:14\n  × TS2322: Type 'string' is not assignable to type 'number'.\n  │   > 1 | export const wrong: number = \"not a number\";\n  │       |              ^^^^^\n  │     2 |\n\n\nRspack compiled with 1 error in 466 ms\n--- exit 1"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:20Z"
   },
   {
    "slug": "ts-jest",
@@ -965,6 +2202,7 @@
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 1,
@@ -1000,12 +2238,12 @@
     }
    },
    "logs": {
-    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=4.3 <7\" from ts-jest@29.4.15\nnpm error node_modules/ts-jest\nnpm error   ts-jest@\"29.4.15\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T07_50_57_524Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T07_50_57_524Z-debug-0.log",
-    "forced": "FAIL src/answer.test.ts\n  ● Test suite failed to run\n\n    The TypeScript compiler \"typescript\" (version 7.1.2) does not expose the JavaScript compiler API required by ts-jest. To use TypeScript 7 for project type-checking, install it as \"@typescript/native\" and alias \"@typescript/typescript6\" as \"typescript\" for ts-jest.\n\n      at Importer.typescript (node_modules/ts-jest/dist/utils/importer.js:35:19)\n      at new ConfigSet (node_modules/ts-jest/dist/legacy/config/config-set.js:203:51)\n      at TsJestTransformer._createConfigSet (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:119:16)\n      at TsJestTransformer._configsFor (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:98:34)\n      at TsJestTransformer.getCacheKey (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:252:30)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        0.141 s\nRan all test suites.",
-    "alias": "PASS src/answer.test.ts\n  ✓ answer is typed and doubled (2 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        1.322 s\nRan all test suites."
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=4.3 <7\" from ts-jest@29.4.15\nnpm error node_modules/ts-jest\nnpm error   ts-jest@\"29.4.15\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T08_43_09_102Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T08_43_09_102Z-debug-0.log",
+    "forced": "FAIL src/answer.test.ts\n  ● Test suite failed to run\n\n    The TypeScript compiler \"typescript\" (version 7.1.2) does not expose the JavaScript compiler API required by ts-jest. To use TypeScript 7 for project type-checking, install it as \"@typescript/native\" and alias \"@typescript/typescript6\" as \"typescript\" for ts-jest.\n\n      at Importer.typescript (node_modules/ts-jest/dist/utils/importer.js:35:19)\n      at new ConfigSet (node_modules/ts-jest/dist/legacy/config/config-set.js:203:51)\n      at TsJestTransformer._createConfigSet (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:119:16)\n      at TsJestTransformer._configsFor (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:98:34)\n      at TsJestTransformer.getCacheKey (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:252:30)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        0.103 s\nRan all test suites.",
+    "alias": "PASS src/answer.test.ts\n  ✓ answer is typed and doubled (1 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        0.934 s\nRan all test suites."
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:14Z"
+   "tested_at": "2026-12-22T08:43:21Z"
   },
   {
    "slug": "ts-json-schema-generator",
@@ -1029,6 +2267,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1056,7 +2295,7 @@
     "alias": "fixture-ok"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:10Z"
+   "tested_at": "2026-12-22T08:43:13Z"
   },
   {
    "slug": "ts-loader",
@@ -1080,6 +2319,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1. It did not pass with the TypeScript 6 alias, so do not add the alias for this tool.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1103,11 +2343,11 @@
     }
    },
    "logs": {
-    "latest": "asset main.js 130 bytes [emitted] [minimized] (name: main)\norphan modules 121 bytes [orphan] 1 module\n./src/index.ts + 1 modules 219 bytes [built] [code generated]\nwebpack 5.114.2 compiled successfully in 596 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx webpack\nassets by status 0 bytes [cached] 1 asset\n./src/bad.ts 37 bytes [built] [code generated] [1 error]\n\nERROR in ./src/bad.ts\n./src/bad.ts 1:13-18\n[tsl] ERROR in ./src/bad.ts(1,14)\n      TS2322: Type 'string' is not assignable to type 'number'.\nts-loader-default_6217e3e2424fe7d2\n\nwebpack 5.114.2 compiled with 1 error in 404 ms\n--- exit 1",
-    "alias": "assets by status 1.65 KiB [cached] 1 asset\n./src/index.ts 39 bytes [built] [code generated] [1 error]\n\nERROR[ERR_WEBPACK_MODULE_BUILD] in ./src/index.ts\nModule build failed (from ./node_modules/ts-loader/index.js):\nError: ts-loader needs TypeScript 7.1 or later; \"typescript\" is version 6.0.2. For earlier versions of TypeScript, use ts-loader 9.\nCould not load the TypeScript API from \"typescript/sync\": Cannot find module 'typescript/sync'\nRequire stack:\n- ./node_modules/ts-loader/dist/typeScriptApiModule.js\n- ./node_modules/ts-loader/dist/typeScriptApi.js\n- ./node_modules/ts-loader/dist/index.js\n- ./node_modules/ts-loader/index.js\n- ./node_modules/webpack/lib/loaders/loadLoader.js\n- ./node_modules/webpack/lib/loaders/LoaderRunner.js\n- ./node_modules/webpack/lib/module/NormalModule.js\n- ./node_modules/webpack/lib/javascript/JavascriptModulesPlugin.js\n- ./node_modules/webpack/lib/template/ChunkTemplate.js\n- ./node_modules/webpack/lib/Compilation.js\n- ./node_modules/webpack/lib/Compiler.js\n- ./node_modules/webpack/lib/webpack.js\n- ./node_modules/webpack/lib/index.js\n    at loadTypeScriptApiModule (./node_modules/ts-loader/dist/typeScriptApiModule.js:36:15)\n    at createProcessState (./node_modules/ts-loader/dist/typeScriptApi.js:93:83)\n    at createTypeScriptInstance (./node_modules/ts-loader/dist/typeScriptApi.js:79:12)\n    at getTypeScriptInstance (./node_modules/ts-loader/dist/index.js:130:57)\n    at successLoader (./node_modules/ts-loader/dist/index.js:59:26)\n    at Object.loader (./node_modules/ts-loader/dist/index.js:50:37)\n\nwebpack 5.114.2 compiled with 1 error in 370 ms"
+    "latest": "asset main.js 130 bytes [emitted] [minimized] (name: main)\norphan modules 121 bytes [orphan] 1 module\n./src/index.ts + 1 modules 219 bytes [built] [code generated]\nwebpack 5.114.2 compiled successfully in 416 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx webpack\nassets by status 0 bytes [cached] 1 asset\n./src/bad.ts 37 bytes [built] [code generated] [1 error]\n\nERROR in ./src/bad.ts\n./src/bad.ts 1:13-18\n[tsl] ERROR in ./src/bad.ts(1,14)\n      TS2322: Type 'string' is not assignable to type 'number'.\nts-loader-default_6217e3e2424fe7d2\n\nwebpack 5.114.2 compiled with 1 error in 277 ms\n--- exit 1",
+    "alias": "assets by status 1.65 KiB [cached] 1 asset\n./src/index.ts 39 bytes [built] [code generated] [1 error]\n\nERROR[ERR_WEBPACK_MODULE_BUILD] in ./src/index.ts\nModule build failed (from ./node_modules/ts-loader/index.js):\nError: ts-loader needs TypeScript 7.1 or later; \"typescript\" is version 6.0.2. For earlier versions of TypeScript, use ts-loader 9.\nCould not load the TypeScript API from \"typescript/sync\": Cannot find module 'typescript/sync'\nRequire stack:\n- ./node_modules/ts-loader/dist/typeScriptApiModule.js\n- ./node_modules/ts-loader/dist/typeScriptApi.js\n- ./node_modules/ts-loader/dist/index.js\n- ./node_modules/ts-loader/index.js\n- ./node_modules/webpack/lib/loaders/loadLoader.js\n- ./node_modules/webpack/lib/loaders/LoaderRunner.js\n- ./node_modules/webpack/lib/module/NormalModule.js\n- ./node_modules/webpack/lib/javascript/JavascriptModulesPlugin.js\n- ./node_modules/webpack/lib/template/ChunkTemplate.js\n- ./node_modules/webpack/lib/Compilation.js\n- ./node_modules/webpack/lib/Compiler.js\n- ./node_modules/webpack/lib/webpack.js\n- ./node_modules/webpack/lib/index.js\n    at loadTypeScriptApiModule (./node_modules/ts-loader/dist/typeScriptApiModule.js:36:15)\n    at createProcessState (./node_modules/ts-loader/dist/typeScriptApi.js:93:83)\n    at createTypeScriptInstance (./node_modules/ts-loader/dist/typeScriptApi.js:79:12)\n    at getTypeScriptInstance (./node_modules/ts-loader/dist/index.js:130:57)\n    at successLoader (./node_modules/ts-loader/dist/index.js:59:26)\n    at Object.loader (./node_modules/ts-loader/dist/index.js:50:37)\n\nwebpack 5.114.2 compiled with 1 error in 245 ms"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:10Z"
+   "tested_at": "2026-12-22T08:43:14Z"
   },
   {
    "slug": "ts-morph",
@@ -1135,6 +2375,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1162,7 +2403,7 @@
     "alias": "ts-morph bundled TypeScript 6.0.3\nfixture-ok type=number[]"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:08Z"
+   "tested_at": "2026-12-22T08:43:14Z"
   },
   {
    "slug": "ts-node",
@@ -1182,10 +2423,84 @@
    "own_typescript": null,
    "fix": {
     "alias": "pass",
+    "forced": "not-needed",
+    "next": "fail"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "ts7_route": null,
+   "next": {
+    "version": "11.0.0-beta.1",
+    "tag": "beta",
+    "peer_typescript": ">=4.4",
+    "error": "TypeError: Cannot read properties of undefined (reading 'fileExists')"
+   },
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "output:/fixture-ok 42/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    },
+    "next": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "output:/fixture-ok 42/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    }
+   },
+   "logs": {
+    "latest": "./node_modules/ts-node/dist/configuration.js:91\n    const { fileExists = ts.sys.fileExists, readFile = ts.sys.readFile, skipProject = index_1.DEFAULTS.skipProject, project = index_1.DEFAULTS.project, tsTrace = index_1.DEFAULTS.tsTrace, } = rawApiOptions;\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at readConfig (./node_modules/ts-node/dist/configuration.js:91:33)\n    at findAndReadConfig (./node_modules/ts-node/dist/configuration.js:50:84)\n    at phase3 (./node_modules/ts-node/dist/bin.js:254:67)\n    at bootstrap (./node_modules/ts-node/dist/bin.js:47:30)\n    at main (./node_modules/ts-node/dist/bin.js:33:12)\n    at Object.<anonymous> (./node_modules/ts-node/dist/bin.js:579:5)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n\nNode.js v26.13.1",
+    "alias": "fixture-ok 42",
+    "next": "./node_modules/ts-node/dist/configuration.js:86\n    const { fileExists = ts.sys.fileExists, readFile = ts.sys.readFile, skipProject = index_1.DEFAULTS.skipProject, project = index_1.DEFAULTS.project, tsTrace = index_1.DEFAULTS.tsTrace, } = rawApiOptions;\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at readConfig (./node_modules/ts-node/dist/configuration.js:86:33)\n    at findAndReadConfig (./node_modules/ts-node/dist/configuration.js:49:84)\n    at phase3 (./node_modules/ts-node/dist/bin.js:248:67)\n    at bootstrap (./node_modules/ts-node/dist/bin.js:49:30)\n    at main (./node_modules/ts-node/dist/bin.js:35:12)\n    at Object.<anonymous> (./node_modules/ts-node/dist/bin.js:558:5)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n\nNode.js v26.13.1"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:19Z"
+  },
+  {
+   "slug": "ts-node-dev",
+   "name": "ts-node-dev",
+   "package": "ts-node-dev",
+   "category": "runner",
+   "tool_version": "2.0.0",
+   "peer_typescript": "*",
+   "uses_ts_api": true,
+   "what_is_tested": "Type-checks and runs one TypeScript file once with ts-node-dev (no --respawn, no --transpile-only).",
+   "command": "npx ts-node-dev src/index.ts",
+   "verdict": "crashes",
+   "verdict_text": "npm installs it next to TypeScript 7.1 without an error, then it fails our fixture.",
+   "error": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
+   "error_slug": "ts-node-dev-cannot-read-properties-of-undefined-reading-fileexists",
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
     "forced": "not-needed"
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1211,11 +2526,11 @@
     }
    },
    "logs": {
-    "latest": "./node_modules/ts-node/dist/configuration.js:91\n    const { fileExists = ts.sys.fileExists, readFile = ts.sys.readFile, skipProject = index_1.DEFAULTS.skipProject, project = index_1.DEFAULTS.project, tsTrace = index_1.DEFAULTS.tsTrace, } = rawApiOptions;\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at readConfig (./node_modules/ts-node/dist/configuration.js:91:33)\n    at findAndReadConfig (./node_modules/ts-node/dist/configuration.js:50:84)\n    at phase3 (./node_modules/ts-node/dist/bin.js:254:67)\n    at bootstrap (./node_modules/ts-node/dist/bin.js:47:30)\n    at main (./node_modules/ts-node/dist/bin.js:33:12)\n    at Object.<anonymous> (./node_modules/ts-node/dist/bin.js:579:5)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n\nNode.js v26.13.1",
-    "alias": "fixture-ok 42"
+    "latest": "[INFO] 08:43:16 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 7.1.2)\n./node_modules/ts-node/dist/configuration.js:91\n    const { fileExists = ts.sys.fileExists, readFile = ts.sys.readFile, skipProject = index_1.DEFAULTS.skipProject, project = index_1.DEFAULTS.project, tsTrace = index_1.DEFAULTS.tsTrace, } = rawApiOptions;\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at readConfig (./node_modules/ts-node/dist/configuration.js:91:33)\n    at findAndReadConfig (./node_modules/ts-node/dist/configuration.js:50:84)\n    at create (./node_modules/ts-node/dist/index.js:146:69)\n    at Object.register (./node_modules/ts-node/dist/index.js:127:19)\n    at registerTsNode (./node_modules/ts-node-dev/lib/compiler.js:174:16)\n    at Object.init (./node_modules/ts-node-dev/lib/compiler.js:121:9)\n    at exports.runDev (./node_modules/ts-node-dev/lib/index.js:256:14)\n    at Object.<anonymous> (./node_modules/ts-node-dev/lib/bin.js:136:4)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object.<anonymous> (node:internal/modules/cjs/loader:2108:10)\n\nNode.js v26.13.1",
+    "alias": "[INFO] 08:43:18 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 6.0.3)\nfixture-ok 42"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:08Z"
+   "tested_at": "2026-12-22T08:43:20Z"
   },
   {
    "slug": "ts-patch",
@@ -1240,6 +2555,7 @@
    },
    "fix_text": "The TypeScript 6 alias did not help. It passed our fixture with TypeScript 6 itself: npm i -D typescript@6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1284,7 +2600,117 @@
     "ts6": "[+] ts-patch installed!\nChecking TypeScript v6.0.3 installation in ./node_modules/typescript\n\n[+] tsc.js is patched with ts-patch version 4.0.1 \n[+] typescript.js is patched with ts-patch version 4.0.1 \nfixture-ok 42"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:19Z"
+   "tested_at": "2026-12-22T08:43:19Z"
+  },
+  {
+   "slug": "ts-prune",
+   "name": "ts-prune",
+   "package": "ts-prune",
+   "category": "analysis",
+   "tool_version": "0.10.3",
+   "peer_typescript": "",
+   "uses_ts_api": true,
+   "what_is_tested": "Runs on a two-file project and checks that the unused export is listed and the used one is not.",
+   "command": "npx ts-prune -p tsconfig.json | tee out.txt && grep -q 'lib.ts:2 - neverUsed' out.txt && ! grep -q 'lib.ts:1' out.txt && echo fixture-ok",
+   "verdict": "own-typescript",
+   "verdict_text": "It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 4.5, not yours.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": {
+    "version": "4.5",
+    "how": "bundled",
+    "path": "@ts-morph/common/dist/typescript.js"
+   },
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "src/lib.ts:2 - neverUsed\nfixture-ok",
+    "alias": "src/lib.ts:2 - neverUsed\nfixture-ok"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:22Z"
+  },
+  {
+   "slug": "ts-unused-exports",
+   "name": "ts-unused-exports",
+   "package": "ts-unused-exports",
+   "category": "analysis",
+   "tool_version": "11.0.1",
+   "peer_typescript": ">=3.8.3",
+   "uses_ts_api": true,
+   "what_is_tested": "Runs on a two-file project where every export is used (must pass) and on one with an unused export (must be reported).",
+   "command": "npx ts-unused-exports good/tsconfig.json && echo fixture-ok",
+   "verdict": "crashes",
+   "verdict_text": "npm installs it next to TypeScript 7.1 without an error, then it fails our fixture.",
+   "error": "TypeError: Cannot read properties of undefined (reading 'Unknown')",
+   "error_slug": "ts-unused-exports-cannot-read-properties-of-undefined-reading-unknown",
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "output:/fixture-ok/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "./node_modules/ts-unused-exports/lib/parser/blacklists.js:11\n    ts.SyntaxKind.Unknown,\n                  ^\n\nTypeError: Cannot read properties of undefined (reading 'Unknown')\n    at Object.<anonymous> (./node_modules/ts-unused-exports/lib/parser/blacklists.js:11:19)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (./node_modules/ts-unused-exports/lib/parser/util.js:5:20)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1",
+    "alias": "0 modules with unused exports\nfixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx ts-unused-exports bad/tsconfig.json\n1 module with unused exports\n./bad/src/lib.ts: neverUsed\n--- exit 1"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:26Z"
   },
   {
    "slug": "tsc-alias",
@@ -1308,6 +2734,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1335,7 +2762,61 @@
     "alias": "fixture-ok 42"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:19Z"
+   "tested_at": "2026-12-22T08:43:19Z"
+  },
+  {
+   "slug": "tsc-watch",
+   "name": "tsc-watch",
+   "package": "tsc-watch",
+   "category": "runner",
+   "tool_version": "7.2.1",
+   "peer_typescript": "*",
+   "uses_ts_api": false,
+   "what_is_tested": "Starts tsc-watch, lets it compile one file, checks that --onFirstSuccess runs the compiled program, and stops the watcher.",
+   "command": "npx tsc-watch --noClear --noColors --onFirstSuccess \"node after.mjs\"; cat ran.txt",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1. It did not pass with the TypeScript 6 alias, so do not add the alias for this tool.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "output:/fixture-ok 42/"
+     ],
+     "pass": false,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "08:43:19 AM - Starting compilation in watch mode...\n\n08:43:19 AM - Found 0 errors. Watching for file changes.\n\nTerminated\nfixture-ok 42",
+    "alias": "Cannot find module 'typescript/bin/tsc'\nRequire stack:\n- ./node_modules/tsc-watch/dist/lib/compiler-provider.js\n- ./node_modules/tsc-watch/dist/lib/args-manager.js\n- ./node_modules/tsc-watch/dist/lib/tsc-watch.js\ncat: ran.txt: No such file or directory"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:21Z"
   },
   {
    "slug": "tsd",
@@ -1363,6 +2844,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1390,7 +2872,7 @@
     "alias": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx tsd --files wrong.test-d.ts\n\n  wrong.test-d.ts:4:19\n  ✖  4:19  Argument of type number is not assignable to parameter of type string.  \n\n  1 error\n\n--- exit 1"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:22Z"
+   "tested_at": "2026-12-22T08:43:36Z"
   },
   {
    "slug": "tsdown",
@@ -1414,6 +2896,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1437,11 +2920,11 @@
     }
    },
    "logs": {
-    "latest": "ℹ tsdown v0.23.11 powered by rolldown v1.5.1\nℹ config file: ./package.json \nℹ entry: src/index.ts\nℹ tsconfig: tsconfig.json\nℹ Build start\nℹ Emit types with typescript@7.1.2\nℹ dist/index.mjs    0.13 kB │ gzip: 0.12 kB\nℹ dist/index.d.mts  0.18 kB │ gzip: 0.13 kB\nℹ 2 files, total: 0.31 kB\n✔ Build complete in 132ms\n\n--- dist/index.d.mts\ninterface Answer {\n  label: string;\n  value: number;\n}\nexport declare function answer(value: number): {\n  label: string;\n  value: number;\n  doubled: number;\n};\nexport type { Answer };",
-    "alias": "ℹ tsdown v0.23.11 powered by rolldown v1.5.1\nℹ config file: ./package.json \nℹ entry: src/index.ts\nℹ tsconfig: tsconfig.json\nℹ Build start\nℹ dist/index.mjs    0.13 kB │ gzip: 0.12 kB\nℹ dist/index.d.mts  0.18 kB │ gzip: 0.13 kB\nℹ 2 files, total: 0.31 kB\n✔ Build complete in 479ms\n\n--- dist/index.d.mts\ninterface Answer {\n  label: string;\n  value: number;\n}\nexport declare function answer(value: number): {\n  doubled: number;\n  label: string;\n  value: number;\n};\nexport type { Answer };"
+    "latest": "ℹ tsdown v0.23.11 powered by rolldown v1.5.1\nℹ config file: ./package.json \nℹ entry: src/index.ts\nℹ tsconfig: tsconfig.json\nℹ Build start\nℹ Emit types with typescript@7.1.2\nℹ dist/index.mjs    0.13 kB │ gzip: 0.12 kB\nℹ dist/index.d.mts  0.18 kB │ gzip: 0.13 kB\nℹ 2 files, total: 0.31 kB\n✔ Build complete in 216ms\n\n--- dist/index.d.mts\ninterface Answer {\n  label: string;\n  value: number;\n}\nexport declare function answer(value: number): {\n  label: string;\n  value: number;\n  doubled: number;\n};\nexport type { Answer };",
+    "alias": "ℹ tsdown v0.23.11 powered by rolldown v1.5.1\nℹ config file: ./package.json \nℹ entry: src/index.ts\nℹ tsconfig: tsconfig.json\nℹ Build start\nℹ dist/index.mjs    0.13 kB │ gzip: 0.12 kB\nℹ dist/index.d.mts  0.18 kB │ gzip: 0.13 kB\nℹ 2 files, total: 0.31 kB\n✔ Build complete in 770ms\n\n--- dist/index.d.mts\ninterface Answer {\n  label: string;\n  value: number;\n}\nexport declare function answer(value: number): {\n  doubled: number;\n  label: string;\n  value: number;\n};\nexport type { Answer };"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:09Z"
+   "tested_at": "2026-12-22T08:43:32Z"
   },
   {
    "slug": "tsoa",
@@ -1469,6 +2952,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1496,7 +2980,7 @@
     "alias": "fixture-ok"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:16Z"
+   "tested_at": "2026-12-22T08:43:32Z"
   },
   {
    "slug": "tsup",
@@ -1526,6 +3010,7 @@
     ],
     "note": "The error message suggests this package."
    },
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1564,11 +3049,11 @@
    },
    "logs": {
     "latest": "CLI Building entry: src/index.ts\nCLI Using tsconfig: tsconfig.json\nCLI tsup v9.0.0\nCLI Target: es2022\nESM Build start\nESM dist/index.mjs 148.00 B\nESM ⚡️ Build success in 11ms\n\nnode:internal/event_target:1152\n  process.nextTick(() => { throw err; });\n                           ^\nError: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.\nTypeScript 7 does not ship a compiler API, so please additionally install the compatibility package:\n  npm install -D @typescript/typescript6\n    at loadTypeScript (./node_modules/tsup/dist/rollup.js:6975:17)\n    at node_modules/.pnpm/rollup-plugin-dts@6.5.1_rollup@4.64.6_typescript@6.0.3/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.cjs (./node_modules/tsup/dist/rollup.js:6986:15)\n    at __require2 (./node_modules/tsup/dist/chunk-YQNCOY6V.js:23:52)\n    at Object.<anonymous> (./node_modules/tsup/dist/rollup.js:9985:17)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n\nNode.js v26.13.1\n\n--- dist/index.d.mts\ncat: dist/index.d.mts: No such file or directory",
-    "alias": "CLI Building entry: src/index.ts\nCLI Using tsconfig: tsconfig.json\nCLI tsup v9.0.0\nCLI Target: es2022\nESM Build start\nESM dist/index.mjs 148.00 B\nESM ⚡️ Build success in 12ms\nDTS Build start\nDTS ⚡️ Build success in 382ms\nDTS dist/index.d.mts 207.00 B\n\n--- dist/index.d.mts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };",
-    "ts7_route": "CLI Building entry: src/index.ts\nCLI Using tsconfig: tsconfig.json\nCLI tsup v9.0.0\nCLI Target: es2022\nESM Build start\nESM dist/index.mjs 148.00 B\nESM ⚡️ Build success in 11ms\n\nnode:internal/event_target:1152\n  process.nextTick(() => { throw err; });\n                           ^\nTypeError [Error]: _typescript2.default.parseJsonConfigFileContent is not a function\n    at parseCompilerOptions (./node_modules/tsup/dist/rollup.js:9978:44)\n    at getRollupConfig (./node_modules/tsup/dist/rollup.js:9988:27)\n    at startRollup (./node_modules/tsup/dist/rollup.js:10135:24)\n    at MessagePort.<anonymous> (./node_modules/tsup/dist/rollup.js:10155:3)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:872:20)\n    at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)\n\nNode.js v26.13.1\n\n--- dist/index.d.mts\ncat: dist/index.d.mts: No such file or directory"
+    "alias": "CLI Building entry: src/index.ts\nCLI Using tsconfig: tsconfig.json\nCLI tsup v9.0.0\nCLI Target: es2022\nESM Build start\nESM dist/index.mjs 148.00 B\nESM ⚡️ Build success in 14ms\nDTS Build start\nDTS ⚡️ Build success in 385ms\nDTS dist/index.d.mts 207.00 B\n\n--- dist/index.d.mts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };",
+    "ts7_route": "CLI Building entry: src/index.ts\nCLI Using tsconfig: tsconfig.json\nCLI tsup v9.0.0\nCLI Target: es2022\nESM Build start\nESM dist/index.mjs 148.00 B\nESM ⚡️ Build success in 14ms\n\nnode:internal/event_target:1152\n  process.nextTick(() => { throw err; });\n                           ^\nTypeError [Error]: _typescript2.default.parseJsonConfigFileContent is not a function\n    at parseCompilerOptions (./node_modules/tsup/dist/rollup.js:9978:44)\n    at getRollupConfig (./node_modules/tsup/dist/rollup.js:9988:27)\n    at startRollup (./node_modules/tsup/dist/rollup.js:10135:24)\n    at MessagePort.<anonymous> (./node_modules/tsup/dist/rollup.js:10155:3)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:872:20)\n    at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)\n\nNode.js v26.13.1\n\n--- dist/index.d.mts\ncat: dist/index.d.mts: No such file or directory"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:11Z"
+   "tested_at": "2026-12-22T08:43:36Z"
   },
   {
    "slug": "tsx",
@@ -1592,6 +3077,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1619,7 +3105,7 @@
     "alias": "fixture-ok 42 points"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:16Z"
+   "tested_at": "2026-12-22T08:43:31Z"
   },
   {
    "slug": "type-coverage",
@@ -1643,6 +3129,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1670,7 +3157,59 @@
     "alias": "./src/index.ts:3:14: loose\n(2 / 3) 66.66%\ntype-coverage success."
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:17Z"
+   "tested_at": "2026-12-22T08:43:26Z"
+  },
+  {
+   "slug": "type-fest",
+   "name": "type-fest",
+   "package": "type-fest",
+   "category": "types",
+   "tool_version": "6.0.3",
+   "peer_typescript": "",
+   "uses_ts_api": false,
+   "what_is_tested": "Type-checks one file with tsc --noEmit that uses ten type-fest types (deep camel-casing, paths, deep get, exactly-one and others), and checks that a wrong value is reported.",
+   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.json && echo fixture-ok",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(3,70): error TS2561: Object literal may only specify known properties, but 'user_id' does not exist in type '{ userId: number; }'. Did you mean to write 'userId'?\n--- exit 2",
+    "alias": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(3,70): error TS2561: Object literal may only specify known properties, but 'user_id' does not exist in type '{ userId: number; }'. Did you mean to write 'userId'?\n--- exit 2"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:42Z"
   },
   {
    "slug": "typedoc",
@@ -1694,6 +3233,7 @@
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 1,
@@ -1731,12 +3271,12 @@
     }
    },
    "logs": {
-    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\"5.0.x || 5.1.x || 5.2.x || 5.3.x || 5.4.x || 5.5.x || 5.6.x || 5.7.x || 5.8.x || 5.9.x || 6.0.x\" from typedoc@0.28.20\nnpm error node_modules/typedoc\nnpm error   typedoc@\"0.28.20\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T07_51_21_689Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T07_51_21_689Z-debug-0.log",
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\"5.0.x || 5.1.x || 5.2.x || 5.3.x || 5.4.x || 5.5.x || 5.6.x || 5.7.x || 5.8.x || 5.9.x || 6.0.x\" from typedoc@0.28.20\nnpm error node_modules/typedoc\nnpm error   typedoc@\"0.28.20\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T08_43_32_192Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T08_43_32_192Z-debug-0.log",
     "forced": "./node_modules/typedoc/dist/index.js:537\n  ts4.SyntaxKind.PropertyDeclaration,\n                 ^\n\nTypeError: Cannot read properties of undefined (reading 'PropertyDeclaration')\n    at ./node_modules/typedoc/dist/index.js:537:18\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1",
     "alias": "[info] html generated at ./docs\nfixture-ok"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:28Z"
+   "tested_at": "2026-12-22T08:43:41Z"
   },
   {
    "slug": "typescript-eslint",
@@ -1760,6 +3300,7 @@
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 1,
@@ -1793,12 +3334,12 @@
     }
    },
    "logs": {
-    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=4.8.4 <6.1.0\" from typescript-eslint@8.77.0\nnpm error node_modules/typescript-eslint\nnpm error   typescript-eslint@\"8.77.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T07_51_24_472Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T07_51_24_472Z-debug-0.log",
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=4.8.4 <6.1.0\" from typescript-eslint@8.77.0\nnpm error node_modules/typescript-eslint\nnpm error   typescript-eslint@\"8.77.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T08_43_32_790Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T08_43_32_790Z-debug-0.log",
     "forced": "typescript-eslint does not support TS 7.0.\nPlease see https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0 to run typescript-eslint using the TS 6 API.\nSee also https://github.com/typescript-eslint/typescript-eslint/issues/10940 for tracking typescript-eslint's support for TS >=7.1\n\nOops! Something went wrong! :(\n\nESLint: 10.17.0\n\nError: typescript-eslint does not support TS 7.0.\n    at Object.<anonymous> (./node_modules/typescript-eslint/dist/index.js:52:11)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:377:15)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:249:9)\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26",
     "alias": "--- second step, a deliberate mistake that must be reported: npx eslint src/bad.ts\n\n./src/bad.ts\n  4:1  error  Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator  @typescript-eslint/no-floating-promises\n\n✖ 1 problem (1 error, 0 warnings)\n\n--- exit 1"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:34Z"
+   "tested_at": "2026-12-22T08:43:47Z"
   },
   {
    "slug": "typescript-json-schema",
@@ -1826,6 +3367,7 @@
    },
    "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1853,7 +3395,201 @@
     "alias": "fixture-ok"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:34Z"
+   "tested_at": "2026-12-22T08:43:42Z"
+  },
+  {
+   "slug": "typescript-language-server",
+   "name": "typescript-language-server",
+   "package": "typescript-language-server",
+   "category": "analysis",
+   "tool_version": "6.1.0",
+   "peer_typescript": "",
+   "uses_ts_api": true,
+   "what_is_tested": "Starts the language server over stdio, opens a file with one deliberate type error, and checks that it reports the error and that hovering a function shows its inferred return type.",
+   "command": "node lsp.mjs",
+   "verdict": "crashes",
+   "verdict_text": "npm installs it next to TypeScript 7.1 without an error, then it fails our fixture.",
+   "error": "Error: Request initialize failed with message: The TypeScript of the workspace (TypeScript 7.1.2 at \"./node_modules/typescript/lib\") provides no tsserver.js. No other valid TypeScript installation was found. Exiting.",
+   "error_slug": "typescript-language-server-request-initialize-failed-with-message-the-typescript-of",
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "fail",
+    "forced": "not-needed",
+    "ts6": "pass"
+   },
+   "fix_text": "The TypeScript 6 alias did not help. It passed our fixture with TypeScript 6 itself: npm i -D typescript@6",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "output:/fixture-ok hover and TS2322/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "output:/fixture-ok hover and TS2322/"
+     ],
+     "pass": false,
+     "typescript": "6.0.2"
+    },
+    "ts6": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.3"
+    }
+   },
+   "logs": {
+    "latest": "Error: Request initialize failed with message: The TypeScript of the workspace (TypeScript 7.1.2 at \"./node_modules/typescript/lib\") provides no tsserver.js. No other valid TypeScript installation was found. Exiting.",
+    "alias": "Error: Request initialize failed with message: The TypeScript of the workspace (TypeScript 6.0.2 at \"./node_modules/typescript/lib\") provides no tsserver.js. No other valid TypeScript installation was found. Exiting.",
+    "ts6": "server: Using Typescript version (workspace) 6.0.3 from path \"./node_modules/typescript/lib/tsserver.js\"\ninitialized  \ndiagnostics: TS2322 Type 'number' is not assignable to type 'string'.\nhover: {\"kind\":\"markdown\",\"value\":\"\\n```typescript\\nfunction double(values: number[]): number[]\\n```\\n\"}\nfixture-ok hover and TS2322"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:36Z"
+  },
+  {
+   "slug": "typescript-transform-paths",
+   "name": "typescript-transform-paths",
+   "package": "typescript-transform-paths",
+   "category": "transform",
+   "tool_version": "4.0.0",
+   "peer_typescript": ">=5",
+   "uses_ts_api": true,
+   "what_is_tested": "Compiles a two-file project that uses a tsconfig paths alias with ts-patch (the route in the tool's README), checks that the alias is gone from the .js and .d.ts output, and runs it.",
+   "command": "npx ts-patch install && npx tspc -p tsconfig.json && ! grep -q '@lib' dist/index.js dist/index.d.ts && node dist/index.js",
+   "verdict": "crashes",
+   "verdict_text": "npm installs it next to TypeScript 7.1 without an error, then it fails our fixture.",
+   "error": "TypeError: Cannot read properties of undefined (reading 'LineFeed')",
+   "error_slug": "typescript-transform-paths-cannot-read-properties-of-undefined-reading-linefeed",
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "fail",
+    "forced": "not-needed",
+    "ts6": "pass"
+   },
+   "fix_text": "The TypeScript 6 alias did not help. It passed our fixture with TypeScript 6 itself: npm i -D typescript@6",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "dist/index.js",
+      "dist/index.d.ts",
+      "output:/fixture-ok 42/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "dist/index.js",
+      "dist/index.d.ts",
+      "output:/fixture-ok 42/"
+     ],
+     "pass": false,
+     "typescript": "6.0.2"
+    },
+    "ts6": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.3"
+    }
+   },
+   "logs": {
+    "latest": "./node_modules/ts-patch/config.js:31\n    newLine: typescript_1.default.NewLineKind.LineFeed,\n                                              ^\n\nTypeError: Cannot read properties of undefined (reading 'LineFeed')\n    at Object.<anonymous> (./node_modules/ts-patch/config.js:31:47)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (./node_modules/ts-patch/patch/patch-detail.js:7:18)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1",
+    "alias": "[!] [PackageError]: Could not find typescript package from .\n./node_modules/ts-patch/ts-package.js:70\n    throw new system_1.PackageError(`Could not find typescript package from ${dir}`);\n    ^\n\nPackageError: Could not find typescript package from ./node_modules/typescript/lib/typescript.js\n    at getTsPackage (./node_modules/ts-patch/ts-package.js:70:11)\n    at getLiveTypeScriptPackage (./node_modules/ts-patch/module/get-live-module.js:24:42)\n    at Object.runLiveShim (./node_modules/ts-patch/module/run-live-shim.js:17:70)\n    at Object.<anonymous> (./node_modules/ts-patch/compiler/tsc.js:1:22)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n\nNode.js v26.13.1",
+    "ts6": "[+] ts-patch installed!\nfixture-ok 42"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:40Z"
+  },
+  {
+   "slug": "typescript-vfs",
+   "name": "@typescript/vfs",
+   "package": "@typescript/vfs",
+   "category": "analysis",
+   "tool_version": "1.6.6",
+   "peer_typescript": "*",
+   "uses_ts_api": true,
+   "what_is_tested": "Creates a virtual TypeScript environment in memory with one file and checks that its language service reports a deliberate type error and nothing else.",
+   "command": "node check.mjs",
+   "verdict": "crashes",
+   "verdict_text": "npm installs it next to TypeScript 7.1 without an error, then it fails our fixture.",
+   "error": "TypeError: ts.getDefaultCompilerOptions is not a function",
+   "error_slug": "typescript-vfs-ts-getdefaultcompileroptions-is-not-a-function",
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "output:/fixture-ok TS2322/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "typescript 7.1.2, 0 lib files\n./node_modules/@typescript/vfs/dist/vfs.cjs.development.js:291\n  return _extends({}, ts.getDefaultCompilerOptions(), {\n                         ^\n\nTypeError: ts.getDefaultCompilerOptions is not a function\n    at defaultCompilerOptions (./node_modules/@typescript/vfs/dist/vfs.cjs.development.js:291:26)\n    at createVirtualTypeScriptEnvironment (./node_modules/@typescript/vfs/dist/vfs.cjs.development.js:48:41)\n    at ./check.mjs:18:13\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1",
+    "alias": "typescript 6.0.3, 108 lib files\nfixture-ok TS2322"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:39Z"
   },
   {
    "slug": "typia",
@@ -1882,6 +3618,7 @@
     ],
     "note": "Since version 13, typia is built for TypeScript 7 and compiles through ttsc, which needs typescript 7.1 or later. This is the route our fixture tests. Upstream keeps typia 12 with ts-patch for TypeScript 6."
    },
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1912,7 +3649,196 @@
     "alias": "ttsc: native TypeScript 7 or newer is required.\nInstall the native TypeScript compiler in the consuming project:\n  npm i -D typescript\nFor legacy tooling, declare an npm:typescript@^7 alias in package.json."
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:54:54Z"
+   "tested_at": "2026-12-22T08:47:15Z"
+  },
+  {
+   "slug": "unbuild",
+   "name": "unbuild",
+   "package": "unbuild",
+   "category": "bundler",
+   "tool_version": "3.6.1",
+   "peer_typescript": "^5.9.2",
+   "uses_ts_api": true,
+   "what_is_tested": "Builds a two-file TypeScript library with unbuild (declaration: true) and checks the bundled .d.ts, including an inferred return type.",
+   "command": "npx unbuild",
+   "verdict": "refuses-install",
+   "verdict_text": "npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced.",
+   "error": "Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.",
+   "error_slug": "unbuild-rollup-plugin-dts-requires-the-typescript-compiler-api",
+   "install_error": "npm error ERESOLVE could not resolve: peerOptional typescript@\"^5.9.2\" from unbuild@3.6.1",
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "fail",
+    "ts7_route": "pass"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6 --legacy-peer-deps (npm refuses the alias without that flag). With TypeScript 7.1 kept, it passed after adding: npm i -D @typescript/typescript6. The error message suggests this package.",
+   "ts7_route": {
+    "extra_deps": [
+     "@typescript/typescript6"
+    ],
+    "note": "The error message suggests this package."
+   },
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 1,
+     "eresolve": true,
+     "peer_warning": true,
+     "legacy_peer_deps": false,
+     "run_exit": null,
+     "missing": [],
+     "pass": false,
+     "typescript": null
+    },
+    "forced": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": true,
+     "run_exit": 1,
+     "missing": [
+      "dist/index.mjs",
+      "dist/index.d.mts:/doubled: number/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": true,
+     "peer_warning": true,
+     "legacy_peer_deps": true,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    },
+    "ts7_route": {
+     "install_exit": 0,
+     "eresolve": true,
+     "peer_warning": true,
+     "legacy_peer_deps": true,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    }
+   },
+   "logs": {
+    "latest": "npm error code ERESOLVE\nnpm error ERESOLVE could not resolve\nnpm error\nnpm error While resolving: unbuild@3.6.1\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error   peerOptional typescript@\">=5.9.2\" from mkdist@2.4.1\nnpm error   node_modules/mkdist\nnpm error     mkdist@\"^2.3.0\" from unbuild@3.6.1\nnpm error     node_modules/unbuild\nnpm error       unbuild@\"3.6.1\" from the root project\nnpm error   1 more (rollup-plugin-dts)\nnpm error\nnpm error Could not resolve dependency:\nnpm error peerOptional typescript@\"^5.9.2\" from unbuild@3.6.1\nnpm error node_modules/unbuild\nnpm error   unbuild@\"3.6.1\" from the root project\nnpm error\nnpm error Conflicting peer dependency: typescript@5.9.3\nnpm error node_modules/typescript\nnpm error   peerOptional typescript@\"^5.9.2\" from unbuild@3.6.1\nnpm error   node_modules/unbuild\nnpm error     unbuild@\"3.6.1\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-22T08_43_35_098Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-22T08_43_35_098Z-debug-0.log",
+    "forced": "./node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:36\n      throw new Error(\n            ^\n\nError: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.\nTypeScript 7 does not ship a compiler API, so please additionally install the compatibility package:\n  npm install -D @typescript/typescript6\n    at loadTypeScript (./node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:36:13)\n    at ./node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:51:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1\n\n--- dist/index.d.mts\ncat: dist/index.d.mts: No such file or directory",
+    "alias": "[info] Building fixture\n[info] Cleaning dist directory: `./dist`\n[success] Build succeeded for fixture\n[log]   dist/index.mjs (total size: 130 B, chunk size: 130 B, exports: answer)\n\nΣ Total dist size (byte size): 544 B\n[log]\n\n--- dist/index.d.mts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };",
+    "ts7_route": "[info] Building fixture\n[info] Cleaning dist directory: `./dist`\n[success] Build succeeded for fixture\n[log]   dist/index.mjs (total size: 130 B, chunk size: 130 B, exports: answer)\n\nΣ Total dist size (byte size): 544 B\n[log]\n\n--- dist/index.d.mts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:49Z"
+  },
+  {
+   "slug": "vercel-ncc",
+   "name": "@vercel/ncc",
+   "package": "@vercel/ncc",
+   "category": "bundler",
+   "tool_version": "0.45.1",
+   "peer_typescript": "",
+   "uses_ts_api": true,
+   "what_is_tested": "Compiles a two-file TypeScript program into one file with ncc build, runs the result, then checks that a deliberate type error is reported.",
+   "command": "npx ncc build src/index.ts -o dist && node dist/index.js",
+   "verdict": "crashes",
+   "verdict_text": "npm installs it next to TypeScript 7.1 without an error, then it fails our fixture.",
+   "error": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
+   "error_slug": "vercel-ncc-cannot-read-properties-of-undefined-reading-fileexists",
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "output:/fixture-ok 42/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "ncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@7.1.2 (local user-provided)\nError: Module build failed (from ./node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js):\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at findConfigFile (./node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:11147)\n    at getConfigFile (./node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:10386)\n    at successfulTypeScriptInstance (./node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:24564)\n    at getTypeScriptInstance (./node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:23974)\n    at Object.loader (./node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:13217)\n    at ./node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:2437205\n    at ./node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:1227991\n    at _done (eval at create (./node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:9:1)\n    at eval (eval at create (./node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:34:22)",
+    "alias": "ncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@6.0.3 (local user-provided)\n2kB  dist/index.js\n2kB  [909ms] - ncc 0.45.1\nfixture-ok 42\n\n--- second step, a deliberate mistake that must be reported: cd bad && npx ncc build index.ts -o dist\nncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@6.0.3 (local user-provided)\nError: [tsl] ERROR in ./bad/index.ts(1,14)\n      TS2322: Type 'string' is not assignable to type 'number'.\n    at ./node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:2437205\n    at ./node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:1227991\n    at _done (eval at create (./node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:9:1)\n    at eval (eval at create (./node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:34:22)\n--- exit 1"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:52Z"
+  },
+  {
+   "slug": "vite-plugin-checker",
+   "name": "vite-plugin-checker",
+   "package": "vite-plugin-checker",
+   "category": "bundler",
+   "tool_version": "1.1.0",
+   "peer_typescript": "*",
+   "uses_ts_api": true,
+   "what_is_tested": "Type-checks a small Vite project with vite-plugin-checker (typescript: true), first during vite build, then in the Vite dev server, and checks that a deliberate type error fails the build.",
+   "command": "npx vite build && node dev-check.mjs",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "vite v8.4.5 building client environment for production...\ntransforming...\n✓ 3 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.mjs  0.12 kB │ gzip: 0.12 kB\n\n✓ built in 324ms\n\n  VITE v8.4.5  ready in 211 ms\n\n  ➜  Local:   http://localhost:5199/\n  ➜  Network: use --host to expose\n\n[TypeScript] No errors\nfixture-ok dev server checked\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx vite build\nvite v8.4.5 building client environment for production...\ntransforming...\nsrc/bad.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.\n--- exit 2",
+    "alias": "vite v8.4.5 building client environment for production...\ntransforming...\n✓ 3 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.mjs  0.12 kB │ gzip: 0.12 kB\n\n✓ built in 1.35s\n\n  VITE v8.4.5  ready in 208 ms\n\n  ➜  Local:   http://localhost:5199/\n  ➜  Network: use --host to expose\n\n[TypeScript] Found 0 errors. Watching for file changes.\nfixture-ok dev server checked\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx vite build\nvite v8.4.5 building client environment for production...\ntransforming...\nsrc/bad.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.\n--- exit 2"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:54Z"
   },
   {
    "slug": "vite-plugin-dts",
@@ -1942,6 +3868,7 @@
     ],
     "note": "On TypeScript 7 this tool falls back to the TypeScript 6 API when @typescript/typescript6 is installed next to typescript."
    },
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -1978,11 +3905,117 @@
    },
    "logs": {
     "latest": "failed to load config from ./vite.config.mjs\nerror during build:\n  Error: [unplugin-dts] The installed \"typescript\" package does not provide the JavaScript Compiler API (this happens with TypeScript 7+), and the fallback \"@typescript/typescript6\" was not found.\n  Please install it alongside TypeScript 7:\n    npm install -D @typescript/typescript6\n  This allows TypeScript 7 to be used for compilation while keeping the JS API available for tooling.\n  See: https://devblogs.microsoft.com/typescript/announcing-typescript-7-0-beta/\n      at loadTs (./node_modules/unplugin-dts/dist/shared/unplugin-dts.BdKczvjp.mjs:49:10)\n      at requireTsLoader (./node_modules/unplugin-dts/dist/shared/unplugin-dts.BdKczvjp.mjs:53:13)\n      at ./node_modules/unplugin-dts/dist/shared/unplugin-dts.BdKczvjp.mjs:57:23\n      at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n      at async node:internal/modules/esm/loader:650:26\n      at async loadConfigFromBundledFile (./node_modules/vite/dist/node/chunks/node.js:39828:12)\n      at async bundleAndLoadConfigFile (./node_modules/vite/dist/node/chunks/node.js:39674:21)\n      at async loadConfigFromFile (./node_modules/vite/dist/node/chunks/node.js:39634:42)\n      at async resolveConfig (./node_modules/vite/dist/node/chunks/node.js:39233:22)\n      at async createBuilder (./node_modules/vite/dist/node/chunks/node.js:36569:17)\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory",
-    "alias": "vite v8.4.5 building client environment for production...\ntransforming...\n✓ 3 modules transformed.\nrendering chunks...\n\n[unplugin:dts] Start generate declaration files...\n[unplugin:dts] Declaration files built in 351ms.\n\ncomputing gzip size...\ndist/index.mjs  0.12 kB │ gzip: 0.12 kB\n\n✓ built in 408ms\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};",
-    "ts7_route": "vite v8.4.5 building client environment for production...\ntransforming...\n✓ 3 modules transformed.\nrendering chunks...\n\n[unplugin:dts] Start generate declaration files...\n[unplugin:dts] Declaration files built in 364ms.\n\ncomputing gzip size...\ndist/index.mjs  0.12 kB │ gzip: 0.12 kB\n\n✓ built in 418ms\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
+    "alias": "vite v8.4.5 building client environment for production...\ntransforming...\n✓ 3 modules transformed.\nrendering chunks...\n\n[unplugin:dts] Start generate declaration files...\n[unplugin:dts] Declaration files built in 343ms.\n\ncomputing gzip size...\ndist/index.mjs  0.12 kB │ gzip: 0.12 kB\n\n✓ built in 393ms\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};",
+    "ts7_route": "vite v8.4.5 building client environment for production...\ntransforming...\n✓ 3 modules transformed.\nrendering chunks...\n\n[unplugin:dts] Start generate declaration files...\n[unplugin:dts] Declaration files built in 347ms.\n\ncomputing gzip size...\ndist/index.mjs  0.12 kB │ gzip: 0.12 kB\n\n✓ built in 367ms\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:36Z"
+   "tested_at": "2026-12-22T08:43:59Z"
+  },
+  {
+   "slug": "vitejs-plugin-vue",
+   "name": "@vitejs/plugin-vue",
+   "package": "@vitejs/plugin-vue",
+   "category": "framework",
+   "tool_version": "6.1.2",
+   "peer_typescript": "",
+   "uses_ts_api": true,
+   "what_is_tested": "Builds one Vue component whose defineProps uses a type imported from another file. To turn that type into runtime props, Vue's compiler loads the typescript package. The built component must hold the boolean prop.",
+   "command": "npx vite build",
+   "verdict": "crashes",
+   "verdict_text": "npm installs it next to TypeScript 7.1 without an error, then it fails our fixture.",
+   "error": "Error: [@vue/compiler-sfc] No fs option provided to `compileScript` in non-Node environment. File system access is required for resolving imported types.",
+   "error_slug": "vitejs-plugin-vue-no-fs-option-provided-to-compilescript-in-non",
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "pass",
+    "forced": "not-needed"
+   },
+   "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 1,
+     "missing": [
+      "dist/index.mjs:/strong: \\{ type: Boolean/"
+     ],
+     "pass": false,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "vite v8.4.5 building client environment for production...\ntransforming...\n✓ 2 modules transformed.\n✗ Build failed in 24ms\nerror during build:\n  Build failed with 1 error:\n  \n  [plugin vite:vue] ./src/App.vue\n  Error: [@vue/compiler-sfc] No fs option provided to `compileScript` in non-Node environment. File system access is required for resolving imported types.\n  \n  ./src/App.vue\n  2  |  import type { AnswerProps } from \"./types\";\n  3  |  \n  4  |  const props = defineProps<AnswerProps>();\n     |                            ^^^^^^^^^^^\n  5  |  </script>\n  6  |  \n      at ScriptCompileContext.error (./node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:20462:11)\n      at importSourceToScope (./node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:24623:16)\n      at resolveTypeFromImport (./node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:24612:23)\n      at innerResolveTypeReference (./node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:24495:14)\n      at resolveTypeReference (./node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:24472:18)\n      at innerResolveTypeElements (./node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:24060:24)\n      at resolveTypeElements (./node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:24006:20)\n      at resolveRuntimePropsFromType (./node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:25855:20)\n      at extractRuntimeProps (./node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:25831:17)\n      at genRuntimeProps (./node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:25819:18)\n      at aggregateBindingErrorsIntoJsError (./node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:142:18)\n      at unwrapBindingResult (./node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:110:128)\n      at #build (./node_modules/rolldown/dist/shared/rolldown-B338efnl.mjs:120:26)\n      at async buildEnvironment (./node_modules/vite/dist/node/chunks/node.js:36132:66)\n      at async Object.build (./node_modules/vite/dist/node/chunks/node.js:36594:19)\n      at async Object.buildApp (./node_modules/vite/dist/node/chunks/node.js:36591:153)\n      at async CAC.<anonymous> (./node_modules/vite/dist/node/cli.js:1045:3) {\n    errors: [Getter/Setter]\n  }\n\n--- dist/index.mjs\ncat: dist/index.mjs: No such file or directory",
+    "alias": "vite v8.4.5 building client environment for production...\ntransforming...\n✓ 4 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.mjs  0.49 kB │ gzip: 0.31 kB\n\n✓ built in 164ms\n\n--- dist/index.mjs\nimport { createElementBlock, defineComponent, normalizeClass, openBlock, toDisplayString } from \"vue\";\n// src/App.vue\nvar App_default = /* @__PURE__ */ defineComponent({\n\t__name: \"App\",\n\tprops: {\n\t\tlabel: {},\n\t\tstrong: { type: Boolean }\n\t},\n\tsetup(__props) {\n\t\tconst props = __props;\n\t\treturn (_ctx, _cache) => {\n\t\t\treturn openBlock(), createElementBlock(\"p\", { class: normalizeClass({ strong: props.strong }) }, toDisplayString(props.label), 3);\n\t\t};\n\t}\n});\nexport { App_default as App };"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:59Z"
+  },
+  {
+   "slug": "vitest-typecheck",
+   "name": "Vitest typecheck",
+   "package": "vitest",
+   "category": "test",
+   "tool_version": "5.1.2",
+   "peer_typescript": "",
+   "uses_ts_api": false,
+   "what_is_tested": "Runs one Vitest type test (expectTypeOf in a *.test-d.ts file) with vitest run --typecheck, then checks that a deliberately wrong type test is reported.",
+   "command": "npx vitest run --typecheck --typecheck.tsconfig=tsconfig.json test/good",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "Testing types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\n\n RUN  v5.1.2 .\n\n ✓  TS  test/good/answer.test-d.ts (1 test)\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\nType Errors  no errors\n   Start at  08:43:49\n   Duration  112ms (typecheck 100%)\n\n\n--- second step, a deliberate mistake that must be reported: npx vitest run --typecheck --typecheck.tsconfig=tsconfig.bad.json test/bad\nTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\n\n RUN  v5.1.2 .\n\n ❯  TS  test/bad/answer.test-d.ts (1 test | 1 failed)\n   × a deliberately wrong expectation\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  test/bad/answer.test-d.ts:4 > a deliberately wrong expectation\nTypeCheckError: Type 'string' does not satisfy the constraint '\"Expected string, Actual number\"'.\n ❯ test/bad/answer.test-d.ts:5:50\n      3|\n      4| test(\"a deliberately wrong expectation\", () => {\n      5|   expectTypeOf(answer(21).doubled).toEqualTypeOf<string>();\n       |                                                  ^\n      6| });\n      7|\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed (1)\nType Errors  no errors\n   Start at  08:43:50\n   Duration  108ms (typecheck 100%)\n\n\n::error file=./test/bad/answer.test-d.ts,title=test/bad/answer.test-d.ts > a deliberately wrong expectation,line=5,column=50::TypeCheckError: Type 'string' does not satisfy the constraint '\"Expected string, Actual number\"'.%0A ❯ test/bad/answer.test-d.ts:5:50%0A%0A\n--- exit 1",
+    "alias": "Testing types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\n\n RUN  v5.1.2 .\n\n ✓  TS  test/good/answer.test-d.ts (1 test)\n\n Test Files  1 passed (1)\n      Tests  1 passed (1)\nType Errors  no errors\n   Start at  08:43:52\n   Duration  458ms (typecheck 100%)\n\n\n--- second step, a deliberate mistake that must be reported: npx vitest run --typecheck --typecheck.tsconfig=tsconfig.bad.json test/bad\nTesting types with tsc and vue-tsc is an experimental feature.\nBreaking changes might not follow SemVer, please pin Vitest's version when using it.\n\n RUN  v5.1.2 .\n\n ❯  TS  test/bad/answer.test-d.ts (1 test | 1 failed)\n   × a deliberately wrong expectation\n\n⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯\n\n FAIL  test/bad/answer.test-d.ts:4 > a deliberately wrong expectation\nTypeCheckError: Type 'string' does not satisfy the constraint '\"Expected string, Actual number\"'.\n ❯ test/bad/answer.test-d.ts:5:50\n      3|\n      4| test(\"a deliberately wrong expectation\", () => {\n      5|   expectTypeOf(answer(21).doubled).toEqualTypeOf<string>();\n       |                                                  ^\n      6| });\n      7|\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\n\n\n Test Files  1 failed (1)\n      Tests  1 failed (1)\nType Errors  no errors\n   Start at  08:43:53\n   Duration  427ms (typecheck 100%)\n\n\n::error file=./test/bad/answer.test-d.ts,title=test/bad/answer.test-d.ts > a deliberately wrong expectation,line=5,column=50::TypeCheckError: Type 'string' does not satisfy the constraint '\"Expected string, Actual number\"'.%0A ❯ test/bad/answer.test-d.ts:5:50%0A%0A\n--- exit 1"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:53Z"
   },
   {
    "slug": "vue-tsc",
@@ -2006,6 +4039,7 @@
    },
    "fix_text": "Passed our fixture with the TypeScript 6 alias: npm i -D typescript@npm:@typescript/typescript6",
    "ts7_route": null,
+   "next": null,
    "checks": {
     "latest": {
      "install_exit": 0,
@@ -2033,7 +4067,59 @@
     "alias": "--- second step, a deliberate mistake that must be reported: npx vue-tsc -p tsconfig.bad.json\nsrc/Bad.vue(6,7): error TS2322: Type 'number' is not assignable to type 'string'.\n--- exit 2"
    },
    "since": "2026-12-22",
-   "tested_at": "2026-12-22T07:51:31Z"
+   "tested_at": "2026-12-22T08:43:56Z"
+  },
+  {
+   "slug": "zod",
+   "name": "Zod (types)",
+   "package": "zod",
+   "category": "types",
+   "tool_version": "4.6.7",
+   "peer_typescript": "",
+   "uses_ts_api": false,
+   "what_is_tested": "Type-checks one file with tsc --noEmit that infers types from Zod schemas (object, discriminated union, transform, recursive object), and checks that a wrong assignment is reported.",
+   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.json && echo fixture-ok",
+   "verdict": "works",
+   "verdict_text": "It passed our fixture with TypeScript 7.1.",
+   "error": null,
+   "error_slug": null,
+   "install_error": null,
+   "own_typescript": null,
+   "fix": {
+    "alias": "not-needed",
+    "forced": "not-needed"
+   },
+   "fix_text": "No fix needed: it passed our fixture with TypeScript 7.1.",
+   "ts7_route": null,
+   "next": null,
+   "checks": {
+    "latest": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "7.1.2"
+    },
+    "alias": {
+     "install_exit": 0,
+     "eresolve": false,
+     "peer_warning": false,
+     "legacy_peer_deps": false,
+     "run_exit": 0,
+     "missing": [],
+     "pass": true,
+     "typescript": "6.0.2"
+    }
+   },
+   "logs": {
+    "latest": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(4,14): error TS2322: Type 'number' is not assignable to type 'string'.\n--- exit 2",
+    "alias": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(4,14): error TS2322: Type 'number' is not assignable to type 'string'.\n--- exit 2"
+   },
+   "since": "2026-12-22",
+   "tested_at": "2026-12-22T08:43:58Z"
   }
  ]
 }

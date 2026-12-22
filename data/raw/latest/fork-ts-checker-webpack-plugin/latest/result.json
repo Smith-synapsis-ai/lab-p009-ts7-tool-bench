@@ -1,7 +1,7 @@
 {
   "slug": "fork-ts-checker-webpack-plugin",
   "mode": "latest",
-  "at": "2026-12-22T07:50:53Z",
+  "at": "2026-12-22T08:42:26Z",
   "package": "fork-ts-checker-webpack-plugin",
   "tool_version": "9.2.4",
   "peer_typescript": ">3.6.0",
@@ -23,18 +23,18 @@
   "command": "npx webpack",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 5,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.\nnpm warn deprecated memfs@3.6.0: this will be v4\n\nadded 113 packages in 4s"
+    "log_tail": "npm warn deprecated node-abort-controller@3.1.1: This package is no longer needed on supported Node.js versions. Node.js 16+ includes AbortController and AbortSignal as built-in globals. All Node.js versions requiring this polyfill are end-of-life. Use the built-in globals instead.\nnpm warn deprecated memfs@3.6.0: this will be v4\n\nadded 113 packages in 5s"
   },
   "run": {
     "ran": true,
     "exit": 1,
     "seconds": 1,
     "missing": [],
-    "log_tail": "TypeError: typescript_1.typescript.readConfigFile is not a function\nTypeError: typescript_1.typescript.readConfigFile is not a function\nassets by status 21 bytes \u001b[1m\u001b[32m[cached]\u001b[39m\u001b[22m 1 asset\n\u001b[1m./src/entry.js\u001b[39m\u001b[22m 22 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1mTypeError: typescript_1.typescript.readConfigFile is not a function\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1mTypeError: typescript_1.typescript.readConfigFile is not a function\u001b[39m\u001b[22m\n\nwebpack 5.114.2 compiled with \u001b[1m\u001b[31m2 errors\u001b[39m\u001b[22m in 277 ms"
+    "log_tail": "TypeError: typescript_1.typescript.readConfigFile is not a function\nTypeError: typescript_1.typescript.readConfigFile is not a function\nassets by status 21 bytes \u001b[1m\u001b[32m[cached]\u001b[39m\u001b[22m 1 asset\n\u001b[1m./src/entry.js\u001b[39m\u001b[22m 22 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1mTypeError: typescript_1.typescript.readConfigFile is not a function\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1mTypeError: typescript_1.typescript.readConfigFile is not a function\u001b[39m\u001b[22m\n\nwebpack 5.114.2 compiled with \u001b[1m\u001b[31m2 errors\u001b[39m\u001b[22m in 413 ms"
   },
   "pass": false
 }

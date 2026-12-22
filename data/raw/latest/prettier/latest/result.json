@@ -1,0 +1,40 @@
+{
+  "slug": "prettier",
+  "mode": "latest",
+  "at": "2026-12-22T08:42:44Z",
+  "package": "prettier",
+  "tool_version": "3.10.3",
+  "peer_typescript": "",
+  "typescript": {
+    "name": "typescript",
+    "version": "7.1.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "typescript",
+      "version": "7.1.2"
+    },
+    "nested": [],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx prettier --write src/index.ts && diff src/index.ts expected.txt && echo fixture-ok",
+  "install": {
+    "exit": 0,
+    "seconds": 2,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "\nadded 3 packages in 2s"
+  },
+  "run": {
+    "ran": true,
+    "exit": 0,
+    "seconds": 1,
+    "missing": [],
+    "log_tail": "src/index.ts 57ms\nfixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx prettier --check broken.ts\nChecking formatting...\n[\u001b[31merror\u001b[39m] broken.ts: SyntaxError: Expression expected. (1:21)\n[\u001b[31merror\u001b[39m] > 1 | enum Size { Small = }\n[\u001b[31merror\u001b[39m]     |                     ^\n[\u001b[31merror\u001b[39m]   2 |\nError occurred when checking code style in the above file.\n--- exit 2"
+  },
+  "pass": true
+}

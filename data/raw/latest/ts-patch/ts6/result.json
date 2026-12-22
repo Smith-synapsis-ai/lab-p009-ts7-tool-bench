@@ -1,7 +1,7 @@
 {
   "slug": "ts-patch",
   "mode": "ts6",
-  "at": "2026-12-22T07:51:22Z",
+  "at": "2026-12-22T08:43:23Z",
   "package": "ts-patch",
   "tool_version": "4.0.1",
   "peer_typescript": "",
@@ -23,18 +23,18 @@
   "command": "npx ts-patch install && npx ts-patch check && npx tspc -p tsconfig.json && node dist/index.js",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 24 packages in 484ms"
+    "log_tail": "\nadded 24 packages in 704ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 2,
+    "seconds": 3,
     "missing": [],
-    "log_tail": "[+] ts-patch installed!\nChecking TypeScript v6.0.3 installation in /tmp/tmp.WSnr2GiScb/node_modules/typescript\r\n\n[+] tsc.js is patched with ts-patch version 4.0.1 \n[+] typescript.js is patched with ts-patch version 4.0.1 \nfixture-ok 42"
+    "log_tail": "[+] ts-patch installed!\nChecking TypeScript v6.0.3 installation in /tmp/tmp.jFbvbxcvsI/node_modules/typescript\r\n\n[+] tsc.js is patched with ts-patch version 4.0.1 \n[+] typescript.js is patched with ts-patch version 4.0.1 \nfixture-ok 42"
   },
   "pass": true
 }

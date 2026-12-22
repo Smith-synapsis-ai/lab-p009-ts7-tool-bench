@@ -1,7 +1,7 @@
 {
   "slug": "api-extractor",
   "mode": "latest",
-  "at": "2026-12-22T07:50:54Z",
+  "at": "2026-12-22T08:42:29Z",
   "package": "@microsoft/api-extractor",
   "tool_version": "7.61.2",
   "peer_typescript": "",
@@ -32,7 +32,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 42 packages in 3s"
+    "log_tail": "\nadded 42 packages in 4s"
   },
   "run": {
     "ran": true,

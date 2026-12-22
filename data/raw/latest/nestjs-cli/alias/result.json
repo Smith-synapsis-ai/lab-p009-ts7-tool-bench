@@ -1,7 +1,7 @@
 {
   "slug": "nestjs-cli",
   "mode": "alias",
-  "at": "2026-12-22T07:50:53Z",
+  "at": "2026-12-22T08:42:31Z",
   "package": "@nestjs/cli",
   "tool_version": "12.0.15",
   "peer_typescript": "",
@@ -32,7 +32,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "missing": [],
     "log_tail": "fixture-ok"
   },

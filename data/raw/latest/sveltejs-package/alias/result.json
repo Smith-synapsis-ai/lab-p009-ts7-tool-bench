@@ -1,0 +1,45 @@
+{
+  "slug": "sveltejs-package",
+  "mode": "alias",
+  "at": "2026-12-22T08:43:00Z",
+  "package": "@sveltejs/package",
+  "tool_version": "4.0.1",
+  "peer_typescript": "",
+  "typescript": {
+    "name": "@typescript/typescript6",
+    "version": "6.0.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "@sveltejs/package/node_modules/typescript",
+      "name": "typescript",
+      "version": "7.1.2"
+    },
+    "nested": [
+      {
+        "path": "@sveltejs/package/node_modules/typescript",
+        "version": "7.1.2"
+      }
+    ],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx svelte-package",
+  "install": {
+    "exit": 0,
+    "seconds": 1,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "\nadded 29 packages in 1s"
+  },
+  "run": {
+    "ran": true,
+    "exit": 0,
+    "seconds": 1,
+    "missing": [],
+    "log_tail": "src/lib -> dist\n\n--- dist/types/Answer.d.svelte.ts\ntype $$ComponentProps = {\n    value: number;\n};\ndeclare const Answer: import(\"svelte\").Component<$$ComponentProps, {}, \"\">;\ntype Answer = ReturnType<typeof Answer>;\nexport default Answer;"
+  },
+  "pass": true
+}

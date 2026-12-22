@@ -1,7 +1,7 @@
 {
   "slug": "typescript-eslint",
   "mode": "forced",
-  "at": "2026-12-22T07:51:30Z",
+  "at": "2026-12-22T08:43:40Z",
   "package": "typescript-eslint",
   "tool_version": "8.77.0",
   "peer_typescript": ">=4.8.4 <6.1.0",
@@ -23,18 +23,18 @@
   "command": "npx eslint src/index.ts",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 5,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": true,
-    "log_tail": "\nadded 96 packages in 3s"
+    "log_tail": "\nadded 96 packages in 5s"
   },
   "run": {
     "ran": true,
     "exit": 2,
     "seconds": 0,
     "missing": [],
-    "log_tail": "typescript-eslint does not support TS 7.0.\nPlease see https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0 to run typescript-eslint using the TS 6 API.\nSee also https://github.com/typescript-eslint/typescript-eslint/issues/10940 for tracking typescript-eslint's support for TS >=7.1\n\nOops! Something went wrong! :(\n\nESLint: 10.17.0\n\nError: typescript-eslint does not support TS 7.0.\n    at Object.<anonymous> (/tmp/tmp.ArOkjKgO3I/node_modules/typescript-eslint/dist/index.js:52:11)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:377:15)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:249:9)\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26"
+    "log_tail": "typescript-eslint does not support TS 7.0.\nPlease see https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0 to run typescript-eslint using the TS 6 API.\nSee also https://github.com/typescript-eslint/typescript-eslint/issues/10940 for tracking typescript-eslint's support for TS >=7.1\n\nOops! Something went wrong! :(\n\nESLint: 10.17.0\n\nError: typescript-eslint does not support TS 7.0.\n    at Object.<anonymous> (/tmp/tmp.8HJaFTrKfI/node_modules/typescript-eslint/dist/index.js:52:11)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at loadCJSModuleWithModuleLoad (node:internal/modules/esm/translators:377:15)\n    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:249:9)\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26"
   },
   "pass": false
 }

@@ -1,0 +1,40 @@
+{
+  "slug": "pkgroll",
+  "mode": "ts7_route",
+  "at": "2026-12-22T08:42:56Z",
+  "package": "pkgroll",
+  "tool_version": "2.29.1",
+  "peer_typescript": "^4.1 || ^5.0 || ^6.0 || ^7.0",
+  "typescript": {
+    "name": "typescript",
+    "version": "7.1.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "typescript",
+      "version": "7.1.2"
+    },
+    "nested": [],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx pkgroll",
+  "install": {
+    "exit": 0,
+    "seconds": 1,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "\nadded 60 packages in 1s"
+  },
+  "run": {
+    "ran": true,
+    "exit": 0,
+    "seconds": 1,
+    "missing": [],
+    "log_tail": "\n--- dist/index.d.ts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };"
+  },
+  "pass": true
+}

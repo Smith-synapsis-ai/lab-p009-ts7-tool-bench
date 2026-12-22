@@ -1,6 +1,305 @@
 [
  {
   "date": "2026-12-22",
+  "slug": "arethetypeswrong",
+  "to": "own-typescript",
+  "tool_version": "0.18.6",
+  "from": null,
+  "text": "Are the types wrong? (attw) 0.18.6: first tested. It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 5.6.1-rc, not yours."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "bunchee",
+  "to": "works",
+  "tool_version": "7.2.1",
+  "from": null,
+  "text": "bunchee 7.2.1: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "drizzle-orm",
+  "to": "works",
+  "tool_version": "0.45.4",
+  "from": null,
+  "text": "Drizzle ORM (types) 0.45.4: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "effect",
+  "to": "works",
+  "tool_version": "4.2.1",
+  "from": null,
+  "text": "Effect (types) 4.2.1: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "fork-ts-checker-webpack-plugin",
+  "to": "crashes",
+  "tool_version": "9.2.4",
+  "from": "crashes",
+  "text": "fork-ts-checker-webpack-plugin: the pre-release 10.0.0-alpha.1 (npm tag alpha) passed our fixture on TypeScript 7.1. The normal release 9.2.4 is unchanged (crashes).",
+  "next": "pass"
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "hey-api-openapi-ts",
+  "to": "crashes",
+  "tool_version": "0.99.0",
+  "from": null,
+  "text": "Hey API openapi-ts 0.99.0: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture. The pre-release 0.0.0-next-20260930190945 (npm tag next) passed our fixture on TypeScript 7.1.",
+  "next": "pass"
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "microbundle",
+  "to": "crashes",
+  "tool_version": "0.15.1",
+  "from": null,
+  "text": "microbundle 0.15.1: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "mikro-orm-reflection",
+  "to": "own-typescript",
+  "tool_version": "7.2.16",
+  "from": null,
+  "text": "MikroORM reflection 7.2.16: first tested. It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 6.0, not yours."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ng-packagr",
+  "to": "refuses-install",
+  "tool_version": "22.3.0",
+  "from": null,
+  "text": "ng-packagr 22.3.0: first tested. npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "nx-js",
+  "to": "refuses-install",
+  "tool_version": "24.1.1",
+  "from": null,
+  "text": "Nx (@nx/js:tsc) 24.1.1: first tested. npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "pkgroll",
+  "to": "crashes",
+  "tool_version": "2.29.1",
+  "from": null,
+  "text": "pkgroll 2.29.1: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "prettier",
+  "to": "works",
+  "tool_version": "3.10.3",
+  "from": null,
+  "text": "Prettier 3.10.3: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "protobuf-ts",
+  "to": "own-typescript",
+  "tool_version": "2.11.1",
+  "from": null,
+  "text": "protobuf-ts 2.11.1: first tested. It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 3.9.10, not yours."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "protoc-gen-es",
+  "to": "own-typescript",
+  "tool_version": "2.17.0",
+  "from": null,
+  "text": "Protobuf-ES (protoc-gen-es) 2.17.0: first tested. It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 5.4.5, not yours."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "quicktype",
+  "to": "own-typescript",
+  "tool_version": "26.0.0",
+  "from": null,
+  "text": "quicktype 26.0.0: first tested. It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 5.9.3, not yours."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "stryker-typescript-checker",
+  "to": "crashes",
+  "tool_version": "10.2.0",
+  "from": null,
+  "text": "Stryker TypeScript checker 10.2.0: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "sveltejs-package",
+  "to": "works",
+  "tool_version": "4.0.1",
+  "from": null,
+  "text": "@sveltejs/package 4.0.1: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "swc-node-register",
+  "to": "refuses-install",
+  "tool_version": "1.12.1",
+  "from": null,
+  "text": "@swc-node/register 1.12.1: first tested. npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "tanstack-react-query",
+  "to": "works",
+  "tool_version": "5.108.9",
+  "from": null,
+  "text": "TanStack Query for React (types) 5.108.9: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "trpc-server",
+  "to": "works",
+  "tool_version": "11.37.2",
+  "from": null,
+  "text": "tRPC server (types) 11.37.2: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ts-api-utils",
+  "to": "crashes",
+  "tool_version": "2.5.0",
+  "from": null,
+  "text": "ts-api-utils 2.5.0: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ts-checker-rspack-plugin",
+  "to": "works",
+  "tool_version": "2.0.1",
+  "from": null,
+  "text": "ts-checker-rspack-plugin 2.0.1: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ts-node",
+  "to": "crashes",
+  "tool_version": "10.9.2",
+  "from": "crashes",
+  "text": "ts-node: the pre-release 11.0.0-beta.1 (npm tag beta) did not pass our fixture on TypeScript 7.1. The normal release 10.9.2 is unchanged (crashes).",
+  "next": "fail"
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ts-node-dev",
+  "to": "crashes",
+  "tool_version": "2.0.0",
+  "from": null,
+  "text": "ts-node-dev 2.0.0: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ts-prune",
+  "to": "own-typescript",
+  "tool_version": "0.10.3",
+  "from": null,
+  "text": "ts-prune 0.10.3: first tested. It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 4.5, not yours."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ts-unused-exports",
+  "to": "crashes",
+  "tool_version": "11.0.1",
+  "from": null,
+  "text": "ts-unused-exports 11.0.1: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "tsc-watch",
+  "to": "works",
+  "tool_version": "7.2.1",
+  "from": null,
+  "text": "tsc-watch 7.2.1: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "type-fest",
+  "to": "works",
+  "tool_version": "6.0.3",
+  "from": null,
+  "text": "type-fest 6.0.3: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "typescript-language-server",
+  "to": "crashes",
+  "tool_version": "6.1.0",
+  "from": null,
+  "text": "typescript-language-server 6.1.0: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "typescript-transform-paths",
+  "to": "crashes",
+  "tool_version": "4.0.0",
+  "from": null,
+  "text": "typescript-transform-paths 4.0.0: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "typescript-vfs",
+  "to": "crashes",
+  "tool_version": "1.6.6",
+  "from": null,
+  "text": "@typescript/vfs 1.6.6: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "unbuild",
+  "to": "refuses-install",
+  "tool_version": "3.6.1",
+  "from": null,
+  "text": "unbuild 3.6.1: first tested. npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "vercel-ncc",
+  "to": "crashes",
+  "tool_version": "0.45.1",
+  "from": null,
+  "text": "@vercel/ncc 0.45.1: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "vite-plugin-checker",
+  "to": "works",
+  "tool_version": "1.1.0",
+  "from": null,
+  "text": "vite-plugin-checker 1.1.0: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "vitejs-plugin-vue",
+  "to": "crashes",
+  "tool_version": "6.1.2",
+  "from": null,
+  "text": "@vitejs/plugin-vue 6.1.2: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "vitest-typecheck",
+  "to": "works",
+  "tool_version": "5.1.2",
+  "from": null,
+  "text": "Vitest typecheck 5.1.2: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "zod",
+  "to": "works",
+  "tool_version": "4.6.7",
+  "from": null,
+  "text": "Zod (types) 4.6.7: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
   "slug": "ts-patch",
   "to": "crashes",
   "tool_version": "4.0.1",

@@ -1,0 +1,40 @@
+{
+  "slug": "hey-api-openapi-ts",
+  "mode": "next",
+  "at": "2026-12-22T08:42:26Z",
+  "package": "@hey-api/openapi-ts",
+  "tool_version": "0.0.0-next-20260930190945",
+  "peer_typescript": "",
+  "typescript": {
+    "name": "typescript",
+    "version": "7.1.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "typescript",
+      "version": "7.1.2"
+    },
+    "nested": [],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx openapi-ts -i openapi.yaml -o client && grep -q 'email?: string' client/types.gen.ts && grep -q 'getUser' client/sdk.gen.ts && echo fixture-ok",
+  "install": {
+    "exit": 0,
+    "seconds": 1,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "\nadded 47 packages in 1s"
+  },
+  "run": {
+    "ran": true,
+    "exit": 0,
+    "seconds": 0,
+    "missing": [],
+    "log_tail": "@hey-api/openapi-ts v0.0.0-next-20260930190945\n\n[Job 1] ~ Generating...\n[Job 1]   [1] openapi.yaml\n[Job 1] ✓ ./client · 4 files · 41ms\nfixture-ok"
+  },
+  "pass": true
+}
