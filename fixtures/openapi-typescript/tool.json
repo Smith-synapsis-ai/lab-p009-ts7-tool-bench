@@ -1,0 +1,13 @@
+{
+  "slug": "openapi-typescript",
+  "package": "openapi-typescript",
+  "name": "openapi-typescript",
+  "category": "codegen",
+  "uses_ts_api": true,
+  "command": "npx openapi-typescript openapi.yaml -o schema.d.ts && grep -q 'export interface paths' schema.d.ts && grep -q 'email?: string' schema.d.ts && echo fixture-ok",
+  "expect_files": [
+    "schema.d.ts"
+  ],
+  "expect_output": "fixture-ok",
+  "what_is_tested": "Generates a .d.ts file from a local OpenAPI 3.1 file with one path and one schema, and checks the generated types."
+}

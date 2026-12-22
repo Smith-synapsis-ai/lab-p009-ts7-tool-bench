@@ -1,0 +1,21 @@
+{
+  "slug": "next",
+  "package": "next",
+  "name": "Next.js (next build)",
+  "category": "framework",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "react",
+    "react-dom",
+    "@types/react",
+    "@types/react-dom",
+    "@types/node"
+  ],
+  "timeout_s": 600,
+  "command": "export NEXT_TELEMETRY_DISABLED=1; npx next build && test -f .next/BUILD_ID && echo build-ok && mkdir app/broken && cp broken-page.txt app/broken/page.tsx && { npx next build; test $? -ne 0; } && echo fixture-ok",
+  "expect_files": [
+    "app/broken/page.tsx"
+  ],
+  "expect_output": "Type 'string' is not assignable to type 'number'",
+  "what_is_tested": "Runs next build with type checking on for a one-page app router project, then adds a page with a type error and checks that the second build reports it."
+}

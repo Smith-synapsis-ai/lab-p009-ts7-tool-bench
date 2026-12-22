@@ -1,0 +1,14 @@
+{
+  "slug": "react-docgen-typescript",
+  "package": "react-docgen-typescript",
+  "name": "react-docgen-typescript",
+  "category": "docs",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "react",
+    "@types/react"
+  ],
+  "command": "node check.cjs",
+  "expect_output": "fixture-ok Button label:string size:",
+  "what_is_tested": "Parses one React component and checks the prop names, types and description it finds."
+}

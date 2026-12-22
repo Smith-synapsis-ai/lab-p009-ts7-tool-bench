@@ -1,0 +1,10 @@
+{
+  "slug": "type-coverage",
+  "package": "type-coverage",
+  "name": "type-coverage",
+  "category": "analysis",
+  "uses_ts_api": true,
+  "command": "npx type-coverage --detail -p tsconfig.json",
+  "expect_output": "[1-9][0-9]* / [1-9][0-9]* \\(?[0-9.]+%",
+  "what_is_tested": "Counts typed identifiers in one file that holds one any, and reports the percentage."
+}

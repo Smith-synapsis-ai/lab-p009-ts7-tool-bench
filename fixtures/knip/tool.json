@@ -1,0 +1,10 @@
+{
+  "slug": "knip",
+  "package": "knip",
+  "name": "Knip",
+  "category": "analysis",
+  "uses_ts_api": false,
+  "command": "npx knip --include exports --no-exit-code",
+  "expect_output": "unusedHelper .*src/util.ts",
+  "what_is_tested": "Finds the one unused export in a two-file project."
+}

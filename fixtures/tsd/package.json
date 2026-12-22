@@ -1,0 +1,9 @@
+{
+  "name": "fixture",
+  "private": true,
+  "version": "0.0.0",
+  "types": "index.d.ts",
+  "files": [
+    "index.d.ts"
+  ]
+}

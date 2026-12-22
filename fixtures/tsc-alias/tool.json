@@ -1,0 +1,13 @@
+{
+  "slug": "tsc-alias",
+  "package": "tsc-alias",
+  "name": "tsc-alias",
+  "category": "transform",
+  "uses_ts_api": false,
+  "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T -p tsconfig.json && grep -q '@lib/helper' dist/index.js && npx tsc-alias -p tsconfig.json && node dist/index.js",
+  "expect_files": [
+    "dist/index.js"
+  ],
+  "expect_output": "fixture-ok 42",
+  "what_is_tested": "Compiles a two-file project that uses a tsconfig paths alias, lets tsc-alias rewrite the import in the output, and runs the result with Node."
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "dependency-cruiser",
+  "package": "dependency-cruiser",
+  "name": "dependency-cruiser",
+  "category": "analysis",
+  "uses_ts_api": true,
+  "command": "npx depcruise src --config .dependency-cruiser.cjs --output-type text",
+  "expect_output": "src/index\\.ts → src/types\\.ts",
+  "what_is_tested": "Cruises a two-file TypeScript project with tsPreCompilationDeps on and checks that it sees a type-only import."
+}

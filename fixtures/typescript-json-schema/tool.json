@@ -1,0 +1,14 @@
+{
+  "slug": "typescript-json-schema",
+  "package": "typescript-json-schema",
+  "name": "typescript-json-schema",
+  "category": "codegen",
+  "uses_ts_api": true,
+  "command": "npx typescript-json-schema tsconfig.json User --required --out schema.json && node check.mjs",
+  "expect_files": [
+    "schema.json"
+  ],
+  "expect_output": "fixture-ok",
+  "what_is_tested": "Generates a JSON Schema from one interface (number, optional string, union of literals) and checks the schema.",
+  "notes": "typescript-json-schema lists its own typescript dependency, so npm installs a second, older TypeScript for it."
+}

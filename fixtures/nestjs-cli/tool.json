@@ -1,0 +1,21 @@
+{
+  "slug": "nestjs-cli",
+  "package": "@nestjs/cli",
+  "name": "NestJS CLI (nest build)",
+  "category": "framework",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "@nestjs/common",
+    "@nestjs/core",
+    "reflect-metadata",
+    "rxjs",
+    "@types/node"
+  ],
+  "command": "npx nest build && grep -q 'design:paramtypes' dist/app.controller.js && echo fixture-ok",
+  "expect_files": [
+    "dist/main.js",
+    "dist/app.controller.js"
+  ],
+  "expect_output": "fixture-ok",
+  "what_is_tested": "Builds a tiny NestJS app (one module, one controller, one service) with nest build and its default tsc builder, and checks that decorator metadata is in the output."
+}

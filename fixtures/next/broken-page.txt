@@ -1,0 +1,5 @@
+const answer: number = 'not a number';
+
+export default function Page() {
+  return <h1>broken {answer}</h1>;
+}

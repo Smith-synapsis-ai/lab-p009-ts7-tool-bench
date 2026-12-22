@@ -1,0 +1,13 @@
+{
+  "slug": "ts-json-schema-generator",
+  "package": "ts-json-schema-generator",
+  "name": "ts-json-schema-generator",
+  "category": "codegen",
+  "uses_ts_api": true,
+  "command": "npx ts-json-schema-generator --path src/types.ts --tsconfig tsconfig.json --type User -o schema.json && node check.mjs",
+  "expect_files": [
+    "schema.json"
+  ],
+  "expect_output": "fixture-ok",
+  "what_is_tested": "Generates a JSON Schema from one interface (number, optional string, union of literals) and checks the schema."
+}

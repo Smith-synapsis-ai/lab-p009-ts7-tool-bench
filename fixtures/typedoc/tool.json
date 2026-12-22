@@ -1,0 +1,14 @@
+{
+  "slug": "typedoc",
+  "package": "typedoc",
+  "name": "TypeDoc",
+  "category": "docs",
+  "uses_ts_api": true,
+  "command": "npx typedoc --entryPoints src/index.ts --out docs && grep -q 'Adds two numbers' docs/functions/add.html && echo fixture-ok",
+  "expect_files": [
+    "docs/index.html",
+    "docs/functions/add.html"
+  ],
+  "expect_output": "fixture-ok",
+  "what_is_tested": "Generates HTML docs for one file with a function and an interface, and checks that the function's page holds its doc comment."
+}

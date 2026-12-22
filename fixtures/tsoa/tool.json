@@ -1,0 +1,15 @@
+{
+  "slug": "tsoa",
+  "package": "tsoa",
+  "name": "tsoa",
+  "category": "codegen",
+  "uses_ts_api": true,
+  "command": "npx tsoa spec-and-routes && node check.mjs",
+  "expect_files": [
+    "build/swagger.json",
+    "build/routes.ts"
+  ],
+  "expect_output": "fixture-ok",
+  "what_is_tested": "Generates the OpenAPI spec and the route file from one controller, and checks the path and the schema in the spec.",
+  "notes": "The tsoa command-line package lists its own typescript dependency, so npm installs a second, older TypeScript for it."
+}

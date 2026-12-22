@@ -1,0 +1,19 @@
+{
+  "slug": "angular-compiler-cli",
+  "package": "@angular/compiler-cli",
+  "name": "Angular compiler CLI (ngc)",
+  "category": "framework",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "@angular/compiler",
+    "@angular/core",
+    "rxjs",
+    "tslib"
+  ],
+  "command": "npx ngc -p tsconfig.json && grep -q 'defineComponent' dist/app.component.js && echo fixture-ok",
+  "expect_files": [
+    "dist/app.component.js"
+  ],
+  "expect_output": "fixture-ok",
+  "what_is_tested": "Compiles one standalone Angular component with ngc (strict templates on) and checks that the output holds the compiled component definition."
+}
