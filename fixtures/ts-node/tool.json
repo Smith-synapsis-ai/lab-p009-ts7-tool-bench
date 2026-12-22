@@ -1,0 +1,11 @@
+{
+  "slug": "ts-node",
+  "package": "ts-node",
+  "name": "ts-node",
+  "category": "runner",
+  "uses_ts_api": true,
+  "extra_deps": ["@types/node"],
+  "command": "npx ts-node src/index.ts",
+  "expect_output": "fixture-ok 42",
+  "what_is_tested": "Type-checks and runs one TypeScript file with ts-node (default mode, type checking on)."
+}
