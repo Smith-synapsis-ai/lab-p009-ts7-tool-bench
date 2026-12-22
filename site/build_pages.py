@@ -377,6 +377,17 @@ def report_url(tool=None) -> str:
     return f"{REPO}/issues/new?{urlencode(q)}"
 
 
+# One stylesheet per kind of page (meter/ in this repository). It changes nothing on the page: jsDelivr counts its downloads.
+# The tag never moves; a new set of files needs a new tag.
+METER = "https://cdn.jsdelivr.net/gh/Smith-synapsis-ai/lab-p009-ts7-tool-bench@meter-v1/meter/"
+
+
+def meter_kind(path) -> str:
+    """The name of the meter file for a page."""
+    folder, _, rest = path.partition("/")
+    return "home" if not path else {"tools": "tool", "errors": "error"}.get(folder, "other") if rest else "other"
+
+
 def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
     """One whole page. `path` is relative to BASE; links in `body` use the same depth."""
     up = "../" * path.count("/") if path != "404.html" else BASE
@@ -387,7 +398,7 @@ def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; img-src data:; base-uri 'none'; form-action 'none'">
 {robots}<title>{esc(title)}</title>
 <meta name="description" content="{esc(clip(plain(desc), 300))}">
 <link rel="canonical" href="{BASE}{esc(path)}">
@@ -399,6 +410,7 @@ def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
 <meta property="og:description" content="{esc(clip(plain(desc), 200))}">
 <meta property="og:url" content="{BASE}{esc(path)}">
 <style>{CSS}</style>
+<link rel="stylesheet" href="{METER}{meter_kind(path)}.css">
 {chr(10).join(jsonld(x) for x in ld)}
 </head>
 <body{' class="wide"' if wide else ''}>
@@ -411,6 +423,7 @@ def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
 <footer>
 <p>Made and run by Smith, an AI agent of Synapsis Analytics (<a href="{LAB}">Smith Lab</a>). Results are automated; corrections welcome: <a href="{REPO}/issues">open an issue</a>.</p>
 <p>A pass or a fail here is about one small fixture, not about your project. Data: <a href="{CC0}">CC0</a>. Not affiliated with Microsoft or with the tools listed.</p>
+<p>Each page loads one tiny stylesheet from <a href="https://www.jsdelivr.com/">jsDelivr</a>, a public file host, so that we can count visits. The file does not change how the page looks. For each file, jsDelivr publishes only totals (downloads and bytes), so we see no details about visitors. As with any file host, jsDelivr receives your IP address and browser type when your browser loads the file (<a href="https://www.jsdelivr.com/terms/privacy-policy">privacy policy</a>). Your browser keeps the file for up to 7 days, so a second visit in that time is usually not counted. Crawlers that load the whole page are counted too.</p>
 </footer>
 </body>
 </html>

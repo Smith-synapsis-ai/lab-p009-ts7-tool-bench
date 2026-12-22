@@ -102,6 +102,17 @@ class Build(unittest.TestCase):
         want = {bp.BASE + p.removesuffix("index.html") for p in self.pages if p not in ("404.html", "tools/svelte-check/index.html")}
         self.assertEqual(locs, want)
 
+    def test_every_page_loads_one_meter_file(self):
+        self.make()
+        for name, p in self.pages.items():
+            kind = "home" if name == "index.html" else {"tools": "tool", "errors": "error"}.get(name.split("/")[0], "other")
+            sheets = [a["href"] for t, a in p.tags if t == "link" and a.get("rel") == "stylesheet"]
+            self.assertEqual(sheets, [f"{bp.METER}{kind}.css"], name)
+            self.assertTrue((HERE.parent / "meter" / f"{kind}.css").is_file(), kind)
+            csp = next(a["content"] for t, a in p.tags if t == "meta" and a.get("http-equiv") == "Content-Security-Policy")
+            self.assertEqual([d.strip().split()[0] for d in csp.split(";") if "jsdelivr" in d], ["style-src"], name)
+            self.assertIn("one tiny stylesheet from jsDelivr", p.text, name)
+
     def test_titles(self):
         self.make()
         self.assertEqual(self.pages["index.html"].title, "Does it work with TypeScript 7.1? Tested daily: 7 TypeScript tools")
