@@ -1,0 +1,43 @@
+{
+  "slug": "typia",
+  "mode": "alias",
+  "at": "2026-12-22T07:44:18Z",
+  "package": "typia",
+  "tool_version": "15.7.0",
+  "peer_typescript": "",
+  "typescript": {
+    "name": "@typescript/typescript6",
+    "version": "6.0.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "@typescript/typescript6",
+      "version": "6.0.2"
+    },
+    "nested": [],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx ttsc && node dist/index.js",
+  "install": {
+    "exit": 0,
+    "seconds": 5,
+    "eresolve": false,
+    "peer_warning": true,
+    "legacy_peer_deps": false,
+    "log_tail": "npm warn ERESOLVE overriding peer dependency\nnpm warn While resolving: fixture@0.0.0\nnpm warn Found: typescript@7.1.2\nnpm warn node_modules/typescript\nnpm warn   typescript@\"npm:@typescript/typescript6\" from the root project\nnpm warn   1 more (ttsc)\nnpm warn\nnpm warn Could not resolve dependency:\nnpm warn peer typescript@\">=7.1.0\" from ttsc@0.41.2\nnpm warn node_modules/ttsc\nnpm warn   ttsc@\"*\" from the root project\n\nadded 18 packages in 5s"
+  },
+  "run": {
+    "ran": true,
+    "exit": 2,
+    "seconds": 1,
+    "missing": [
+      "dist/index.js",
+      "output:/fixture-ok true false/"
+    ],
+    "log_tail": "ttsc: native TypeScript 7 or newer is required.\nInstall the native TypeScript compiler in the consuming project:\n  npm i -D typescript\nFor legacy tooling, declare an npm:typescript@^7 alias in package.json."
+  },
+  "pass": false
+}

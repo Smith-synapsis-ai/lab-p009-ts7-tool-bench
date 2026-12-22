@@ -1,0 +1,53 @@
+{
+  "slug": "tsd",
+  "mode": "alias",
+  "at": "2026-12-22T07:39:26Z",
+  "package": "tsd",
+  "tool_version": "0.33.0",
+  "peer_typescript": "",
+  "typescript": {
+    "name": "@typescript/typescript6",
+    "version": "6.0.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "@typescript/typescript6",
+      "version": "6.0.2"
+    },
+    "nested": [],
+    "bundled": [
+      {
+        "file": "@tsd/typescript/typescript/lib/_tsc.js",
+        "version": "5.9"
+      },
+      {
+        "file": "@tsd/typescript/typescript/lib/typescript.js",
+        "version": "5.9"
+      },
+      {
+        "file": "@tsd/typescript/typescript/lib/typescriptServices.js",
+        "version": "4.9"
+      }
+    ]
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx tsd && echo fixture-ok",
+  "install": {
+    "exit": 0,
+    "seconds": 1,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "\nadded 120 packages in 1s"
+  },
+  "run": {
+    "ran": true,
+    "exit": 0,
+    "seconds": 2,
+    "missing": [],
+    "log_tail": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx tsd --files wrong.test-d.ts\n\n  wrong.test-d.ts:4:19\n  ✖  4:19  Argument of type number is not assignable to parameter of type string.  \n\n  1 error\n\n--- exit 1"
+  },
+  "pass": true
+}

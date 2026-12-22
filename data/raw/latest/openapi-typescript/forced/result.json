@@ -1,0 +1,43 @@
+{
+  "slug": "openapi-typescript",
+  "mode": "forced",
+  "at": "2026-12-22T07:38:52Z",
+  "package": "openapi-typescript",
+  "tool_version": "7.13.0",
+  "peer_typescript": "^5.x",
+  "typescript": {
+    "name": "typescript",
+    "version": "7.1.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "typescript",
+      "version": "7.1.2"
+    },
+    "nested": [],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx openapi-typescript openapi.yaml -o schema.d.ts && grep -q 'export interface paths' schema.d.ts && grep -q 'email?: string' schema.d.ts && echo fixture-ok",
+  "install": {
+    "exit": 0,
+    "seconds": 1,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": true,
+    "log_tail": "\nadded 34 packages in 2s"
+  },
+  "run": {
+    "ran": true,
+    "exit": 1,
+    "seconds": 1,
+    "missing": [
+      "schema.d.ts",
+      "output:/fixture-ok/"
+    ],
+    "log_tail": "file:///tmp/tmp.X8jBclVkUQ/node_modules/openapi-typescript/dist/lib/ts.mjs:11\nconst BOOLEAN = ts.factory.createKeywordTypeNode(ts.SyntaxKind.BooleanKeyword);\n                           ^\n\nTypeError: Cannot read properties of undefined (reading 'createKeywordTypeNode')\n    at file:///tmp/tmp.X8jBclVkUQ/node_modules/openapi-typescript/dist/lib/ts.mjs:11:28\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1"
+  },
+  "pass": false
+}

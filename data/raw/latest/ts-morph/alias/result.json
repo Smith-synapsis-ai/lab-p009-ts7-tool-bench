@@ -1,0 +1,45 @@
+{
+  "slug": "ts-morph",
+  "mode": "alias",
+  "at": "2026-12-22T07:39:11Z",
+  "package": "ts-morph",
+  "tool_version": "29.0.1",
+  "peer_typescript": "",
+  "typescript": {
+    "name": "@typescript/typescript6",
+    "version": "6.0.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "@typescript/typescript6",
+      "version": "6.0.2"
+    },
+    "nested": [],
+    "bundled": [
+      {
+        "file": "@ts-morph/common/dist/typescript.js",
+        "version": "6.0"
+      }
+    ]
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "node check.mjs",
+  "install": {
+    "exit": 0,
+    "seconds": 1,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "\nadded 13 packages in 848ms"
+  },
+  "run": {
+    "ran": true,
+    "exit": 0,
+    "seconds": 1,
+    "missing": [],
+    "log_tail": "ts-morph bundled TypeScript 6.0.3\nfixture-ok type=number[]"
+  },
+  "pass": true
+}

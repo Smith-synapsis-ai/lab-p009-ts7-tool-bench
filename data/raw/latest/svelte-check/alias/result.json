@@ -1,0 +1,40 @@
+{
+  "slug": "svelte-check",
+  "mode": "alias",
+  "at": "2026-12-22T07:39:02Z",
+  "package": "svelte-check",
+  "tool_version": "4.8.2",
+  "peer_typescript": "^5.0.0 || ^6.0.0 || ^7.1.0",
+  "typescript": {
+    "name": "@typescript/typescript6",
+    "version": "6.0.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "@typescript/typescript6",
+      "version": "6.0.2"
+    },
+    "nested": [],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx svelte-check --tsconfig ./tsconfig.json",
+  "install": {
+    "exit": 0,
+    "seconds": 2,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "\nadded 28 packages in 1s"
+  },
+  "run": {
+    "ran": true,
+    "exit": 0,
+    "seconds": 2,
+    "missing": [],
+    "log_tail": "Loading svelte-check in workspace: /tmp/tmp.pxNuYCSJIE\nGetting Svelte diagnostics...\n\n\u001b[32msvelte-check found 0 errors and 0 warnings\n\u001b[39m\n--- second step, a deliberate mistake that must be reported: npx svelte-check --tsconfig ./tsconfig.bad.json\nLoading svelte-check in workspace: /tmp/tmp.pxNuYCSJIE\nGetting Svelte diagnostics...\n\n/tmp/tmp.pxNuYCSJIE/\u001b[32msrc/Bad.svelte\u001b[39m:3:9\n\u001b[31mError\u001b[39m: Type 'number' is not assignable to type 'string'. (ts)\n\u001b[36m  let { value }: { value: number } = $props();\n  const \u001b[35mdoubled\u001b[36m: string = $derived(value * 2);\n</script>\u001b[39m\n\n====================================\n\u001b[31msvelte-check found 1 error and 0 warnings in 1 file\n\u001b[39m--- exit 1"
+  },
+  "pass": true
+}

@@ -1,0 +1,274 @@
+[
+ {
+  "date": "2026-12-22",
+  "slug": "angular-compiler-cli",
+  "to": "refuses-install",
+  "tool_version": "22.3.4",
+  "from": null,
+  "text": "Angular compiler CLI (ngc) 22.3.4: first tested. npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "api-extractor",
+  "to": "own-typescript",
+  "tool_version": "7.61.2",
+  "from": null,
+  "text": "@microsoft/api-extractor 7.61.2: first tested. It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 6.0.3, not yours."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "astro-check",
+  "to": "refuses-install",
+  "tool_version": "0.9.12",
+  "from": null,
+  "text": "@astrojs/check 0.9.12: first tested. npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "dependency-cruiser",
+  "to": "works",
+  "tool_version": "18.9.1",
+  "from": null,
+  "text": "dependency-cruiser 18.9.1: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "dts-bundle-generator",
+  "to": "own-typescript",
+  "tool_version": "10.0.0",
+  "from": null,
+  "text": "dts-bundle-generator 10.0.0: first tested. It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 6.0.3, not yours."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "fork-ts-checker-webpack-plugin",
+  "to": "crashes",
+  "tool_version": "9.2.4",
+  "from": null,
+  "text": "fork-ts-checker-webpack-plugin 9.2.4: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "knip",
+  "to": "works",
+  "tool_version": "6.57.0",
+  "from": null,
+  "text": "Knip 6.57.0: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "madge",
+  "to": "refuses-install",
+  "tool_version": "8.0.0",
+  "from": null,
+  "text": "Madge 8.0.0: first tested. npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "nestjs-cli",
+  "to": "crashes",
+  "tool_version": "12.0.15",
+  "from": null,
+  "text": "NestJS CLI (nest build) 12.0.15: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "next",
+  "to": "works",
+  "tool_version": "16.5.3",
+  "from": null,
+  "text": "Next.js (next build) 16.5.3: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "openapi-typescript",
+  "to": "refuses-install",
+  "tool_version": "7.13.0",
+  "from": null,
+  "text": "openapi-typescript 7.13.0: first tested. npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "react-docgen-typescript",
+  "to": "crashes",
+  "tool_version": "2.4.0",
+  "from": null,
+  "text": "react-docgen-typescript 2.4.0: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "rollup-plugin-dts",
+  "to": "crashes",
+  "tool_version": "6.5.1",
+  "from": null,
+  "text": "rollup-plugin-dts 6.5.1: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "rollup-plugin-typescript",
+  "to": "crashes",
+  "tool_version": "12.4.0",
+  "from": null,
+  "text": "@rollup/plugin-typescript 12.4.0: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "rollup-plugin-typescript2",
+  "to": "crashes",
+  "tool_version": "0.37.0",
+  "from": null,
+  "text": "rollup-plugin-typescript2 0.37.0: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "svelte-check",
+  "to": "crashes",
+  "tool_version": "4.8.2",
+  "from": null,
+  "text": "svelte-check 4.8.2: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ts-jest",
+  "to": "refuses-install",
+  "tool_version": "29.4.15",
+  "from": null,
+  "text": "ts-jest 29.4.15: first tested. npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ts-json-schema-generator",
+  "to": "works",
+  "tool_version": "3.0.0",
+  "from": null,
+  "text": "ts-json-schema-generator 3.0.0: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ts-loader",
+  "to": "works",
+  "tool_version": "10.0.0",
+  "from": null,
+  "text": "ts-loader 10.0.0: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ts-morph",
+  "to": "own-typescript",
+  "tool_version": "29.0.1",
+  "from": null,
+  "text": "ts-morph 29.0.1: first tested. It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 6.0, not yours."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "ts-node",
+  "to": "crashes",
+  "tool_version": "10.9.2",
+  "from": null,
+  "text": "ts-node 10.9.2: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "tsc-alias",
+  "to": "works",
+  "tool_version": "1.9.12",
+  "from": null,
+  "text": "tsc-alias 1.9.12: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "tsd",
+  "to": "own-typescript",
+  "tool_version": "0.33.0",
+  "from": null,
+  "text": "tsd 0.33.0: first tested. It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 5.9, not yours."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "tsdown",
+  "to": "works",
+  "tool_version": "0.23.11",
+  "from": null,
+  "text": "tsdown 0.23.11: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "tsoa",
+  "to": "own-typescript",
+  "tool_version": "7.0.0-rc.0",
+  "from": null,
+  "text": "tsoa 7.0.0-rc.0: first tested. It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 6.0.3, not yours."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "tsup",
+  "to": "crashes",
+  "tool_version": "9.0.0",
+  "from": null,
+  "text": "tsup 9.0.0: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "tsx",
+  "to": "works",
+  "tool_version": "4.23.16",
+  "from": null,
+  "text": "tsx 4.23.16: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "type-coverage",
+  "to": "works",
+  "tool_version": "2.31.3",
+  "from": null,
+  "text": "type-coverage 2.31.3: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "typedoc",
+  "to": "refuses-install",
+  "tool_version": "0.28.20",
+  "from": null,
+  "text": "TypeDoc 0.28.20: first tested. npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "typescript-eslint",
+  "to": "refuses-install",
+  "tool_version": "8.77.0",
+  "from": null,
+  "text": "typescript-eslint 8.77.0: first tested. npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "typescript-json-schema",
+  "to": "own-typescript",
+  "tool_version": "0.68.0",
+  "from": null,
+  "text": "typescript-json-schema 0.68.0: first tested. It passed our fixture in a TypeScript 7.1 project, but it uses its own copy of TypeScript 5.9.3, not yours."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "typia",
+  "to": "works",
+  "tool_version": "15.7.0",
+  "from": null,
+  "text": "typia 15.7.0: first tested. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "vite-plugin-dts",
+  "to": "crashes",
+  "tool_version": "5.1.2",
+  "from": null,
+  "text": "vite-plugin-dts 5.1.2: first tested. npm installs it next to TypeScript 7.1 with only a warning, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
+  "slug": "vue-tsc",
+  "to": "crashes",
+  "tool_version": "3.4.4",
+  "from": null,
+  "text": "vue-tsc 3.4.4: first tested. npm installs it next to TypeScript 7.1 with only a warning, then it fails our fixture."
+ }
+]

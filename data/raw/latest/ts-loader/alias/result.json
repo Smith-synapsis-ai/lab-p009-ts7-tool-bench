@@ -1,0 +1,40 @@
+{
+  "slug": "ts-loader",
+  "mode": "alias",
+  "at": "2026-12-22T07:39:14Z",
+  "package": "ts-loader",
+  "tool_version": "10.0.0",
+  "peer_typescript": ">=7.1.2 || >=7.2.0-0",
+  "typescript": {
+    "name": "@typescript/typescript6",
+    "version": "6.0.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "@typescript/typescript6",
+      "version": "6.0.2"
+    },
+    "nested": [],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx webpack && grep -q fixture-ok dist/main.js",
+  "install": {
+    "exit": 0,
+    "seconds": 2,
+    "eresolve": false,
+    "peer_warning": true,
+    "legacy_peer_deps": false,
+    "log_tail": "npm warn ERESOLVE overriding peer dependency\nnpm warn While resolving: fixture@0.0.0\nnpm warn Found: typescript@7.1.2\nnpm warn node_modules/typescript\nnpm warn   typescript@\"npm:@typescript/typescript6\" from the root project\nnpm warn   1 more (ts-loader)\nnpm warn\nnpm warn Could not resolve dependency:\nnpm warn peer typescript@\">=7.1.2 || >=7.2.0-0\" from ts-loader@10.0.0\nnpm warn node_modules/ts-loader\nnpm warn   ts-loader@\"10.0.0\" from the root project\n\nadded 81 packages in 2s"
+  },
+  "run": {
+    "ran": true,
+    "exit": 1,
+    "seconds": 1,
+    "missing": [],
+    "log_tail": "assets by status 1.65 KiB \u001b[1m\u001b[32m[cached]\u001b[39m\u001b[22m 1 asset\n\u001b[1m./src/index.ts\u001b[39m\u001b[22m 39 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m \u001b[1m\u001b[31m[1 error]\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m[ERR_WEBPACK_MODULE_BUILD] in \u001b[1m./src/index.ts\u001b[39m\u001b[22m\n\u001b[1mModule build \u001b[1m\u001b[31mfailed\u001b[39m\u001b[22m\u001b[1m (from ./node_modules/ts-loader/index.js):\n\u001b[1m\u001b[31mError\u001b[39m\u001b[22m\u001b[1m: ts-loader needs TypeScript 7.1 or later; \"typescript\" is version 6.0.2. For earlier versions of TypeScript, use ts-loader 9.\nCould not load the TypeScript API from \"typescript/sync\": Cannot find module 'typescript/sync'\nRequire stack:\n- /tmp/tmp.eKGV1NGgZ2/node_modules/ts-loader/dist/typeScriptApiModule.js\n- /tmp/tmp.eKGV1NGgZ2/node_modules/ts-loader/dist/typeScriptApi.js\n- /tmp/tmp.eKGV1NGgZ2/node_modules/ts-loader/dist/index.js\n- /tmp/tmp.eKGV1NGgZ2/node_modules/ts-loader/index.js\n- /tmp/tmp.eKGV1NGgZ2/node_modules/webpack/lib/loaders/loadLoader.js\n- /tmp/tmp.eKGV1NGgZ2/node_modules/webpack/lib/loaders/LoaderRunner.js\n- /tmp/tmp.eKGV1NGgZ2/node_modules/webpack/lib/module/NormalModule.js\n- /tmp/tmp.eKGV1NGgZ2/node_modules/webpack/lib/javascript/JavascriptModulesPlugin.js\n- /tmp/tmp.eKGV1NGgZ2/node_modules/webpack/lib/template/ChunkTemplate.js\n- /tmp/tmp.eKGV1NGgZ2/node_modules/webpack/lib/Compilation.js\n- /tmp/tmp.eKGV1NGgZ2/node_modules/webpack/lib/Compiler.js\n- /tmp/tmp.eKGV1NGgZ2/node_modules/webpack/lib/webpack.js\n- /tmp/tmp.eKGV1NGgZ2/node_modules/webpack/lib/index.js\n    at loadTypeScriptApiModule (/tmp/tmp.eKGV1NGgZ2/node_modules/ts-loader/dist/typeScriptApiModule.js:36:15)\n    at createProcessState (/tmp/tmp.eKGV1NGgZ2/node_modules/ts-loader/dist/typeScriptApi.js:93:83)\n    at createTypeScriptInstance (/tmp/tmp.eKGV1NGgZ2/node_modules/ts-loader/dist/typeScriptApi.js:79:12)\n    at getTypeScriptInstance (/tmp/tmp.eKGV1NGgZ2/node_modules/ts-loader/dist/index.js:130:57)\n    at successLoader (/tmp/tmp.eKGV1NGgZ2/node_modules/ts-loader/dist/index.js:59:26)\n    at Object.loader (/tmp/tmp.eKGV1NGgZ2/node_modules/ts-loader/dist/index.js:50:37)\u001b[39m\u001b[22m\n\nwebpack 5.114.2 compiled with \u001b[1m\u001b[31m1 error\u001b[39m\u001b[22m in 343 ms"
+  },
+  "pass": false
+}

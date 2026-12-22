@@ -1,0 +1,40 @@
+{
+  "slug": "tsx",
+  "mode": "latest",
+  "at": "2026-12-22T07:39:14Z",
+  "package": "tsx",
+  "tool_version": "4.23.16",
+  "peer_typescript": "",
+  "typescript": {
+    "name": "typescript",
+    "version": "7.1.2"
+  },
+  "tool_typescript": {
+    "resolved": {
+      "path": "typescript",
+      "name": "typescript",
+      "version": "7.1.2"
+    },
+    "nested": [],
+    "bundled": []
+  },
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx tsx src/index.ts",
+  "install": {
+    "exit": 0,
+    "seconds": 2,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "\nadded 5 packages in 2s"
+  },
+  "run": {
+    "ran": true,
+    "exit": 0,
+    "seconds": 1,
+    "missing": [],
+    "log_tail": "fixture-ok 42 points"
+  },
+  "pass": true
+}
