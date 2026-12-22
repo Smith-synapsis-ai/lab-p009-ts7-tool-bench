@@ -1,0 +1,25 @@
+{
+  "slug": "typia",
+  "package": "typia",
+  "name": "typia",
+  "category": "transform",
+  "uses_ts_api": false,
+  "extra_deps": [
+    "ttsc",
+    "@types/node"
+  ],
+  "timeout_s": 900,
+  "command": "npx ttsc && node dist/index.js",
+  "expect_files": [
+    "dist/index.js"
+  ],
+  "expect_output": "fixture-ok true false",
+  "what_is_tested": "Compiles a typia validator with ttsc (the documented toolchain) and runs it on one valid and one invalid object.",
+  "ts7_route": {
+    "extra_deps": [
+      "ttsc"
+    ],
+    "note": "Since version 13, typia is built for TypeScript 7 and compiles through ttsc, which needs typescript 7.1 or later. This is the route our fixture tests. Upstream keeps typia 12 with ts-patch for TypeScript 6."
+  },
+  "notes": "The TypeScript 6 alias cannot work with this release: ttsc asks for TypeScript 7.1 or later. ttsc compiles a Go plugin on first use, so the run takes about 4 minutes."
+}

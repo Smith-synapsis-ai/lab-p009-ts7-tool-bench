@@ -9,5 +9,6 @@
     "schema.json"
   ],
   "expect_output": "fixture-ok",
-  "what_is_tested": "Generates a JSON Schema from one interface (number, optional string, union of literals) and checks the schema."
+  "what_is_tested": "Generates a JSON Schema from one interface (number, optional string, union of literals) and checks the schema.",
+  "notes": "Version 3 depends on typescript ^7.1.2 and brings its own copy when the project uses another version. Upstream keeps version 2 for TypeScript 5.9 and 6."
 }
