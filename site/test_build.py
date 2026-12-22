@@ -236,6 +236,7 @@ class Build(unittest.TestCase):
         text = lambda slug: self.pages[f"tools/{slug}/index.html"].text
         self.assertIn("Or keep TypeScript 7.1 and add @typescript/typescript6.", text("ts-node"))
         self.assertIn("A note.", text("ts-node"))
+        self.assertIn("under other import paths. Falls back to it.", text("ts-node"))
         self.assertIn("Related package: ts-jest 1, the replacement (we test it too)", text("ts-node"))
         self.assertIn("did not help in our test", text("vue-tsc"))
         self.assertIn("suggested route for TypeScript 7 (not tested by us)", text("ts-loader"))

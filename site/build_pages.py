@@ -431,6 +431,8 @@ def fix_section(t: Tool, level="h2") -> str:
                    + prose(f"With this alias, {t.id} passed our fixture" + (f" (TypeScript {c['typescript']})" if c.get("typescript") else "") + ":") + "</p>" + pre(t.alias_cmd, True))
         if t.alias_forced:
             out.append("<p>npm refuses the alias as well, because the peer range leaves out TypeScript 6. That is why the command has <code>--legacy-peer-deps</code>.</p>")
+        elif c.get("peer_warning"):
+            out.append("<p>npm printed a peer dependency warning in this check, but it did the install. If it refuses in your project, add <code>--legacy-peer-deps</code>.</p>")
         out.append(f"<p>The alias package names its command <code>tsc6</code>. If you also want TypeScript 7 for <code>tsc</code>, <a href=\"{MS70}\">Microsoft suggests</a> adding "
                    "<code>npm i -D @typescript/native@npm:typescript</code>. We did not test that pair.</p>")
     elif t.ts6 == "pass":
@@ -465,6 +467,8 @@ def route_section(t: Tool) -> str:
 def why(t: Tool) -> str:
     base = (f"TypeScript 7 is a rewrite in Go. Its npm package no longer has the JavaScript compiler API that TypeScript 6 had, and 7.1 added a "
             f'<a href="{MS71}">new, different API</a> under other import paths. ')
+    if t.route_result == "pass" and t.route.get("note"):       # the project told us what is missing
+        return f"<p>{base}{prose(t.route['note'])}</p>"
     if t.uses_api is True and not t.silent:
         return f"<p>{base}{esc(t.name)} is built on the old package, and what it needs from it is no longer there.</p>"
     return f"<p>{base}Tools that expect the old API or the old files fail. We have not traced the exact cause in {esc(t.name)}.</p>"
@@ -474,7 +478,7 @@ def upstream_section(t: Tool) -> str:
     u, out = t.up, []
     issue = u.get("issue") or {}
     if issue.get("url"):
-        facts = [str(issue.get("state") or "")] + [some(issue[k], n) for k, n in (("reactions", "reaction"), ("comments", "comment")) if isinstance(issue.get(k), int)]
+        facts = [str(issue.get("state") or "")] + [some(issue[k], n) for k, n in (("reactions", "reaction"), ("comments", "comment")) if isinstance(issue.get(k), int) and issue[k]]
         if issue.get("updated"):
             facts.append("last updated " + day(issue["updated"]))
         out.append(f"<p>{link(issue['url'], issue.get('title') or issue['url'])} <span class=\"soft\">({esc(', '.join(x for x in facts if x))})</span></p>")
@@ -483,9 +487,9 @@ def upstream_section(t: Tool) -> str:
         out.append('<ul class="links">' + "".join(f"<li>{link(o['url'], o.get('title') or o['url'])}{' (' + esc(o['state']) + ')' if o.get('state') else ''}</li>" for o in others) + "</ul>")
     guide = u.get("official_guidance") or {}
     if guide.get("summary"):
-        out.append(f"<p>Official guidance: {prose(guide['summary'])} " + (link(guide["url"], "Source") if guide.get("url") else "") + "</p>")
+        out.append(f"<p>Guidance: {prose(guide['summary'])} " + (link(guide["url"], "Source") if guide.get("url") else "") + "</p>")
     rel = u.get("related_package") or {}
-    if rel.get("package"):
+    if rel.get("package") and not (t.route_result and rel["package"] in t.route_deps):      # those are shown above, with our result
         ours = next((x for x in t.site.tools if x.package == rel["package"]), None)
         name = f'<a href="../{ours.slug}/">{esc(rel["package"])}</a>' if ours else f"<code>{esc(rel['package'])}</code>"
         tested = "we test it too" if ours else "not tested by us"
