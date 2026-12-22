@@ -32,6 +32,7 @@ MS70 = "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#run
 MS71 = "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/"
 ALIAS = "typescript@npm:@typescript/typescript6"
 ALIAS_CMD = "npm i -D " + ALIAS
+TS6_CMD = "npm i -D typescript@6"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 FEED_MAX = 80
 
@@ -39,7 +40,7 @@ FEED_MAX = 80
 VERDICTS = {
     "works": ("good", "✓", "Passed", "npm installed it next to TypeScript {ts} and it passed our fixture."),
     "own-typescript": ("good", "✓", "Passed, own TypeScript", "It passed our fixture because it runs its own copy of an older TypeScript."),
-    "works-forced": ("warn", "!", "Passed when forced", "npm refused the install, but the tool passed our fixture with --legacy-peer-deps."),
+    "works-forced": ("warn", "!", "Passed when forced", "npm refused the install, but the tool passed our fixture with `--legacy-peer-deps`."),
     "crashes": ("bad", "✗", "Installs, then fails", "npm installed it, and then it failed our fixture."),
     "refuses-install": ("bad", "✗", "Install refused", "npm refused the install, and the tool failed our fixture when we forced it."),
     "unclear": ("none", "?", "Not settled", "Our fixture passed neither on TypeScript {ts} nor on TypeScript 6, so it proves nothing."),
@@ -145,7 +146,9 @@ class Tool:
         self.error_slug = slugify(d.get("error_slug")) if failed and self.error else ""
         self.checks = d.get("checks") or {}
         fix = d.get("fix") or {}
-        self.alias, self.forced = fix.get("alias"), fix.get("forced")
+        self.alias, self.forced, self.ts6 = fix.get("alias"), fix.get("forced"), fix.get("ts6")
+        self.alias_forced = bool((self.checks.get("alias") or {}).get("legacy_peer_deps"))      # npm refused the alias too
+        self.alias_cmd = ALIAS_CMD + (" --legacy-peer-deps" if self.alias_forced else "")
         self.what = d.get("what_is_tested") or fx.get("what_is_tested") or ""
         self.command = d.get("command") or fx.get("command") or ""
         self.peer = d.get("peer_typescript") or ""
@@ -168,7 +171,8 @@ class Tool:
     def headline(self) -> str:
         """The one error line people will paste: the tool's own, not npm's."""
         lines = [x.strip() for x in self.error.splitlines() if x.strip()]
-        return ([x for x in lines if not x.lower().startswith("npm err")] or lines or [""])[0]
+        line = ([x for x in lines if not x.lower().startswith("npm err")] or lines or [""])[0]
+        return re.sub(r"^(\[(!|ERROR|error)\]\s*)+", "", line) or line      # log level marks, not part of the message
 
     @property
     def npm_says(self) -> str:
@@ -176,13 +180,13 @@ class Tool:
         lines = str((self.d.get("logs") or {}).get("latest") or "").splitlines()
         if not any("ERESOLVE" in x for x in lines):
             return ""
-        keep = [x for x in lines if re.search(r"ERESOLVE unable|Found: typescript|Could not resolve|peer\s+typescript@", x)]
+        keep = [x for x in lines if re.search(r"error ERESOLVE|Found: typescript|Could not resolve|peer(Optional)?\s+typescript@", x)]
         return "\n".join(dict.fromkeys(keep))
 
     @property
     def refusal(self) -> str:
         """Who asks for which TypeScript, read from npm's own message (it can be a dependency)."""
-        m = re.search(r'peer\s+typescript@"([^"]+)" from (\S+)', self.npm_says)
+        m = re.search(r'peer(?:Optional)?\s+typescript@"([^"]+)" from (\S+)', self.npm_says)
         return f" `{m[2]}` asks for `typescript@\"{m[1]}\"`, and {self.site.version} is outside that range." if m else ""
 
     @property
@@ -213,7 +217,9 @@ class Tool:
         if self.verdict == "unclear":
             return ""
         if self.alias == "pass":
-            return f"It passed with the TypeScript 6 alias: `{ALIAS_CMD}`."
+            return f"It passed with the TypeScript 6 alias{', installed with a flag because npm refuses that too' if self.alias_forced else ''}: `{self.alias_cmd}`."
+        if self.ts6 == "pass":
+            return f"It did not pass with the TypeScript 6 alias, but it passed with TypeScript 6 itself: `{TS6_CMD}`."
         return "The TypeScript 6 alias did not make our fixture pass."
 
     def url(self) -> str:
@@ -265,7 +271,7 @@ details{border-top:1px solid var(--line);padding:.6rem 0}
 summary{cursor:pointer}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1.2rem;margin:.8rem 0}
 dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
-.links{padding-left:1.2rem}.links li{margin:.3rem 0;overflow-wrap:anywhere}
+.links .soft{white-space:nowrap}.links{padding-left:1.2rem}.links li{margin:.3rem 0;overflow-wrap:anywhere}
 footer{margin-top:3rem;padding-top:1rem;padding-bottom:2.5rem;color:var(--soft);font-size:.92rem}
 footer::before{content:"";display:block;border-top:1px solid var(--line);margin-bottom:1rem}
 @media (max-width:42rem){
@@ -386,13 +392,14 @@ def run_text(c: dict) -> str:
 
 
 def checks_table(t: Tool) -> str:
-    labels = {"latest": "TypeScript latest, normal install", "forced": "TypeScript latest, forced with --legacy-peer-deps", "alias": "TypeScript 6 alias"}
+    labels = {"latest": "TypeScript latest, normal install", "forced": "TypeScript latest, forced with --legacy-peer-deps", "alias": "TypeScript 6 alias" + (", with --legacy-peer-deps" if t.alias_forced else ""),
+              "ts6": "TypeScript 6 itself (typescript@6)"}
     rows = []
     for mode, label in labels.items():
         c = t.checks.get(mode)
         if not c:
             continue
-        ts = c.get("typescript") or (t.site.version if mode != "alias" else "")
+        ts = c.get("typescript") or (t.site.version if mode in ("latest", "forced") else "")
         rows.append(f'<tr><th scope="row">{esc(label)}</th><td data-label="TypeScript">{esc(ts or "unknown")}</td><td data-label="Install">{esc(install_text(c))}</td>'
                     f'<td data-label="Run">{esc(run_text(c))}</td><td data-label="Result">{result(c.get("pass"))}</td></tr>')
     return table(["Check", "TypeScript", "Install", "Run", "Result"], rows) if rows else ""
@@ -406,9 +413,13 @@ def fix_section(t: Tool, level="h2") -> str:
     if t.alias == "pass":
         c = t.checks.get("alias") or {}
         out.append("<p><strong>Give the tool TypeScript 6 under the usual name.</strong> "
-                   + prose(f"With this alias, {t.id} passed our fixture" + (f" (TypeScript {c['typescript']})" if c.get("typescript") else "") + ":") + "</p>" + pre(ALIAS_CMD, True))
+                   + prose(f"With this alias, {t.id} passed our fixture" + (f" (TypeScript {c['typescript']})" if c.get("typescript") else "") + ":") + "</p>" + pre(t.alias_cmd, True))
+        if t.alias_forced:
+            out.append("<p>npm refuses the alias as well, because the peer range leaves out TypeScript 6. That is why the command has <code>--legacy-peer-deps</code>.</p>")
         out.append(f"<p>The alias package names its command <code>tsc6</code>. If you also want TypeScript 7 for <code>tsc</code>, <a href=\"{MS70}\">Microsoft suggests</a> adding "
                    "<code>npm i -D @typescript/native@npm:typescript</code>. We did not test that pair.</p>")
+    elif t.ts6 == "pass":
+        out.append(f"<p><strong>Stay on TypeScript 6 itself.</strong> {esc(t.id)} passed our fixture with it, but not with the alias:</p>{pre(TS6_CMD, True)}")
     else:
         out.append("<p>The TypeScript 6 alias did not make our fixture pass.</p>")
     if t.verdict == "works-forced":
@@ -427,7 +438,7 @@ def why(t: Tool) -> str:
     base = (f"TypeScript 7 is a rewrite in Go. Its npm package no longer has the JavaScript compiler API that TypeScript 6 had, and 7.1 added a "
             f'<a href="{MS71}">new, different API</a> under other import paths. ')
     if t.uses_api is True and not t.silent:
-        return f"<p>{base}{esc(t.name)} is built on the old API, so it fails when it reaches for a part that is gone.</p>"
+        return f"<p>{base}{esc(t.name)} is built on the old package, and what it needs from it is no longer there.</p>"
     return f"<p>{base}Tools that expect the old API or the old files fail. We have not traced the exact cause in {esc(t.name)}.</p>"
 
 
@@ -468,11 +479,12 @@ def tool_page(t: Tool) -> str:
     site, q = t.site, f"Does {t.name} work with TypeScript {t.site.ts}?"
     lead, fix = t.answer(), t.fix_sentence()
     body = [f"<h1>{esc(q)}</h1>", f"<p>{badge(t.verdict)}</p>", f'<p class="lead">{prose(lead)}</p>']
-    if fix and ALIAS_CMD in fix:                   # the command on its own line, ready to copy
-        body.append(f'<p class="lead">{prose(fix.partition(chr(96))[0].strip())}</p>{pre(ALIAS_CMD, True)}')
+    if "`npm i " in fix:                           # the command on its own line, ready to copy
+        words, _, command = fix.partition("`")
+        body.append(f'<p class="lead">{prose(words.strip())}</p>{pre(command.rstrip(".`"), True)}')
     elif fix:
         body.append(f'<p class="lead">{prose(fix)}</p>')
-    body.append(f'<p class="soft">Tested <time datetime="{esc(t.at)}">{day(t.at)}</time> with typescript@{esc(site.version)} on GitHub Actions.</p>')
+    body.append(f'<p class="soft">Tested <time datetime="{esc(t.at)}">{day(t.at)}</time> on GitHub Actions: <code>{esc(t.package)}@{esc(t.version or "unknown")}</code> with <code>typescript@{esc(site.version)}</code>.</p>')
     if t.error and t.verdict in ("crashes", "refuses-install"):
         body.append(f"<h2>{esc(clip(t.headline, 90))}</h2>")
         who = "npm" if t.npm_error else f"After a forced install, {t.name}" if t.verdict == "refuses-install" else t.name
@@ -496,8 +508,8 @@ def tool_page(t: Tool) -> str:
         links.append(link(f"{REPO}/tree/main/fixtures/{t.d['slug']}", "the fixture"))
     links += [link(report_url(t), "report a wrong result")]
     body.append(f"<p>{', '.join(links)}.</p>")
-    logs = [(m, (t.d.get("logs") or {}).get(m)) for m in ("latest", "forced", "alias")]
-    names = {"latest": "TypeScript latest", "forced": "TypeScript latest, forced install", "alias": "TypeScript 6 alias"}
+    logs = [(m, (t.d.get("logs") or {}).get(m)) for m in ("latest", "forced", "alias", "ts6")]
+    names = {"latest": "TypeScript latest", "forced": "TypeScript latest, forced install", "alias": "TypeScript 6 alias", "ts6": "TypeScript 6 itself"}
     logs = [(names[m], x) for m, x in logs if x]
     if logs:
         body.append("<h2>Logs</h2>" + "".join(f"<details><summary>End of the log: {esc(n)}</summary>{pre(x)}</details>" for n, x in logs))
@@ -510,7 +522,7 @@ def tool_page(t: Tool) -> str:
         faq.append((f"How do I fix \"{clip(t.headline, 160)}\"?", fix))
     ld = {"@context": "https://schema.org", "@type": "FAQPage", "url": BASE + t.url(), "dateModified": stamp(site.at),
           "mainEntity": [{"@type": "Question", "name": a, "acceptedAnswer": {"@type": "Answer", "text": plain(b)}} for a, b in faq]}
-    return page(site, t.url(), f"{q} – tested {day(t.at)}", f"{lead} {fix}", "\n".join(x for x in body if x), [ld], index=t.verdict != "unclear")
+    return page(site, t.url(), f"{q} – tested {day(t.at)}", f"{lead} {fix} Package: {t.package}.", "\n".join(x for x in body if x), [ld], index=t.verdict != "unclear")
 
 
 # ------------------------------------------------------------------ error pages
@@ -529,7 +541,7 @@ def error_page(t: Tool) -> str:
     if same:
         body.append('<h2>Other tools with the same message</h2><ul class="links">' + "".join(f'<li><a href="../{x.error_slug}/">{esc(x.name)}</a></li>' for x in same) + "</ul>")
     body.append(f'<h2>The full test</h2><p><a href="../../{t.url()}">Does {esc(t.name)} work with TypeScript {esc(site.ts)}?</a> has every check, the versions and the logs.</p>')
-    return page(site, f"errors/{t.error_slug}/", f"{clip(head, 70)} – TypeScript {site.ts} ({t.name})", f"{lead} {fix} Exact text: {clip(head, 120)}", "\n".join(x for x in body if x))
+    return page(site, f"errors/{t.error_slug}/", f"{clip(head, 95)} – TypeScript {site.ts}, {t.name}", f"{lead} {fix} Exact text: {clip(head, 120)}", "\n".join(x for x in body if x))
 
 
 # ------------------------------------------------------------------ index, feed, sitemap, 404
@@ -540,6 +552,7 @@ def fix_cell(t: Tool) -> str:
     if t.verdict == "unclear":
         return "Not known"
     out = ['<a href="#alias">TypeScript 6 alias</a>'] if t.alias == "pass" else []
+    out += ["<code>typescript@6</code>"] if t.alias != "pass" and t.ts6 == "pass" else []
     out += ["<code>--legacy-peer-deps</code>"] if t.verdict == "works-forced" else []
     text = " or ".join(out) or "None found"
     return text + (f'<span class="soft"> Newer release to try: {esc(t.ready.get("version") or t.ready.get("tag"))}, not tested</span>' if t.ready else "")
@@ -586,17 +599,19 @@ def index_page(site) -> str:
             f'<p class="soft">Last run: <time datetime="{esc(site.at)}">{day(site.at)}</time>, typescript@{esc(site.version)}'
             + (f", {link(site.matrix['run_url'], 'run log')}" if site.matrix.get("run_url") else "") + ". Tested every day with the newest release of each tool.</p>",
             '<h2 id="tools">Every tool, with the fix that worked</h2>', table(["Tool", "Version", "Result", "Fix that worked", "Project issue"], matrix_rows(site)),
-            "<h2>What the results mean</h2><dl>" + "".join(f"<dt>{badge(v)}</dt><dd>{esc(m[3].format(ts=site.ts))}</dd>" for v, m in VERDICTS.items() if site.count(v) or v != "unclear") + "</dl>",
+            "<h2>What the results mean</h2><dl>" + "".join(f"<dt>{badge(v)}</dt><dd>{prose(m[3].format(ts=site.ts))}</dd>" for v, m in VERDICTS.items() if site.count(v) or v != "unclear") + "</dl>",
             f"<p>{esc(some(unclear, 'tool'))} {'is' if unclear == 1 else 'are'} not settled and not counted above.</p>" if unclear else "", alias_block(site)]
     if site.errors:
         body.append('<h2 id="errors">Error messages we saw</h2><p>The exact text each failing tool printed. Open one for the cause and the fix.</p><ul class="links">'
                     + "".join(f'<li><a href="errors/{t.error_slug}/"><code>{esc(clip(t.headline, 160))}</code></a> <span class="soft">{esc(t.name)}</span></li>' for t in site.errors) + "</ul>")
     where = ", ".join(x for x in (env.get("os"), f"Node {env['node']}" if env.get("node") else "", f"npm {env['npm']}" if env.get("npm") else "") if x)
     body.append(f"""<h2 id="method">How we test</h2>
-<p>Each tool has a small fixture: one or two source files and the config the tool needs. On a clean GitHub Actions runner{' (' + esc(where) + ')' if where else ''} we do up to three checks:</p>
+<p>Each tool has a small fixture: one or two source files and the config the tool needs. On a clean GitHub Actions runner{' (' + esc(where) + ')' if where else ''} we do up to four checks:</p>
 <ol><li>Install the tool with <code>typescript@latest</code> and run it.</li>
 <li>If npm refuses the install, force it with <code>--legacy-peer-deps</code> and run it.</li>
-<li>Install it with the TypeScript 6 alias and run it. If a tool passes none of the checks, we blame the fixture and publish no verdict.</li></ol>
+<li>Install it with the TypeScript 6 alias and run it. If npm refuses that too, force it.</li>
+<li>If everything failed so far, try <code>typescript@6</code> itself.</li></ol>
+<p>If a tool passes none of the checks, we blame the fixture and publish no verdict.</p>
 <p>A pass means the tool passed our fixture. Your project uses more features, so run your own build before you upgrade. The <a href="{REPO}/tree/main/fixtures">fixtures</a> and the <a href="{REPO}/tree/main/probe">test script</a> are public.</p>
 <h2 id="data">Data and corrections</h2>
 <p>Free to use under <a href="{CC0}">CC0</a>: {', '.join(f'<a href="data/{f}">{f}</a>' for f in data_files(site))}. The <a href="feed.xml">Atom feed</a> has an entry when a result or a tool version changes.</p>

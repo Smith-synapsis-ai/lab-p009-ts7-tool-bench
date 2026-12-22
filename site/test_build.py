@@ -206,6 +206,21 @@ class Build(unittest.TestCase):
         self.assertIn("do not add the alias for this tool", text("ts-loader"))
         self.assertIn('typedoc@0.28.20 asks for typescript@"5.0.x || 5.9.x || 6.0.x"', text("typedoc"))
 
+    def test_typescript_6_fixes(self):
+        """The alias may need --legacy-peer-deps, and some tools pass only with typescript@6 itself."""
+        m = self.real(typedoc={"fix": {"alias": "fail", "forced": "fail", "ts6": "pass"}})
+        jest, doc = (next(t for t in m["tools"] if t["slug"] == s) for s in ("ts-jest", "typedoc"))
+        jest["checks"]["alias"]["legacy_peer_deps"] = True
+        doc["checks"]["ts6"] = {"install_exit": 0, "run_exit": 0, "pass": True, "typescript": "6.0.3"}
+        doc["logs"]["latest"] = 'npm error ERESOLVE could not resolve\nnpm error Could not resolve dependency:\nnpm error peerOptional typescript@"^5.4.4" from typedoc@0.28.20'
+        self.make(m)
+        self.assertIn(bp.ALIAS_CMD + " --legacy-peer-deps", self.pages["tools/ts-jest/index.html"].text)
+        text = self.pages["tools/typedoc/index.html"].text
+        self.assertIn("npm i -D typescript@6", text)
+        self.assertIn("TypeScript 6 itself (typescript@6)", text)
+        self.assertNotIn("With this alias", text)
+        self.assertIn('typedoc@0.28.20 asks for typescript@"^5.4.4"', text)
+
     def test_feed(self):
         self.make(self.real(), None, [{"date": "2026-12-22", "slug": "ts-node", "from": None, "to": "crashes", "tool_version": "10.9.2", "text": None},
                                       {"date": "2026-12-23", "slug": "gone", "from": "crashes", "to": "works", "tool_version": "1", "text": "gone 1 now passes"}])

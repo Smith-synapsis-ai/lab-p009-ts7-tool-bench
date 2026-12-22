@@ -16,11 +16,12 @@ This keeps TypeScript 6 in `node_modules` under the name `typescript`. The packa
 
 ## How it tests
 
-Every day, a clean GitHub Actions runner does up to three checks per tool, with the newest release of the tool:
+Every day, a clean GitHub Actions runner does up to four checks per tool, with the newest release of the tool:
 
 1. **latest**: install the tool with `typescript@latest`, then run it on its fixture.
 2. **forced**: only if npm refused the first install, install again with `--legacy-peer-deps` and run it.
-3. **alias**: install it with the TypeScript 6 alias and run it.
+3. **alias**: install it with the TypeScript 6 alias and run it. If npm refuses that too, force it.
+4. **ts6**: only if everything above failed, use `typescript@6` itself.
 
 A fixture is the smallest project that makes the tool do its real work: see [`fixtures/`](fixtures) for the files and the command, and [`probe/`](probe) for the script.
 
