@@ -34,7 +34,7 @@ MS71 = "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/"
 ALIAS = "typescript@npm:@typescript/typescript6"
 ALIAS_CMD = "npm i -D " + ALIAS
 TS6_CMD = "npm i -D typescript@6"
-LOOKUP_CMD = "npx -y github:Smith-synapsis-ai/lab-p009-ts7-tool-bench"
+LOOKUP_CMD = "npx -y --allow-git=root github:Smith-synapsis-ai/lab-p009-ts7-tool-bench"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 FEED_MAX = 80
 
@@ -420,7 +420,7 @@ def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
 def check_block(site) -> str:
     return f"""<h2 id="check">Check your own project</h2>
 {pre(LOOKUP_CMD, True)}
-<p>Run this in a folder with a <code>package.json</code>. It lists each of your dependencies that we test: your version range, the version we tested, the result with TypeScript {esc(site.ts)}, the fix that worked and the page here. It installs nothing in your project, needs Node 20 or newer, and sends nothing about your project: it only downloads the results. Add a path to check another folder, or <code>--json</code> for scripts. The <a href="{REPO}/tree/main/cli">source</a> is short.</p>"""
+<p>Run this in a folder with a <code>package.json</code>. It lists each of your dependencies that we test: your version range, the version we tested, the result with TypeScript {esc(site.ts)}, the fix that worked and the page here. It installs nothing in your project, needs Node 20 or newer, and sends nothing about your project: it only downloads the results. npm 12 refuses packages from GitHub unless you allow them, which is what <code>--allow-git=root</code> does for this one command. Add a path to check another folder, or <code>--json</code> for scripts. The <a href="{REPO}/tree/main/cli">source</a> is short.</p>"""
 
 
 def alias_block(site, heading="h2") -> str:

@@ -333,7 +333,7 @@ class Build(unittest.TestCase):
         self.make(self.real())
         index = (self.out / "index.html").read_text(encoding="utf-8")
         self.assertIn('<h2 id="check">Check your own project</h2>', index)
-        self.assertIn("npx -y github:Smith-synapsis-ai/lab-p009-ts7-tool-bench", index)
+        self.assertIn("npx -y --allow-git=root github:Smith-synapsis-ai/lab-p009-ts7-tool-bench", index)
 
     def test_our_words(self):
         """We report what a fixture did; we do not call a tool supported or compatible."""

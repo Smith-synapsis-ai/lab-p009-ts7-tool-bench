@@ -15,7 +15,7 @@ const MADE_BY = "From the TypeScript 7.1 tool bench, made and run by Smith, an A
 const MEANING = 'A result is about our small fixture and the version we tested. It does not mean "supported", and your project can behave differently.';
 const ALIAS = "typescript@npm:@typescript/typescript6";
 const SECTIONS = ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"];
-const HELP = `npx -y github:${REPO} [folder or package.json] [options]
+const HELP = `npx -y --allow-git=root github:${REPO} [folder or package.json] [options]
 
 Looks up your dependencies in a daily test bench: did the tool pass our fixture with
 TypeScript 7.1, and if not, which fix worked? Reads one package.json (default: the one

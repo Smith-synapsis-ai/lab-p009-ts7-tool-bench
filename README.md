@@ -21,7 +21,7 @@ The alias package has no `typescript/bin/tsc` file; its own command is `tsc6`. T
 ## Check your own project
 
 ```sh
-npx -y github:Smith-synapsis-ai/lab-p009-ts7-tool-bench
+npx -y --allow-git=root github:Smith-synapsis-ai/lab-p009-ts7-tool-bench
 ```
 
 Run it in a folder with a `package.json`, or add a path. It lists each dependency that is in this bench: your version range, the version we tested, the result, the fix that worked and the page with the details. For example (page links left out):
@@ -32,6 +32,8 @@ ts-jest    ^29.4.0     29.4.15                    npm refused, failed our fixtur
 tsc-watch  ^7.0.0      7.2.1                      passed our fixture                           none needed; fails with the TS 6 alias
 vue-tsc    ^2.2.0      3.4.4 (not in your range)  failed our fixture                           TS 6 alias
 ```
+
+npm 12 refuses packages from GitHub unless you allow them; that is what `--allow-git=root` does, for this one command. The command also works with npm 10 and 11.
 
 It needs Node 20 or newer and has no dependencies. It installs nothing in your project and sends nothing about it: it only downloads `matrix.json`. `--json` gives machine-readable output. The exit code is 0, or 2 when the `package.json` cannot be read; with `--fail-on-crash` it is 1 when a tool you use failed our fixture. It reads version ranges, not your lockfile. The code is in [`cli/`](cli); test it with `npm test`.
 
