@@ -265,7 +265,7 @@ class Tool:
     def fix_sentence(self) -> str:
         if self.verdict in ("works", "own-typescript"):
             tried = self.checks.get("alias") or {}
-            return "You do not need the TypeScript 6 alias, and the tool did not pass our fixture with it." if self.alias == "fail" or tried.get("pass") is False else ""
+            return "You do not need the TypeScript 6 alias, so do not add it for this tool: with the alias it failed our fixture." if self.alias == "fail" or tried.get("pass") is False else ""
         if self.verdict == "unclear":
             return ""
         if self.alias == "pass":
@@ -417,10 +417,13 @@ def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
 
 
 def alias_block(site, heading="h2") -> str:
+    watch = next((t for t in site.tools if t.slug == "tsc-watch" and (t.checks.get("alias") or {}).get("pass") is False), None)
+    example = f': <a href="{watch.url()}">{esc(watch.name)}</a>, for example, passed our fixture with TypeScript {esc(site.ts)} and failed it with the alias' if watch and watch.verdict == "works" else ""
     return f"""<{heading} id="alias">The TypeScript 6 alias, in short</{heading}>
 {pre(ALIAS_CMD, True)}
 <p>This keeps TypeScript 6 in <code>node_modules</code> under the name <code>typescript</code>, so tools that need the old JavaScript compiler API still find it. The package comes from Microsoft, which <a href="{MS70}">describes this setup</a>.</p>
-<p>The alias package names its command <code>tsc6</code>. To also have TypeScript 7 for <code>tsc</code>, Microsoft suggests adding <code>npm i -D @typescript/native@npm:typescript</code>. We test the alias on its own, not that pair.</p>"""
+<p><strong>The alias package has no <code>typescript/bin/tsc</code> file.</strong> Its own command is <code>tsc6</code>, so a tool or script that opens <code>typescript/bin/tsc</code> breaks{example}. In our test with npm, <code>npx tsc</code> still ran TypeScript 6, because npm also links the command of a package that the alias depends on. We have not tested other package managers; <code>tsc6</code> is the safe name.</p>
+<p>To also have TypeScript 7 for <code>tsc</code>, Microsoft suggests adding <code>npm i -D @typescript/native@npm:typescript</code>. We test the alias on its own, not that pair.</p>"""
 
 
 # ------------------------------------------------------------------ tool pages
@@ -479,7 +482,9 @@ def fix_section(t: Tool, level="h2") -> str:
             out.append("<p>npm refuses the alias as well, because the peer range leaves out TypeScript 6. That is why the command has <code>--legacy-peer-deps</code>.</p>")
         elif c.get("peer_warning"):
             out.append("<p>npm printed a peer dependency warning in this check, but it did the install. If it refuses in your project, add <code>--legacy-peer-deps</code>.</p>")
-        out.append(f"<p>The alias package names its command <code>tsc6</code>. If you also want TypeScript 7 for <code>tsc</code>, <a href=\"{MS70}\">Microsoft suggests</a> adding "
+        if t.fx.get("fix_note"):
+            out.append(f"<p>{prose(t.fx['fix_note'])}</p>")
+        out.append(f"<p>The alias package names its command <code>tsc6</code> and has no <code>typescript/bin/tsc</code> file. If you also want TypeScript 7 for <code>tsc</code>, <a href=\"{MS70}\">Microsoft suggests</a> adding "
                    "<code>npm i -D @typescript/native@npm:typescript</code>. We did not test that pair.</p>")
     elif t.ts6 == "pass":
         out.append(f"<p><strong>Stay on TypeScript 6 itself.</strong> {esc(t.id)} passed our fixture with it, but not with the alias:</p>{pre(t.ts6_cmd, True)}")

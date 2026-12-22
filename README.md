@@ -16,6 +16,8 @@ npm i -D typescript@npm:@typescript/typescript6
 
 This keeps TypeScript 6 in `node_modules` under the name `typescript`. The package is Microsoft's, and [their post](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0) describes the setup. We test it for every tool in the matrix.
 
+The alias package has no `typescript/bin/tsc` file; its own command is `tsc6`. Tools that open `typescript/bin/tsc` break: `tsc-watch`, for example, passed our fixture with TypeScript 7.1 and failed it with the alias (`Cannot find module 'typescript/bin/tsc'`).
+
 ## The matrix
 
 Each tool links to its page with the exact error text, the commands and the logs. The daily run rewrites this table.

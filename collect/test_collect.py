@@ -87,6 +87,17 @@ class ErrorLines(unittest.TestCase):
     def test_clock_prefix(self):
         self.assertEqual(c.pick_error("07:28:11 [ERROR] [check] x does not currently support TypeScript 7.0."), "[ERROR] [check] x does not currently support TypeScript 7.0.")
 
+    def test_wrapper_lines_are_the_last_choice(self):  # @vercel/ncc
+        log = ("Error: Module build failed (from ./node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js):\n"
+               "TypeError: Cannot read properties of undefined (reading 'fileExists')\n    at findConfigFile (/tmp/tmp.AbC/x.js:1:2)\n")
+        self.assertEqual(c.pick_error(log), "TypeError: Cannot read properties of undefined (reading 'fileExists')")
+        self.assertEqual(c.pick_error("Error: Module build failed (from ./x.js):\nwebpack compiled with 1 error"), "Error: Module build failed (from ./x.js):")
+        self.assertEqual(c.pick_error("Module build failed (from ./x.js): Error: no\nError: later"), "Module build failed (from ./x.js): Error: no")
+        self.assertEqual(c.pick_error("error during build:\nBuild failed with 1 error:\nsrc/a.ts error here"), "src/a.ts error here")
+
+    def test_process_id_after_the_clock(self):  # Stryker: a new error page on every run otherwise
+        self.assertEqual(c.pick_error("08:36:48 (2249) ERROR Stryker StrykerError: Error: x"), "ERROR Stryker StrykerError: Error: x")
+
     def test_first_line_wins_and_length(self):
         self.assertEqual(c.pick_error("ok\nError: tool requires the TypeScript compiler API.\nTypeScript 7 does not support it"), "Error: tool requires the TypeScript compiler API.")
         self.assertEqual(len(c.pick_error("Error: " + "x" * 900)), 300)

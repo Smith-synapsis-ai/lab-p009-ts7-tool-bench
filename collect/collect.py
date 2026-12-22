@@ -53,7 +53,7 @@ def clean(text):
 
 def tidy_line(line):
     line = re.sub(r"\s*\(?\b\d+(?:\.\d+)?\s?m?s\)?\s*$", "", line.strip()) if re.search(r"\(\d[\d.]*\s?m?s\)\s*$", line) else line.strip()
-    line = re.sub(r"^\d{1,2}:\d{2}:\d{2}(\s?[AP]M)?\s+", "", line)
+    line = re.sub(r"^\d{1,2}:\d{2}:\d{2}(\s?[AP]M)?\s+(\(\d+\)\s+)?", "", line)  # clock, and the process id that Stryker adds
     line = re.sub(r"\s+", " ", line)
     return line if len(line) <= 300 else line[:297].rstrip() + "..."
 
@@ -69,16 +69,18 @@ STRONG = [
                r"is not a function|is not a constructor|Cannot read propert|is not defined by \"exports\""),
     re.compile(r"\berror\b[\s:\]]|\bfailed\b|\bfatal\b|✘|\[!\]", re.I),
 ]
+# "Error: Module build failed (from ./x/ts-loader.js):" only introduces the error on a later line
+WRAPPER = re.compile(r":$|\bModule (build failed|parse failed|error|warning)\s*(\(from [^)]*\))?$", re.I)
 
 
 def pick_error(log):
-    """The first line that names the real failure, or None."""
+    """The first line that names the real failure, or None. A line that only introduces the failure is the last choice of its group."""
     lines = [tidy_line(x) for x in clean(log).splitlines()]
     lines = [x for x in lines if x and not NOISE.match(x)]
     for group in STRONG:
-        for x in lines:
-            if group.search(x):
-                return x
+        found = [x for x in lines if group.search(x)]
+        if found:
+            return next((x for x in found if not WRAPPER.search(x)), found[0])
     return None
 
 

@@ -288,6 +288,19 @@ class Build(unittest.TestCase):
         self.assertIn("errors/gone-old/", (self.out / "sitemap.xml").read_text())
         self.assertTrue((self.out / "data/errors.json").exists())
 
+    def test_alias_has_no_bin_tsc_file(self):
+        """The alias block names tsc-watch only while our own result shows it; its page says not to add the alias."""
+        m = self.real()
+        self.make(m)
+        self.assertIn("The alias package has no typescript/bin/tsc file.", self.pages["index.html"].text)
+        self.assertNotIn("tsc-watch", self.pages["index.html"].text)
+        ok = {"install_exit": 0, "run_exit": 0, "pass": True, "typescript": "7.1.2"}
+        m["tools"].append({"slug": "tsc-watch", "name": "tsc-watch", "package": "tsc-watch", "tool_version": "7.2.1", "category": "runner", "verdict": "works", "error": None, "error_slug": None,
+                           "fix": {"alias": "not-needed", "forced": "not-needed"}, "checks": {"latest": ok, "alias": {**ok, "run_exit": 1, "pass": False, "typescript": "6.0.2"}}, "logs": {}})
+        self.make(m)
+        self.assertIn("breaks: tsc-watch, for example, passed our fixture with TypeScript 7.1 and failed it with the alias", self.pages["index.html"].text)
+        self.assertIn("do not add it for this tool: with the alias it failed our fixture", self.pages["tools/tsc-watch/index.html"].text)
+
     def test_index_groups_and_types(self):
         m = self.real(ts_node={"category": "types", "uses_ts_api": False}, ts_loader={"category": "no such thing"})
         self.make(m)
