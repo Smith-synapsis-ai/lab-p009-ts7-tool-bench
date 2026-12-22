@@ -1,0 +1,22 @@
+{
+  "slug": "unbuild",
+  "package": "unbuild",
+  "name": "unbuild",
+  "category": "bundler",
+  "uses_ts_api": true,
+  "extra_deps": [],
+  "command": "npx unbuild",
+  "expect_files": [
+    "dist/index.mjs"
+  ],
+  "expect_in_files": {
+    "dist/index.d.mts": "doubled: number"
+  },
+  "ts7_route": {
+    "extra_deps": [
+      "@typescript/typescript6"
+    ],
+    "note": "The error message suggests this package."
+  },
+  "what_is_tested": "Builds a two-file TypeScript library with unbuild (declaration: true) and checks the bundled .d.ts, including an inferred return type."
+}
