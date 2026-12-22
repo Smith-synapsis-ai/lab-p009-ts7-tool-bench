@@ -279,7 +279,7 @@ table{border-collapse:collapse;width:100%;font-size:.95rem}
 th,td{text-align:left;vertical-align:top;padding:.6rem .8rem .6rem 0;border-bottom:1px solid var(--line)}
 thead th{font-size:.86rem;color:var(--soft);border-bottom-color:var(--soft)}
 tbody th{font-weight:600}
-td .soft,th .soft{display:block;font-weight:400}
+.n{white-space:nowrap}td .soft,th .soft{display:block;font-weight:400}
 details{border-top:1px solid var(--line);padding:.6rem 0}
 summary{cursor:pointer}
 dl{display:grid;grid-template-columns:max-content 1fr;gap:.3rem 1.2rem;margin:.8rem 0}
@@ -602,9 +602,9 @@ def matrix_rows(site) -> list[str]:
         issue = t.up.get("issue") or {}
         num = re.search(r"/(?:issues|pull|discussions)/(\d+)", str(issue.get("url") or ""))
         text = (f"#{num[1]}" if num else "link") + (f" ({issue['state']})" if issue.get("state") else "")
-        rows.append(f'<tr id="{t.slug}"><th scope="row"><a href="{t.url()}">{esc(t.name)}</a></th><td data-label="Version">{esc(t.version or "unknown")}</td>'
+        rows.append(f'<tr id="{t.slug}"><th scope="row"><a href="{t.url()}">{esc(t.name)}</a></th><td data-label="Version" class="n">{esc(t.version or "unknown")}</td>'
                     f'<td data-label="Result">{badge(t.verdict)}</td><td data-label="Fix that worked">{fix_cell(t)}</td>'
-                    f'<td data-label="Project issue">{link(issue["url"], text) if issue.get("url") else "None listed"}</td></tr>')
+                    f'<td data-label="Project issue" class="n">{link(issue["url"], text) if issue.get("url") else "None listed"}</td></tr>')
     return rows
 
 
