@@ -1,7 +1,7 @@
 {
   "slug": "vite-plugin-dts",
   "mode": "ts7_route",
-  "at": "2026-12-22T07:39:38Z",
+  "at": "2026-12-22T07:51:39Z",
   "package": "vite-plugin-dts",
   "tool_version": "5.1.2",
   "peer_typescript": "",
@@ -23,7 +23,7 @@
   "command": "npx vite build",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": true,
     "legacy_peer_deps": false,
@@ -34,7 +34,7 @@
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "\u001b[36mvite v8.4.5 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 3 modules transformed.\nrendering chunks...\n\u001b[32m\n\u001b[36m[unplugin:dts]\u001b[32m Start generate declaration files...\u001b[39m\n\u001b[32m\u001b[36m[unplugin:dts]\u001b[32m Declaration files built in 418ms.\n\u001b[39m\ncomputing gzip size...\ndist/index.mjs  0.12 kB │ gzip: 0.12 kB\n\n\u001b[32m✓ built in 464ms\u001b[39m\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
+    "log_tail": "\u001b[36mvite v8.4.5 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 3 modules transformed.\nrendering chunks...\n\u001b[32m\n\u001b[36m[unplugin:dts]\u001b[32m Start generate declaration files...\u001b[39m\n\u001b[32m\u001b[36m[unplugin:dts]\u001b[32m Declaration files built in 364ms.\n\u001b[39m\ncomputing gzip size...\ndist/index.mjs  0.12 kB │ gzip: 0.12 kB\n\n\u001b[32m✓ built in 418ms\u001b[39m\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
   },
   "pass": true
 }

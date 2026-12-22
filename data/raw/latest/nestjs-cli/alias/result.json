@@ -1,7 +1,7 @@
 {
   "slug": "nestjs-cli",
   "mode": "alias",
-  "at": "2026-12-22T07:39:02Z",
+  "at": "2026-12-22T07:50:53Z",
   "package": "@nestjs/cli",
   "tool_version": "12.0.15",
   "peer_typescript": "",
@@ -23,7 +23,7 @@
   "command": "npx nest build && grep -q 'design:paramtypes' dist/app.controller.js && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -32,7 +32,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "missing": [],
     "log_tail": "fixture-ok"
   },

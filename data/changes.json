@@ -1,6 +1,14 @@
 [
  {
   "date": "2026-12-22",
+  "slug": "ts-patch",
+  "to": "crashes",
+  "tool_version": "4.0.1",
+  "from": null,
+  "text": "ts-patch 4.0.1: first tested. npm installs it next to TypeScript 7.1 without an error, then it fails our fixture."
+ },
+ {
+  "date": "2026-12-22",
   "slug": "angular-compiler-cli",
   "to": "refuses-install",
   "tool_version": "22.3.4",
