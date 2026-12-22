@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T07:34:19Z",
+  "checked_at": "2026-12-22T08:36:49Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -117,6 +117,24 @@
           "comments": 9,
           "updated": "2026-11-10",
           "closed": "2026-11-10"
+        },
+        {
+          "url": "https://github.com/typescript-eslint/typescript-eslint/issues/13407",
+          "title": "Bug: [typescript-estree] native backends: checker methods that was added with TypeScript 7.1 still throw \"is not available\"",
+          "kind": "issue",
+          "state": "open",
+          "reactions": 0,
+          "comments": 1,
+          "updated": "2026-12-20"
+        },
+        {
+          "url": "https://github.com/typescript-eslint/typescript-eslint/pull/13393",
+          "title": "fix(scope-manager): support TypeScript 7.1's es2026 libs",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 2,
+          "comments": 5,
+          "updated": "2026-12-21"
         },
         {
           "url": "https://github.com/typescript-eslint/typescript-eslint/issues/12518",
@@ -489,7 +507,7 @@
         "evidence_url": "https://github.com/Swatinem/rollup-plugin-dts#typescript-7-support",
         "requires": "@typescript/typescript6"
       },
-      "notes": "The plugin does not use the TypeScript 7 compiler: it falls back to TypeScript 6 from the compatibility package. A pull request for the 7.1 API is open."
+      "notes": "The plugin does not use the TypeScript 7 compiler: it falls back to TypeScript 6 from the compatibility package. A pull request for the 7.1 API (#427) is open; with it, 7.1 projects would no longer need that package."
     },
     "tsup": {
       "repo": "egoist/tsup",
@@ -909,6 +927,16 @@
           "comments": 21,
           "updated": "2026-12-18",
           "closed": "2026-11-04"
+        },
+        {
+          "url": "https://github.com/sveltejs/language-tools/pull/3338",
+          "title": "feat(svelte-check): leave type checking to tsc",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 0,
+          "comments": 2,
+          "updated": "2026-12-22",
+          "draft": true
         }
       ],
       "official_guidance": {
@@ -1244,6 +1272,16 @@
           "closed_as": "completed"
         },
         {
+          "url": "https://github.com/nestjs/nest-cli/pull/3823",
+          "title": "feat(compiler): run the Swagger and GraphQL plugins on TypeScript 7 alone",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 0,
+          "comments": 0,
+          "updated": "2026-12-22",
+          "draft": true
+        },
+        {
           "url": "https://github.com/nestjs/nest-cli/pull/3554",
           "title": "feat(compiler): support TypeScript 7.1 native API in tsc builder",
           "kind": "pull request",
@@ -1288,7 +1326,7 @@
         }
       },
       "ts7_ready_release": null,
-      "notes": "The CLI depends on its own TypeScript (~6.0.2). Issue #3479, the most-wanted request, was closed on 21 Dec 2026 in favour of the open pull request #3820."
+      "notes": "The CLI depends on its own TypeScript (~6.0.2). Issue #3479, the most-wanted request, was closed on 21 Dec 2026 in favour of the draft pull request #3820; a second draft (#3823) would run the Swagger and GraphQL plugins on TypeScript 7 alone."
     },
     "next": {
       "repo": "vercel/next.js",
@@ -1491,6 +1529,15 @@
       },
       "other_issues": [
         {
+          "url": "https://github.com/TypeStrong/typedoc/pull/3163",
+          "title": "Birksykyum's TS 7.1 port",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 8,
+          "comments": 1,
+          "updated": "2026-12-21"
+        },
+        {
           "url": "https://github.com/TypeStrong/typedoc/issues/3128",
           "title": "Add TypeScript 7 to peer dependencies",
           "kind": "issue",
@@ -1536,7 +1583,7 @@
         }
       },
       "ts7_ready_release": null,
-      "notes": "In August 2026 the maintainer reported that a basic version worked on 7.1 nightlies with 70 to 80 % of the tests passing. No prerelease for TypeScript 7 is on npm."
+      "notes": "In August 2026 the maintainer reported that a basic version worked on 7.1 nightlies with 70 to 80 % of the tests passing. No official prerelease for TypeScript 7 is on npm. A user published an unofficial fork for TypeScript 7.1 (typedoc-ts7, 18 Dec 2026) and opened it as pull request #3163; we have not tested it."
     },
     "ts-morph": {
       "repo": "dsherret/ts-morph",
@@ -1572,7 +1619,10 @@
           "closed_as": "not planned"
         }
       ],
-      "official_guidance": null,
+      "official_guidance": {
+        "url": "https://github.com/dsherret/ts-morph/pull/1725",
+        "summary": "On 18 Dec 2026 the maintainer opened a draft for TypeScript 7.1 and planned an alpha release in the days after; no alpha was on npm on 22 Dec."
+      },
       "npm": {
         "latest": "29.0.1",
         "published": "2026-12-22",
@@ -1603,7 +1653,7 @@
         ]
       },
       "ts7_ready_release": null,
-      "notes": "ts-morph carries its own bundled TypeScript 6, so your typescript version does not change what it runs. A breaking pull request for TypeScript 7.1 is open as a draft; version 29 (22 Dec 2026) does not include it."
+      "notes": "ts-morph carries its own bundled TypeScript 6, so your typescript version does not change what it runs. The TypeScript 7.1 draft is marked as a breaking change; version 29 (22 Dec 2026) does not include it."
     },
     "openapi-typescript": {
       "repo": "openapi-ts/openapi-typescript",
@@ -2340,6 +2390,2457 @@
         "evidence_url": "https://github.com/plantain-00/type-coverage/blob/master/CHANGELOG.md"
       },
       "notes": "The peer range sits in type-coverage-core and includes 7. TypeScript 7.0 is not enough because it has no public API. The original request is still open."
+    },
+    "vitest-typecheck": {
+      "repo": "vitest-dev/vitest",
+      "issue": null,
+      "other_issues": [
+        {
+          "url": "https://github.com/vitest-dev/vitest/pull/11734",
+          "title": "chore(deps): update dependency typescript to v7",
+          "kind": "pull request",
+          "state": "merged",
+          "reactions": 0,
+          "comments": 3,
+          "updated": "2026-12-16",
+          "closed": "2026-12-01"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://vitest.dev/config/typecheck",
+        "summary": "The checker is the tsc command from the typescript package by default; another command that prints the same output can be named instead."
+      },
+      "npm": {
+        "latest": "5.1.2",
+        "published": "2026-11-25",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "V3": {
+            "version": "3.2.7",
+            "published": "2026-07-06",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "V4": {
+            "version": "4.1.12",
+            "published": "2026-10-15",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "beta": {
+            "version": "5.2.0-beta.3",
+            "published": "2026-12-16",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "rc": {
+            "version": "5.0.0-rc.4",
+            "published": "2026-08-31",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        }
+      },
+      "ts7_ready_release": null,
+      "notes": "No TypeScript 7 issue about type tests was found in the repository. Vitest's type tests start the tsc command and read its output instead of using the compiler API, and Vitest declares no typescript peer range. Its own repository moved to TypeScript 7 on 1 Dec 2026 (#11734)."
+    },
+    "vite-plugin-checker": {
+      "repo": "fi3ework/vite-plugin-checker",
+      "issue": {
+        "url": "https://github.com/fi3ework/vite-plugin-checker/issues/516",
+        "title": "Support TypeScript Native (`tsgo`)",
+        "kind": "issue",
+        "state": "closed",
+        "reactions": 105,
+        "comments": 9,
+        "updated": "2026-10-28",
+        "closed": "2026-10-28",
+        "closed_as": "completed"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/fi3ework/vite-plugin-checker/pull/779",
+          "title": "feat(typescript): add experimental support for TypeScript 7",
+          "kind": "pull request",
+          "state": "merged",
+          "reactions": 7,
+          "comments": 3,
+          "updated": "2026-07-22",
+          "closed": "2026-07-21"
+        },
+        {
+          "url": "https://github.com/fi3ework/vite-plugin-checker/issues/777",
+          "title": "configureServer throws Cannot read properties of undefined (reading 'fileExists') with TypeScript 7 (native/go port)",
+          "kind": "issue",
+          "state": "closed",
+          "reactions": 6,
+          "comments": 3,
+          "updated": "2026-07-09",
+          "closed": "2026-07-09",
+          "closed_as": "completed"
+        },
+        {
+          "url": "https://github.com/fi3ework/vite-plugin-checker/issues/928",
+          "title": "TypeScript 7.1 content mappers fail with TS18068: no way to pass `--runExternalCode` to tsc",
+          "kind": "issue",
+          "state": "open",
+          "reactions": 0,
+          "comments": 0,
+          "updated": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/fi3ework/vite-plugin-checker/issues/783",
+          "title": "Broken with vue-tsc and typescript 7",
+          "kind": "issue",
+          "state": "closed",
+          "reactions": 3,
+          "comments": 1,
+          "updated": "2026-10-28",
+          "closed": "2026-10-28",
+          "closed_as": "not planned"
+        }
+      ],
+      "official_guidance": null,
+      "npm": {
+        "latest": "1.1.0",
+        "published": "2026-11-24",
+        "peer_typescript": "*",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": true,
+        "dist_tags": {
+          "beta": {
+            "version": "0.7.1-beta.1",
+            "published": "2024-06-30",
+            "peer_typescript": "*",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          }
+        }
+      },
+      "ts7_ready_release": {
+        "tag": "latest",
+        "version": "1.1.0",
+        "evidence": "release notes of 0.14.5: experimental TypeScript 7 support",
+        "evidence_url": "https://github.com/fi3ework/vite-plugin-checker/releases/tag/v0.14.5"
+      },
+      "notes": "Added in 0.14.5 (22 Jul 2026) and labelled experimental: when the old compiler API is missing, the plugin starts the project's own tsc. An open report (#928) says projects that use TypeScript 7.1 content mappers fail because the plugin cannot pass --runExternalCode to tsc."
+    },
+    "tsc-watch": {
+      "repo": "gilamran/tsc-watch",
+      "issue": {
+        "url": "https://github.com/gilamran/tsc-watch/issues/182",
+        "title": "tsc-watch + tsgo + pnpm issue",
+        "kind": "issue",
+        "state": "closed",
+        "reactions": 0,
+        "comments": 1,
+        "updated": "2025-09-28",
+        "closed": "2025-09-28",
+        "closed_as": "completed"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/gilamran/tsc-watch/issues/181",
+          "title": "Question: How to use tsgo with tsc-watch",
+          "kind": "issue",
+          "state": "closed",
+          "reactions": 0,
+          "comments": 3,
+          "updated": "2025-05-28",
+          "closed": "2025-05-28",
+          "closed_as": "completed"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/gilamran/tsc-watch#using-tsgo-native-compilation",
+        "summary": "To run another compiler, such as the native preview, name its command with --compileCommand."
+      },
+      "npm": {
+        "latest": "7.2.1",
+        "published": "2026-06-28",
+        "peer_typescript": "*",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": true,
+        "dist_tags": {
+          "beta": {
+            "version": "6.3.0",
+            "published": "2024-11-15",
+            "peer_typescript": "*",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "dev": {
+            "version": "6.0.0-dev.5",
+            "published": "2022-12-08",
+            "peer_typescript": "*",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "next": {
+            "version": "4.2.0-rc1",
+            "published": "2020-02-25",
+            "peer_typescript": "*",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          }
+        }
+      },
+      "ts7_ready_release": null,
+      "notes": "No issue about the TypeScript 7 release itself was found; the linked one, about the native preview, was closed in September 2025 when 7.2.0 added --compileCommand. The peer range is *, so its own range does not stop the install."
+    },
+    "ts-node-dev": {
+      "repo": "wclr/ts-node-dev",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": null,
+      "npm": {
+        "latest": "2.0.0",
+        "published": "2022-05-26",
+        "peer_typescript": "*",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": true,
+        "dist_tags": {
+          "next": {
+            "version": "2.0.0-0",
+            "published": "2021-11-19",
+            "peer_typescript": "*",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          }
+        },
+        "via": [
+          {
+            "package": "ts-node",
+            "version": "10.9.2",
+            "published": "2023-12-08",
+            "peer_typescript": ">=2.7",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          }
+        ]
+      },
+      "ts7_ready_release": null,
+      "notes": "The last release and the last commit are from May 2022, and GitHub shows the repository as read-only, so it takes no new issues or pull requests. It runs on ts-node 10 (^10.4.0), and its typescript peer range is *."
+    },
+    "swc-node-register": {
+      "repo": "swc-project/swc-node",
+      "issue": {
+        "url": "https://github.com/swc-project/swc-node/issues/1049",
+        "title": "Typescript 7 RC doesn't work with @swc-node/register",
+        "kind": "issue",
+        "state": "open",
+        "reactions": 10,
+        "comments": 10,
+        "updated": "2026-12-11"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/swc-project/swc-node/pull/1055",
+          "title": "Update peer dep on `typescript`",
+          "kind": "pull request",
+          "state": "merged",
+          "reactions": 0,
+          "comments": 2,
+          "updated": "2026-10-16",
+          "closed": "2026-07-15"
+        },
+        {
+          "url": "https://github.com/swc-project/swc-node/pull/1053",
+          "title": "fix(deps): update dependency typescript to v7",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 0,
+          "comments": 2,
+          "updated": "2026-12-18"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/swc-project/swc-node/pull/1055",
+        "summary": "The merged change describes itself as a temporary fix: it declares TypeScript 7 outside the accepted range."
+      },
+      "npm": {
+        "latest": "1.12.1",
+        "published": "2026-07-18",
+        "peer_typescript": ">= 4.3 < 7",
+        "dep_typescript": null,
+        "peer_admits_ts7": false,
+        "peer_open_ended": false,
+        "dist_tags": {}
+      },
+      "ts7_ready_release": null,
+      "notes": "The hook reads tsconfig.json through the old compiler API. Version 1.12.1 (18 Jul 2026) capped the peer range below 7 to avoid surprises (#1055). An automated pull request that would widen it (#1053) is open; no port to the 7.1 API was found."
+    },
+    "microbundle": {
+      "repo": "developit/microbundle",
+      "issue": {
+        "url": "https://github.com/developit/microbundle/issues/1101",
+        "title": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
+        "kind": "issue",
+        "state": "open",
+        "reactions": 0,
+        "comments": 0,
+        "updated": "2026-10-23"
+      },
+      "other_issues": [],
+      "official_guidance": null,
+      "npm": {
+        "latest": "0.15.1",
+        "published": "2022-08-12",
+        "peer_typescript": null,
+        "dep_typescript": "^4.1.3",
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "next": {
+            "version": "0.12.0-next.9",
+            "published": "2020-05-01",
+            "peer_typescript": null,
+            "dep_typescript": "^3.8.3",
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        },
+        "via": [
+          {
+            "package": "rollup-plugin-typescript2",
+            "version": "0.37.0",
+            "published": "2026-03-29",
+            "peer_typescript": ">=2.4.0",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          }
+        ]
+      },
+      "ts7_ready_release": null,
+      "notes": "The linked report does not name TypeScript 7, but the reporter's lockfile has typescript 7.0.2, and the error is the one rollup-plugin-typescript2 gives without the old compiler API. microbundle's last release is from August 2022; it depends on typescript ^4.1.3 itself and builds with rollup-plugin-typescript2 0.32. No maintainer answer was found."
+    },
+    "unbuild": {
+      "repo": "unjs/unbuild",
+      "issue": {
+        "url": "https://github.com/unjs/unbuild/pull/573",
+        "title": "chore(deps): update peerdependency typescript to v7",
+        "kind": "pull request",
+        "state": "closed",
+        "reactions": 0,
+        "comments": 1,
+        "updated": "2026-12-07",
+        "closed": "2026-12-07"
+      },
+      "other_issues": [],
+      "official_guidance": null,
+      "npm": {
+        "latest": "3.6.1",
+        "published": "2025-08-15",
+        "peer_typescript": "^5.9.2",
+        "dep_typescript": null,
+        "peer_admits_ts7": false,
+        "peer_open_ended": false,
+        "dist_tags": {
+          "rc": {
+            "version": "3.0.0-rc.11",
+            "published": "2024-10-05",
+            "peer_typescript": "^5.6.2",
+            "dep_typescript": null,
+            "peer_admits_ts7": false,
+            "peer_open_ended": false
+          }
+        },
+        "via": [
+          {
+            "package": "rollup-plugin-dts",
+            "version": "6.5.1",
+            "published": "2026-08-04",
+            "peer_typescript": "^4.5 || ^5 || ^6 || ^7",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": false
+          },
+          {
+            "package": "mkdist",
+            "version": "2.4.1",
+            "published": "2025-09-12",
+            "peer_typescript": ">=5.9.2",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          }
+        ]
+      },
+      "ts7_ready_release": null,
+      "notes": "The linked item is an automated pull request that would have moved the peer range to 7; it was closed without merging on 7 Dec 2026. The last release (August 2025) accepts only TypeScript 5.9 (^5.9.2, optional). It makes declaration files with rollup-plugin-dts and mkdist."
+    },
+    "pkgroll": {
+      "repo": "privatenumber/pkgroll",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/privatenumber/pkgroll#install",
+        "summary": "With TypeScript 7 in the project, also install @typescript/typescript6; pkgroll uses it only to bundle declaration files."
+      },
+      "npm": {
+        "latest": "2.29.1",
+        "published": "2026-11-13",
+        "peer_typescript": "^4.1 || ^5.0 || ^6.0 || ^7.0",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": false,
+        "dist_tags": {
+          "beta": {
+            "version": "3.0.0-beta.1",
+            "published": "2026-09-21",
+            "peer_typescript": "^4.1 || ^5.0 || ^6.0 || ^7.0",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": false
+          }
+        }
+      },
+      "ts7_ready_release": {
+        "tag": "latest",
+        "version": "2.29.1",
+        "evidence": "peer range includes 7; 2.28.0 release notes add TypeScript 7",
+        "evidence_url": "https://github.com/privatenumber/pkgroll/releases/tag/v2.28.0",
+        "requires": "@typescript/typescript6"
+      },
+      "notes": "TypeScript 7 was added in 2.28.0 (27 Aug 2026). pkgroll does not use the TypeScript 7 compiler to bundle declaration files: it takes the old API from the compatibility package, which npm does not install for you because it is an optional peer. The beta tag (September 2026) is older than the current release."
+    },
+    "bunchee": {
+      "repo": "huozhi/bunchee",
+      "issue": {
+        "url": "https://github.com/huozhi/bunchee/pull/792",
+        "title": "feat: support TypeScript 7.1",
+        "kind": "pull request",
+        "state": "merged",
+        "reactions": 0,
+        "comments": 1,
+        "updated": "2026-12-17",
+        "closed": "2026-12-17"
+      },
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/huozhi/bunchee#readme",
+        "summary": "Declaration files are made with the tsc of the TypeScript version the project installs: 5, 6 or 7."
+      },
+      "npm": {
+        "latest": "7.2.1",
+        "published": "2026-12-22",
+        "peer_typescript": "^5.0 || ^6.0 || ^7.0",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": false,
+        "dist_tags": {
+          "beta": {
+            "version": "7.0.0-beta.3",
+            "published": "2026-07-31",
+            "peer_typescript": "^5.0 || ^6.0 || ^7.0",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": false
+          },
+          "next": {
+            "version": "2.0.0-beta.5",
+            "published": "2022-08-29",
+            "peer_typescript": ">= 3.7.0",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "rc": {
+            "version": "6.0.0-rc.1",
+            "published": "2024-11-24",
+            "peer_typescript": "^4.1 || ^5.0",
+            "dep_typescript": null,
+            "peer_admits_ts7": false,
+            "peer_open_ended": false
+          }
+        }
+      },
+      "ts7_ready_release": {
+        "tag": "latest",
+        "version": "7.2.1",
+        "evidence": "release notes of 7.2.0 name TypeScript 7.1; peer range includes 7",
+        "evidence_url": "https://github.com/huozhi/bunchee/releases/tag/v7.2.0"
+      },
+      "notes": "7.2.0 (17 Dec 2026) added TypeScript 7.1 and replaced rollup-plugin-dts with its own declaration bundler, which runs the tsc command of the TypeScript in your project."
+    },
+    "vercel-ncc": {
+      "repo": "vercel/ncc",
+      "issue": {
+        "url": "https://github.com/vercel/ncc/issues/1336",
+        "title": "Typescript 7 support",
+        "kind": "issue",
+        "state": "open",
+        "reactions": 3,
+        "comments": 5,
+        "updated": "2026-12-22"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/vercel/ncc/pull/926",
+          "title": "major: replace `ts-loader` with swc",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 12,
+          "comments": 11,
+          "updated": "2026-05-12",
+          "draft": true
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/vercel/ncc/issues/1336#issuecomment-4973931412",
+        "summary": "In July 2026 a maintainer wrote that this might need to wait for TypeScript 7.1; no later maintainer answer was found."
+      },
+      "npm": {
+        "latest": "0.45.1",
+        "published": "2026-12-11",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {}
+      },
+      "ts7_ready_release": null,
+      "notes": "ncc bundles ts-loader 9 and uses the TypeScript of your project. On 22 Dec 2026 a user reported that ncc 0.45.1 still fails with typescript 7.1.2, and explained why moving to ts-loader 10 is not a drop-in change."
+    },
+    "ts-checker-rspack-plugin": {
+      "repo": "rstackjs/ts-checker-rspack-plugin",
+      "issue": {
+        "url": "https://github.com/rstackjs/ts-checker-rspack-plugin/issues/34",
+        "title": "support: tsgo",
+        "kind": "issue",
+        "state": "closed",
+        "reactions": 9,
+        "comments": 11,
+        "updated": "2026-06-11",
+        "closed": "2026-06-08",
+        "closed_as": "completed"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/rstackjs/ts-checker-rspack-plugin/issues/127",
+          "title": "TypeScript 7: build mode fails with unbuilt project references",
+          "kind": "issue",
+          "state": "closed",
+          "reactions": 2,
+          "comments": 1,
+          "updated": "2026-10-26",
+          "closed": "2026-10-26",
+          "closed_as": "completed"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/rstackjs/ts-checker-rspack-plugin#typescript-7-support",
+        "summary": "The plugin picks the native checker by itself when the project has TypeScript 7 or later; no option is needed."
+      },
+      "npm": {
+        "latest": "2.0.1",
+        "published": "2026-12-17",
+        "peer_typescript": ">=5.8.0",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": true,
+        "dist_tags": {
+          "beta": {
+            "version": "1.0.0-beta.0",
+            "published": "2024-11-24",
+            "peer_typescript": ">3.6.0",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          }
+        }
+      },
+      "ts7_ready_release": {
+        "tag": "latest",
+        "version": "2.0.1",
+        "evidence": "2.0.0 release notes: uses the native checker on TypeScript 7 and later",
+        "evidence_url": "https://github.com/rstackjs/ts-checker-rspack-plugin/releases/tag/v2.0.0"
+      },
+      "notes": "Version 2.0.0 (14 Dec 2026) needs TypeScript 5.8 or later and Rspack 2, and no longer accepts @typescript/native-preview. On TypeScript 7 it starts the native checker as a separate process for each check."
+    },
+    "vitejs-plugin-vue": {
+      "repo": "vuejs/core",
+      "issue": {
+        "url": "https://github.com/vuejs/core/issues/15997",
+        "title": "compiler-sfc: imported prop types can't be resolved when `typescript` is 7.x",
+        "kind": "issue",
+        "state": "open",
+        "reactions": 0,
+        "comments": 1,
+        "updated": "2026-12-18"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/vuejs/core/pull/16756",
+          "title": "fix(compiler-sfc): resolve type imports with TypeScript 7.1",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 3,
+          "comments": 3,
+          "updated": "2026-12-20"
+        },
+        {
+          "url": "https://github.com/vuejs/core/pull/15999",
+          "title": "fix(compiler-sfc): support resolving type imports with TypeScript 7",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 0,
+          "comments": 3,
+          "updated": "2026-10-28"
+        },
+        {
+          "url": "https://github.com/vuejs/core/pull/15085",
+          "title": "fix(compiler-sfc): support TypeScript 7",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 6,
+          "comments": 7,
+          "updated": "2026-07-15"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/vuejs/core/pull/15999#issuecomment-6430290272",
+        "summary": "In October 2026 a maintainer preferred to wait for stable TypeScript 7.1 and then use its new API."
+      },
+      "npm": {
+        "latest": "6.1.2",
+        "published": "2026-12-18",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "alpha": {
+            "version": "5.0.0-alpha.0",
+            "published": "2023-11-28",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "beta": {
+            "version": "6.0.0-beta.2",
+            "published": "2025-06-06",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "previous": {
+            "version": "4.6.2",
+            "published": "2023-12-31",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        },
+        "via": [
+          {
+            "package": "@vue/compiler-sfc",
+            "version": "3.5.48",
+            "published": "2026-12-18",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        ]
+      },
+      "ts7_ready_release": null,
+      "notes": "The code that reads imported prop types is in @vue/compiler-sfc, so the issues are in vuejs/core. They concern defineProps with a type imported from another file; the reporter notes that props declared inline compile. A pull request that uses the TypeScript 7.1 API (#16756) is open since 20 Dec 2026."
+    },
+    "sveltejs-package": {
+      "repo": "sveltejs/kit",
+      "issue": {
+        "url": "https://github.com/sveltejs/kit/pull/18093",
+        "title": "breaking(package): emit JavaScript and declarations in one TypeScript 7.1 project",
+        "kind": "pull request",
+        "state": "merged",
+        "reactions": 0,
+        "comments": 3,
+        "updated": "2026-12-22",
+        "closed": "2026-12-22"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/sveltejs/kit/pull/18100",
+          "title": "fix(package): depend on TypeScript directly instead of requiring it as a peer",
+          "kind": "pull request",
+          "state": "merged",
+          "reactions": 0,
+          "comments": 1,
+          "updated": "2026-12-22",
+          "closed": "2026-12-22"
+        },
+        {
+          "url": "https://github.com/sveltejs/kit/pull/18036",
+          "title": "breaking: require typescript 7.1 in `@sveltejs/package`",
+          "kind": "pull request",
+          "state": "closed",
+          "reactions": 20,
+          "comments": 19,
+          "updated": "2026-12-21",
+          "closed": "2026-12-21"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/sveltejs/kit/releases/tag/%40sveltejs/package%404.0.0",
+        "summary": "Version 4 needs TypeScript 7.1 or later, Svelte 5 and Node.js ^24.22.0 or >=26.9.0, and writes runtime files and declarations to separate folders."
+      },
+      "npm": {
+        "latest": "4.0.1",
+        "published": "2026-12-22",
+        "peer_typescript": null,
+        "dep_typescript": "^7.1.0",
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "next": {
+            "version": "3.0.0-next.8",
+            "published": "2026-09-08",
+            "peer_typescript": "^6.0.0",
+            "dep_typescript": null,
+            "peer_admits_ts7": false,
+            "peer_open_ended": false
+          }
+        }
+      },
+      "ts7_ready_release": {
+        "tag": "latest",
+        "version": "4.0.1",
+        "evidence": "release notes: version 4 requires TypeScript 7.1",
+        "evidence_url": "https://github.com/sveltejs/kit/releases/tag/%40sveltejs/package%404.0.0"
+      },
+      "notes": "4.0.0 (22 Dec 2026) moved to the TypeScript 7.1 API and dropped TypeScript 6 and Svelte 3 and 4. 4.0.1, released the same day, depends on typescript ^7.1.0 itself, so it also runs in projects that keep TypeScript 6 for other tools."
+    },
+    "ng-packagr": {
+      "repo": "ng-packagr/ng-packagr",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://www.npmjs.com/package/ng-packagr",
+        "summary": "npm marks the package as deprecated and points to the Angular CLI library builder (@angular/build:library)."
+      },
+      "npm": {
+        "latest": "22.3.0",
+        "published": "2026-11-18",
+        "peer_typescript": ">=6.0 <6.1",
+        "dep_typescript": null,
+        "peer_admits_ts7": false,
+        "peer_open_ended": false,
+        "deprecated": "This package is deprecated. Use the Angular CLI library builder (@angular/build:library) instead.",
+        "dist_tags": {
+          "next": {
+            "version": "22.4.0-next.0",
+            "published": "2026-12-02",
+            "peer_typescript": ">=6.0 <6.1",
+            "dep_typescript": null,
+            "peer_admits_ts7": false,
+            "peer_open_ended": false
+          }
+        }
+      },
+      "ts7_ready_release": null,
+      "notes": "No TypeScript 7 issue was found in the repository. The current release and the next tag both accept only TypeScript 6.0 (>=6.0 <6.1), the same range as Angular 22.",
+      "related_package": {
+        "package": "@angular/build",
+        "tag": "latest",
+        "why": "holds the library builder that the deprecation notice points to",
+        "version": "22.3.2",
+        "peer_typescript": ">=6.0 <6.1"
+      }
+    },
+    "nx-js": {
+      "repo": "nrwl/nx",
+      "issue": {
+        "url": "https://github.com/nrwl/nx/issues/36104",
+        "title": "@nx/js/typescript plugin & @nx/js:typescript-sync generator break with TypeScript 7.0 native (typescript@rc)",
+        "kind": "issue",
+        "state": "closed",
+        "reactions": 5,
+        "comments": 5,
+        "updated": "2026-10-15",
+        "closed": "2026-06-30",
+        "closed_as": "completed"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/nrwl/nx/issues/36306",
+          "title": "Nx breaks with TypeScript 7: programmatic API completely restructured",
+          "kind": "issue",
+          "state": "closed",
+          "reactions": 8,
+          "comments": 4,
+          "updated": "2026-10-02",
+          "closed": "2026-09-01",
+          "closed_as": "duplicate"
+        },
+        {
+          "url": "https://github.com/nrwl/nx/pull/37960",
+          "title": "feat(core): prepare Nx's TypeScript API calls for TypeScript 7.1",
+          "kind": "pull request",
+          "state": "merged",
+          "reactions": 0,
+          "comments": 5,
+          "updated": "2026-12-09",
+          "closed": "2026-12-03"
+        },
+        {
+          "url": "https://github.com/nrwl/nx/pull/38240",
+          "title": "feat(core): adapt Nx's TypeScript API calls to the TypeScript 7.1 RC",
+          "kind": "pull request",
+          "state": "merged",
+          "reactions": 0,
+          "comments": 5,
+          "updated": "2026-12-13",
+          "closed": "2026-12-07"
+        },
+        {
+          "url": "https://github.com/nrwl/nx/pull/38285",
+          "title": "feat(core): prepare Nx's published type declarations for TypeScript 7.1",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 0,
+          "comments": 3,
+          "updated": "2026-12-12"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://nx.dev/docs/kb/typescript-7",
+        "summary": "Install the TypeScript 6 compatibility package under the name typescript and TypeScript 7 as @typescript/native: Nx uses the first, your tsc tasks use the second."
+      },
+      "npm": {
+        "latest": "24.1.1",
+        "published": "2026-12-03",
+        "peer_typescript": "^5.8.0 || ^6.0.0",
+        "dep_typescript": null,
+        "peer_admits_ts7": false,
+        "peer_open_ended": false,
+        "dist_tags": {
+          "canary": {
+            "version": "24.2.0-canary.20261208-a946edc",
+            "published": "2026-12-08",
+            "peer_typescript": "^5.8.0 || ^6.0.0",
+            "dep_typescript": null,
+            "peer_admits_ts7": false,
+            "peer_open_ended": false
+          },
+          "next": {
+            "version": "24.2.0-beta.6",
+            "published": "2026-12-12",
+            "peer_typescript": "^5.9.0 || ^6.0.0",
+            "dep_typescript": null,
+            "peer_admits_ts7": false,
+            "peer_open_ended": false
+          },
+          "previous": {
+            "version": "23.3.3",
+            "published": "2026-11-21",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "pull-request": {
+            "version": "24.2.0-pr.36527.421b370",
+            "published": "2026-12-11",
+            "peer_typescript": "^5.8.0 || ^6.0.0",
+            "dep_typescript": null,
+            "peer_admits_ts7": false,
+            "peer_open_ended": false
+          }
+        }
+      },
+      "ts7_ready_release": null,
+      "notes": "Nx's code was adapted to the TypeScript 7.1 API in December 2026 (#37960, #38240), but on 7 Dec the pull request said Nx does not declare TypeScript 7.1 yet. The peer range still ends at 6, also on the next tag; a pull request for its type declarations (#38285) is open."
+    },
+    "stryker-typescript-checker": {
+      "repo": "stryker-mutator/stryker-js",
+      "issue": {
+        "url": "https://github.com/stryker-mutator/stryker-js/issues/6110",
+        "title": "TypeScript 7 migration strategy",
+        "kind": "issue",
+        "state": "open",
+        "reactions": 12,
+        "comments": 5,
+        "updated": "2026-12-21"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/stryker-mutator/stryker-js/pull/6393",
+          "title": "feat(typescript-checker): support the TypeScript 7.1 compiler API",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 0,
+          "comments": 3,
+          "updated": "2026-12-21"
+        },
+        {
+          "url": "https://github.com/stryker-mutator/stryker-js/issues/6112",
+          "title": "Support mutant grouping with TypeScript 7",
+          "kind": "issue",
+          "state": "open",
+          "reactions": 0,
+          "comments": 3,
+          "updated": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/stryker-mutator/stryker-js/pull/6341",
+          "title": "fix(typescript-checker): fix loading the TypeScript 7.0 native preview",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 0,
+          "comments": 1,
+          "updated": "2026-12-18"
+        },
+        {
+          "url": "https://github.com/stryker-mutator/stryker-js/pull/6231",
+          "title": "fix(core): support typescript 7 in tsconfig preprocessing",
+          "kind": "pull request",
+          "state": "merged",
+          "reactions": 4,
+          "comments": 3,
+          "updated": "2026-12-21",
+          "closed": "2026-12-18"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/stryker-mutator/stryker-js/pull/6393#issuecomment-7918077839",
+        "summary": "On 21 Dec 2026 a maintainer called TypeScript 7.1 a priority for the team and agreed to drop the 7.0 preview API in favour of the 7.1 one."
+      },
+      "npm": {
+        "latest": "10.2.0",
+        "published": "2026-12-18",
+        "peer_typescript": ">=3.6",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": true,
+        "dist_tags": {
+          "next": {
+            "version": "6.4.0-beta.3",
+            "published": "2023-01-17",
+            "peer_typescript": ">=3.6",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          }
+        }
+      },
+      "ts7_ready_release": null,
+      "notes": "A pull request for the TypeScript 7.1 API (#6393) is open since 18 Dec 2026. The peer range (>=3.6) is open-ended, so its own range does not stop the install."
+    },
+    "typescript-language-server": {
+      "repo": "typescript-language-server/typescript-language-server",
+      "issue": {
+        "url": "https://github.com/typescript-language-server/typescript-language-server/issues/1110",
+        "title": "Silent fallback to unrelated global TypeScript when workspace uses TypeScript 7 (no tsserver.js)",
+        "kind": "issue",
+        "state": "closed",
+        "reactions": 9,
+        "comments": 0,
+        "updated": "2026-08-20",
+        "closed": "2026-08-20",
+        "closed_as": "completed"
+      },
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/typescript-language-server/typescript-language-server#installing",
+        "summary": "The README installs typescript@6 with it and says that TypeScript 7, which has its own language server, will hopefully replace this project."
+      },
+      "npm": {
+        "latest": "6.1.0",
+        "published": "2026-11-12",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "logs": {
+            "version": "3.3.3-0",
+            "published": "2023-09-06",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        }
+      },
+      "ts7_ready_release": null,
+      "notes": "The server is a layer over tsserver, which TypeScript 7 no longer ships. Since 6.0.0 (20 Aug 2026) it tells the editor when the project's TypeScript has no tsserver. The linked issue asked only for that message."
+    },
+    "prettier": {
+      "repo": "prettier/prettier",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": null,
+      "npm": {
+        "latest": "3.10.3",
+        "published": "2026-12-14",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "next": {
+            "version": "4.0.0-alpha.13",
+            "published": "2025-11-18",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        }
+      },
+      "ts7_ready_release": null,
+      "notes": "No issue about running Prettier next to TypeScript 7 was found. Prettier bundles its own TypeScript parser and declares no dependency on the typescript package."
+    },
+    "arethetypeswrong": {
+      "repo": "arethetypeswrong/arethetypeswrong.github.io",
+      "issue": {
+        "url": "https://github.com/arethetypeswrong/arethetypeswrong.github.io/issues/254",
+        "title": "update typescript version?",
+        "kind": "issue",
+        "state": "open",
+        "reactions": 9,
+        "comments": 8,
+        "updated": "2026-06-22"
+      },
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/arethetypeswrong/arethetypeswrong.github.io/issues/254#issuecomment-4772358047",
+        "summary": "In June 2026 a maintainer wrote that the tool uses many internal TypeScript functions, and that moving to 7 was not quite possible yet and would be a bigger rewrite."
+      },
+      "npm": {
+        "latest": "0.18.6",
+        "published": "2026-12-12",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {},
+        "via": [
+          {
+            "package": "@arethetypeswrong/core",
+            "version": "0.18.5",
+            "published": "2026-07-09",
+            "peer_typescript": null,
+            "dep_typescript": "5.6.1-rc",
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        ]
+      },
+      "ts7_ready_release": null,
+      "notes": "The linked issue asks for a newer TypeScript in general. The checks run on an exact, bundled version (5.6.1-rc in @arethetypeswrong/core), so your typescript version does not change what they use."
+    },
+    "ts-unused-exports": {
+      "repo": "pzavolinsky/ts-unused-exports",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": null,
+      "npm": {
+        "latest": "11.0.1",
+        "published": "2024-11-25",
+        "peer_typescript": ">=3.8.3",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": true,
+        "dist_tags": {}
+      },
+      "ts7_ready_release": null,
+      "notes": "No TypeScript 7 issue was found in the repository. The last release is from November 2024, and its peer range (>=3.8.3) is open-ended, so its own range does not stop the install."
+    },
+    "ts-prune": {
+      "repo": "nadeesha/ts-prune",
+      "issue": null,
+      "other_issues": [
+        {
+          "url": "https://github.com/nadeesha/ts-prune/pull/245",
+          "title": "Modernize ts-prune with tested dependency reductions",
+          "kind": "pull request",
+          "state": "merged",
+          "reactions": 0,
+          "comments": 0,
+          "updated": "2026-09-14",
+          "closed": "2026-09-14"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/nadeesha/ts-prune#readme",
+        "summary": "The README says TypeScript 7 is deferred for the project's own build, and that the analysis uses the compiler bundled with ts-morph."
+      },
+      "npm": {
+        "latest": "0.10.3",
+        "published": "2021-12-12",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {},
+        "via": [
+          {
+            "package": "ts-morph",
+            "version": "29.0.1",
+            "published": "2026-12-22",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        ]
+      },
+      "ts7_ready_release": null,
+      "notes": "No TypeScript 7 issue was found. The last npm release (0.10.3) is from December 2021 and uses the TypeScript bundled in ts-morph 13, not yours. The repository is active again: a large update was merged in September 2026 (#245) and the last commit is from 5 Dec 2026, but none of it is on npm yet."
+    },
+    "hey-api-openapi-ts": {
+      "repo": "hey-api/hey-api",
+      "issue": {
+        "url": "https://github.com/hey-api/hey-api/issues/4235",
+        "title": "TypeScript 7 support (solution)",
+        "kind": "issue",
+        "state": "open",
+        "reactions": 55,
+        "comments": 24,
+        "updated": "2026-12-13"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/hey-api/hey-api/issues/4507",
+          "title": "TypeScript 7.1 support: bundled declaration errors and Node18/Node20 module detection",
+          "kind": "issue",
+          "state": "open",
+          "reactions": 0,
+          "comments": 3,
+          "updated": "2026-12-19"
+        },
+        {
+          "url": "https://github.com/hey-api/hey-api/pull/4236",
+          "title": "fix(openapi-ts): support TypeScript 7 consumers",
+          "kind": "pull request",
+          "state": "closed",
+          "reactions": 4,
+          "comments": 5,
+          "updated": "2026-07-09",
+          "closed": "2026-07-09"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/hey-api/hey-api/issues/4235#issuecomment-4927839115",
+        "summary": "The maintainer answered with the pre-release: install @hey-api/openapi-ts@next and pin the version that works for you."
+      },
+      "npm": {
+        "latest": "0.99.0",
+        "published": "2026-06-22",
+        "peer_typescript": ">=5.5.3 || >=6.0.0 || 6.0.1-rc",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": true,
+        "dist_tags": {
+          "next": {
+            "version": "0.0.0-next-20260930190945",
+            "published": "2026-09-30",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        }
+      },
+      "ts7_ready_release": {
+        "tag": "next",
+        "version": "0.0.0-next-20260930190945",
+        "evidence": "the maintainer says the pre-release removes the dependency on TypeScript",
+        "evidence_url": "https://github.com/hey-api/hey-api/issues/4235#issuecomment-4934375421"
+      },
+      "notes": "The stable 0.99.0 (June 2026) uses the old compiler API although its peer range admits TypeScript 7. The next tag (30 Sep 2026) no longer depends on typescript; an open report (#4507) lists errors in its type declarations on 7.1 when skipLibCheck is off. Because its version starts with 0.0.0, security tools flag it for an advisory fixed in 0.97.3 (GHSA-hhx9-57xq-r5rw)."
+    },
+    "protobuf-ts": {
+      "repo": "timostamm/protobuf-ts",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": null,
+      "npm": {
+        "latest": "2.11.1",
+        "published": "2025-06-18",
+        "peer_typescript": null,
+        "dep_typescript": "^3.9",
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "next": {
+            "version": "2.2.3-alpha.1",
+            "published": "2022-03-15",
+            "peer_typescript": null,
+            "dep_typescript": "^3.9",
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        },
+        "via": [
+          {
+            "package": "@bufbuild/protoplugin",
+            "version": "2.17.0",
+            "published": "2026-11-05",
+            "peer_typescript": null,
+            "dep_typescript": "5.4.5",
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        ]
+      },
+      "ts7_ready_release": null,
+      "notes": "No TypeScript 7 issue was found in the repository. The plugin depends on its own TypeScript (^3.9), so npm can install that copy next to TypeScript 7."
+    },
+    "protoc-gen-es": {
+      "repo": "bufbuild/protobuf-es",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": null,
+      "npm": {
+        "latest": "2.17.0",
+        "published": "2026-11-05",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "legacy": {
+            "version": "1.10.1",
+            "published": "2025-04-17",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        },
+        "via": [
+          {
+            "package": "@bufbuild/protoplugin",
+            "version": "2.17.0",
+            "published": "2026-11-05",
+            "peer_typescript": null,
+            "dep_typescript": "5.4.5",
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        ]
+      },
+      "ts7_ready_release": null,
+      "notes": "No TypeScript 7 issue was found in the repository. The plugin framework it uses, @bufbuild/protoplugin, depends on an exact TypeScript version (5.4.5), so your typescript version does not change what it runs."
+    },
+    "quicktype": {
+      "repo": "glideapps/quicktype",
+      "issue": {
+        "url": "https://github.com/glideapps/quicktype/pull/2953",
+        "title": "build(deps): bump typescript from 5.9.3 to 7.0.2",
+        "kind": "pull request",
+        "state": "closed",
+        "reactions": 0,
+        "comments": 2,
+        "updated": "2026-07-20",
+        "closed": "2026-07-20"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/glideapps/quicktype/pull/2915",
+          "title": "TypeScript dependency cleanups: latest compiler, devDeps, exact input pin, dead artifact removal",
+          "kind": "pull request",
+          "state": "merged",
+          "reactions": 0,
+          "comments": 0,
+          "updated": "2026-07-12",
+          "closed": "2026-07-12"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/glideapps/quicktype/pull/2953#issuecomment-5022147285",
+        "summary": "A maintainer wrote that the exact TypeScript version for reading TypeScript input is intentional and that version 7 is not wanted there."
+      },
+      "npm": {
+        "latest": "26.0.0",
+        "published": "2026-07-20",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "pre": {
+            "version": "26.0.0-pre1",
+            "published": "2026-07-20",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        },
+        "via": [
+          {
+            "package": "quicktype-typescript-input",
+            "version": "26.0.0",
+            "published": "2026-07-20",
+            "peer_typescript": null,
+            "dep_typescript": "5.9.3",
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        ]
+      },
+      "ts7_ready_release": null,
+      "notes": "The linked item is an automated update that was closed on purpose. TypeScript input is read by quicktype-typescript-input, which depends on an exact TypeScript version (5.9.3)."
+    },
+    "typescript-transform-paths": {
+      "repo": "LeDDGroup/typescript-transform-paths",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/LeDDGroup/typescript-transform-paths#readme",
+        "summary": "The README names ts-patch as the way to use the transformer with tsc."
+      },
+      "npm": {
+        "latest": "4.0.0",
+        "published": "2026-05-17",
+        "peer_typescript": ">=5",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": true,
+        "dist_tags": {
+          "alpha": {
+            "version": "3.4.0-alpha",
+            "published": "2021-09-18",
+            "peer_typescript": ">=3.6.5",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "beta": {
+            "version": "4.0.0-beta.2",
+            "published": "2025-11-06",
+            "peer_typescript": ">=5",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "beta1": {
+            "version": "2.1.0-beta1",
+            "published": "2020-11-27",
+            "peer_typescript": ">=3.6.5",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "beta2": {
+            "version": "2.1.0-beta2",
+            "published": "2020-11-27",
+            "peer_typescript": ">=3.6.5",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "test": {
+            "version": "3.5.3-20241222-065611-bce1be7",
+            "published": "2024-12-22",
+            "peer_typescript": ">=3.6.5",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "testing": {
+            "version": "3.4.10-1723087060.2b01c26",
+            "published": "2024-08-08",
+            "peer_typescript": ">=3.6.5",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          }
+        },
+        "via": [
+          {
+            "package": "ts-patch",
+            "version": "4.0.1",
+            "published": "2026-05-01",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        ]
+      },
+      "ts7_ready_release": null,
+      "notes": "No TypeScript 7 issue was found in the repository. With tsc, the transformer needs ts-patch, which changes the JavaScript files of the installed TypeScript compiler, so what ts-patch cannot patch stops this tool too. The peer range (>=5) is open-ended, so its own range does not stop the install."
+    },
+    "typescript-vfs": {
+      "repo": "microsoft/TypeScript-Website",
+      "issue": {
+        "url": "https://github.com/microsoft/TypeScript-Website/issues/3743",
+        "title": "@typescript/vfs: Add support for the TypeScript 7.1.2 API",
+        "kind": "issue",
+        "state": "closed",
+        "reactions": 0,
+        "comments": 2,
+        "updated": "2026-12-22",
+        "closed": "2026-12-22",
+        "closed_as": "not planned"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/microsoft/TypeScript-Website/pull/3646",
+          "title": "fix(typescript-vfs): resolve lib dir via getDefaultLibFilePath so re-export wrappers (@typescript/typescript6) work",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 0,
+          "comments": 0,
+          "updated": "2026-09-03",
+          "draft": true
+        },
+        {
+          "url": "https://github.com/microsoft/TypeScript-Website/issues/3645",
+          "title": "createDefaultMapFromNodeModules can't find lib.*.d.ts under the official @typescript/typescript6 (TS 7 side-by-side) wrapper",
+          "kind": "issue",
+          "state": "closed",
+          "reactions": 0,
+          "comments": 1,
+          "updated": "2026-09-03",
+          "closed": "2026-09-03",
+          "closed_as": "completed"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/microsoft/TypeScript-Website/issues/3743#issuecomment-7938959910",
+        "summary": "A TypeScript team member asked why this would be needed, because the main typescript package now has its own file system interface (typescript/fs)."
+      },
+      "npm": {
+        "latest": "1.6.6",
+        "published": "2026-11-04",
+        "peer_typescript": "*",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": true,
+        "dist_tags": {}
+      },
+      "ts7_ready_release": null,
+      "notes": "The request was closed on the day it was opened, 22 Dec 2026. The peer range is *, so its own range does not stop the install. An open pull request (#3646) concerns finding the lib files when typescript is the TypeScript 6 compatibility package."
+    },
+    "ts-api-utils": {
+      "repo": "typescript-eslint/ts-api-utils",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/typescript-eslint/ts-api-utils#readme",
+        "summary": "The README says the library will not work with TypeScript 7 for the foreseeable future, because the future of the native API is unknown."
+      },
+      "npm": {
+        "latest": "2.5.0",
+        "published": "2026-03-19",
+        "peer_typescript": ">=4.8.4",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": true,
+        "dist_tags": {
+          "beta": {
+            "version": "1.0.0-beta",
+            "published": "2023-06-15",
+            "peer_typescript": ">=4.2.0",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "rc": {
+            "version": "3.0.0-rc.1",
+            "published": "2026-03-21",
+            "peer_typescript": ">=5.5.2 <7",
+            "dep_typescript": null,
+            "peer_admits_ts7": false,
+            "peer_open_ended": false
+          }
+        }
+      },
+      "ts7_ready_release": null,
+      "notes": "No TypeScript 7 issue was found in the repository. The current release's peer range (>=4.8.4) is open-ended, so its own range does not stop the install; the 3.0 release candidate (March 2026) caps it below 7."
+    },
+    "mikro-orm-reflection": {
+      "repo": "mikro-orm/mikro-orm",
+      "issue": {
+        "url": "https://github.com/mikro-orm/mikro-orm/issues/8667",
+        "title": "metadata provider based on the TypeScript 7 API?",
+        "kind": "issue",
+        "state": "open",
+        "reactions": 0,
+        "comments": 0,
+        "updated": "2026-11-10"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/mikro-orm/mikro-orm/pull/8684",
+          "title": "feat(core): add `TypeScriptMetadataProvider` based on the TypeScript 7 API",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 0,
+          "comments": 1,
+          "updated": "2026-12-18",
+          "draft": true
+        },
+        {
+          "url": "https://github.com/mikro-orm/mikro-orm/pull/8668",
+          "title": "feat(reflection-typescript): add `TypeScriptApiMetadataProvider` based on the TypeScript 7 API",
+          "kind": "pull request",
+          "state": "open",
+          "reactions": 0,
+          "comments": 7,
+          "updated": "2026-11-17"
+        },
+        {
+          "url": "https://github.com/mikro-orm/mikro-orm/issues/8965",
+          "title": "TS2719 when forwarding `Loaded<Entity, Hint>` through a generic wrapper with TypeScript 7 since 7.2.15",
+          "kind": "issue",
+          "state": "open",
+          "reactions": 0,
+          "comments": 1,
+          "updated": "2026-12-21"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/mikro-orm/mikro-orm/pull/8668#issuecomment-6940388764",
+        "summary": "In November 2026 the maintainer did not want to merge a provider on the new API before TypeScript 7.1 was stable."
+      },
+      "npm": {
+        "latest": "7.2.16",
+        "published": "2026-12-18",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "latest-v6": {
+            "version": "6.6.21",
+            "published": "2026-12-16",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "next": {
+            "version": "7.2.16-dev.8",
+            "published": "2026-12-18",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "next-5-x": {
+            "version": "5.9.8-dev.4",
+            "published": "2024-02-04",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "next-6-x": {
+            "version": "6.0.0-dev.129",
+            "published": "2023-11-05",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "next-v6": {
+            "version": "6.6.21-dev.0",
+            "published": "2026-12-15",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "next-v7": {
+            "version": "7.3.0-dev.30",
+            "published": "2026-12-13",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "rc": {
+            "version": "7.0.0-rc.3",
+            "published": "2026-03-03",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "v7": {
+            "version": "7.0.0-dev.338",
+            "published": "2026-03-10",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        },
+        "via": [
+          {
+            "package": "ts-morph",
+            "version": "29.0.1",
+            "published": "2026-12-22",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        ]
+      },
+      "ts7_ready_release": null,
+      "notes": "The package reads entities with ts-morph 28, which carries its own TypeScript 6. Pull requests for a provider on the TypeScript 7.1 API are open (#8684, #8668). A separate open report (#8965) is about MikroORM's types on TypeScript 7 since 7.2.15."
+    },
+    "zod": {
+      "repo": "colinhacks/zod",
+      "issue": {
+        "url": "https://github.com/colinhacks/zod/issues/6637",
+        "title": "TS5115 \"infinitely circular\" on `.catchall(z.json())` with the TypeScript 7.1 nightlies",
+        "kind": "issue",
+        "state": "closed",
+        "reactions": 2,
+        "comments": 2,
+        "updated": "2026-10-09",
+        "closed": "2026-10-09",
+        "closed_as": "completed"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/colinhacks/zod/pull/6345",
+          "title": "ci: build with pinned TypeScript, add TS 6 and 7 legs",
+          "kind": "pull request",
+          "state": "merged",
+          "reactions": 2,
+          "comments": 0,
+          "updated": "2026-08-08",
+          "closed": "2026-08-08"
+        },
+        {
+          "url": "https://github.com/colinhacks/zod/issues/6185",
+          "title": "CI: `pnpm build` fails on every PR since TypeScript 7.0.2 became `latest` (zshy crash)",
+          "kind": "issue",
+          "state": "closed",
+          "reactions": 1,
+          "comments": 1,
+          "updated": "2026-08-08",
+          "closed": "2026-08-08",
+          "closed_as": "completed"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://zod.dev",
+        "summary": "The documentation says Zod is tested against TypeScript 5.5 and later, with strict mode on."
+      },
+      "npm": {
+        "latest": "4.6.7",
+        "published": "2026-10-12",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "alpha": {
+            "version": "3.25.68-alpha.11",
+            "published": "2025-06-24",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "beta": {
+            "version": "4.1.13-beta.0",
+            "published": "2025-10-15",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "canary": {
+            "version": "4.5.0-canary.20260828T171753",
+            "published": "2026-08-28",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "next": {
+            "version": "3.25.0-beta.20250519T094321",
+            "published": "2025-05-19",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        }
+      },
+      "ts7_ready_release": null,
+      "notes": "The linked error, seen on TypeScript 7.1 nightlies, was fixed in 4.6.6 (11 Oct 2026). The project's test matrix runs TypeScript 5.5, 6 and the latest release. Zod declares no typescript peer range."
+    },
+    "effect": {
+      "repo": "Effect-TS/effect",
+      "issue": {
+        "url": "https://github.com/Effect-TS/effect/pull/10306",
+        "title": "Fix type errors reported by TypeScript 7.1",
+        "kind": "pull request",
+        "state": "merged",
+        "reactions": 0,
+        "comments": 2,
+        "updated": "2026-11-02",
+        "closed": "2026-11-02"
+      },
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/Effect-TS/effect#readme",
+        "summary": "The README asks for TypeScript 5.9 or later in strict mode and recommends TypeScript 7 with Effect's own tooling."
+      },
+      "npm": {
+        "latest": "4.2.1",
+        "published": "2026-12-06",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "beta": {
+            "version": "4.0.0-beta.107",
+            "published": "2026-08-10",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "prev": {
+            "version": "3.22.6",
+            "published": "2026-12-02",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "rc": {
+            "version": "4.0.0-rc.118",
+            "published": "2026-09-28",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "snapshot": {
+            "version": "0.0.0-snapshot-6ebc752baf28354006ca2a0ae783a5bccf5de9ad",
+            "published": "2024-07-15",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "staging": {
+            "version": "4.2.1",
+            "published": "2026-12-06",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        }
+      },
+      "ts7_ready_release": {
+        "tag": "latest",
+        "version": "4.2.1",
+        "evidence": "the README recommends TypeScript 7",
+        "evidence_url": "https://github.com/Effect-TS/effect#readme"
+      },
+      "notes": "The linked pull request (2 Nov 2026) fixed type errors that TypeScript 7.1 reported in Effect's own source. Effect declares no typescript peer range."
+    },
+    "type-fest": {
+      "repo": "sindresorhus/type-fest",
+      "issue": {
+        "url": "https://github.com/sindresorhus/type-fest/issues/1525",
+        "title": "`SetOptional`, `SetRequired`, `SetReadonly`: Type-checking runs out of memory on TypeScript 7 when the keys are a generic `ConditionalKeys`",
+        "kind": "issue",
+        "state": "closed",
+        "reactions": 0,
+        "comments": 0,
+        "updated": "2026-11-17",
+        "closed": "2026-11-17",
+        "closed_as": "completed"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/sindresorhus/type-fest/issues/1526",
+          "title": "`Exact`: Type-checking is about 20 times slower, and a valid argument is rejected, when the parameter has an index signature and the input contains a generic",
+          "kind": "issue",
+          "state": "closed",
+          "reactions": 0,
+          "comments": 1,
+          "updated": "2026-11-18",
+          "closed": "2026-11-18",
+          "closed_as": "completed"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://github.com/sindresorhus/type-fest#install",
+        "summary": "type-fest 6 requires TypeScript 6 or later and strict mode."
+      },
+      "npm": {
+        "latest": "6.0.3",
+        "published": "2026-11-19",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {}
+      },
+      "ts7_ready_release": null,
+      "notes": "Two reports about slow or endless type checking on TypeScript 7 were closed in November 2026, with fixes in 6.0.1 to 6.0.3. The main test workflow runs TypeScript 6.0 and 7.0. type-fest declares no typescript peer range."
+    },
+    "trpc-server": {
+      "repo": "trpc/trpc",
+      "issue": {
+        "url": "https://github.com/trpc/trpc/pull/8323",
+        "title": "chore(deps): update typescript to 7.1.2",
+        "kind": "pull request",
+        "state": "merged",
+        "reactions": 0,
+        "comments": 3,
+        "updated": "2026-12-20",
+        "closed": "2026-12-18"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/trpc/trpc/pull/7824",
+          "title": "build: the workspace catalog's TypeScript is 7.1.0-beta too",
+          "kind": "pull request",
+          "state": "merged",
+          "reactions": 0,
+          "comments": 2,
+          "updated": "2026-11-03",
+          "closed": "2026-11-02"
+        },
+        {
+          "url": "https://github.com/trpc/trpc/pull/7432",
+          "title": "chore: upgrade to TypeScript 7",
+          "kind": "pull request",
+          "state": "closed",
+          "reactions": 1,
+          "comments": 6,
+          "updated": "2026-09-13",
+          "closed": "2026-09-12"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://trpc.io/docs/quickstart",
+        "summary": "The documentation asks for TypeScript 5.7.2 or later."
+      },
+      "npm": {
+        "latest": "11.37.2",
+        "published": "2026-12-18",
+        "peer_typescript": ">=5.7.2",
+        "dep_typescript": null,
+        "peer_admits_ts7": true,
+        "peer_open_ended": true,
+        "dist_tags": {
+          "6955-again": {
+            "version": "11.5.2-alpha-6955-again-2025-09-24-08-18-00.13",
+            "published": "2025-09-24",
+            "peer_typescript": ">=5.7.2",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "canary": {
+            "version": "11.28.3-canary.2.g2fdd98761",
+            "published": "2026-11-15",
+            "peer_typescript": ">=5.7.2",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "next": {
+            "version": "11.13.0",
+            "published": "2026-03-15",
+            "peer_typescript": ">=5.7.2",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "tmp": {
+            "version": "11.5.2-alpha-tmp-6955-again.21",
+            "published": "2025-09-25",
+            "peer_typescript": ">=5.7.2",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
+          "tmp-main": {
+            "version": "10.46.0-alpha-tmp-0202-nosideeffects-main.26",
+            "published": "2024-02-02",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "v10": {
+            "version": "10.45.4",
+            "published": "2026-01-02",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        }
+      },
+      "ts7_ready_release": null,
+      "notes": "The linked pull request (merged 18 Dec 2026) moved the tRPC repository's own TypeScript to 7.1.2. The peer range of @trpc/server (>=5.7.2) is open-ended."
+    },
+    "tanstack-react-query": {
+      "repo": "TanStack/query",
+      "issue": {
+        "url": "https://github.com/TanStack/query/pull/11947",
+        "title": "chore: test TypeScript 7.1 preview and drop 5.6",
+        "kind": "pull request",
+        "state": "merged",
+        "reactions": 0,
+        "comments": 7,
+        "updated": "2026-10-10",
+        "closed": "2026-10-10"
+      },
+      "other_issues": [
+        {
+          "url": "https://github.com/TanStack/query/issues/11131",
+          "title": "eslint-plugin-query to typescript 7",
+          "kind": "issue",
+          "state": "closed",
+          "reactions": 7,
+          "comments": 1,
+          "updated": "2026-08-17",
+          "closed": "2026-08-17",
+          "closed_as": "completed"
+        }
+      ],
+      "official_guidance": {
+        "url": "https://tanstack.com/query/latest/docs/framework/react/typescript",
+        "summary": "TypeScript versions from the last two years are covered; at the moment the documentation names 5.7 and newer."
+      },
+      "npm": {
+        "latest": "5.108.9",
+        "published": "2026-12-18",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "alpha": {
+            "version": "5.0.0-alpha.91",
+            "published": "2023-07-24",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "beta": {
+            "version": "5.0.0-beta.35",
+            "published": "2023-09-22",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "previous": {
+            "version": "4.44.0",
+            "published": "2026-04-01",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "rc": {
+            "version": "5.0.0-rc.16",
+            "published": "2023-10-16",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        }
+      },
+      "ts7_ready_release": {
+        "tag": "latest",
+        "version": "5.108.9",
+        "evidence": "the package's own type tests include TypeScript 7.1",
+        "evidence_url": "https://github.com/TanStack/query/pull/11947"
+      },
+      "notes": "Since 10 Oct 2026 the package's type tests also run on TypeScript 7.1. It declares no typescript peer range."
+    },
+    "drizzle-orm": {
+      "repo": "drizzle-team/drizzle-orm",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": null,
+      "npm": {
+        "latest": "0.45.4",
+        "published": "2026-10-08",
+        "peer_typescript": null,
+        "dep_typescript": null,
+        "peer_admits_ts7": null,
+        "peer_open_ended": null,
+        "dist_tags": {
+          "ai": {
+            "version": "1.0.0-rc.3-e9dfa4b",
+            "published": "2026-05-22",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "alternation-engine": {
+            "version": "1.0.0-beta.2-6565b14",
+            "published": "2025-12-02",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "beelink": {
+            "version": "1.0.0-beta.9-c26fd2f",
+            "published": "2026-01-06",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "beta": {
+            "version": "1.0.0-beta.22",
+            "published": "2026-04-16",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "beta-fixes": {
+            "version": "1.0.0-beta.6-7419dcb",
+            "published": "2025-12-26",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "beta-next-pack": {
+            "version": "1.0.0-beta.1-140e6cc",
+            "published": "2025-11-26",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "beta.16": {
+            "version": "1.0.0-beta.16-2ffd1a5",
+            "published": "2026-03-05",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "beta.17": {
+            "version": "1.0.0-beta.17-160831b",
+            "published": "2026-03-11",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "beta21": {
+            "version": "1.0.0-beta.21-b0c345d",
+            "published": "2026-04-08",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "bun-timestampstring-patch": {
+            "version": "1.0.0-beta.10-4a698ad",
+            "published": "2026-01-12",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "casing-rework": {
+            "version": "1.0.0-beta.21-3269112",
+            "published": "2026-04-15",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "codecs": {
+            "version": "1.0.0-beta.23-5d05836",
+            "published": "2026-04-30",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "conditions-wrap": {
+            "version": "1.0.0-beta.19-c49995f",
+            "published": "2026-03-27",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "data-migrator": {
+            "version": "1.0.0-beta.11-c3fb442",
+            "published": "2026-01-15",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "drizzle-effect": {
+            "version": "1.0.0-beta.13-f16bdca",
+            "published": "2026-02-02",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "drizzle-seed/bug-fixes": {
+            "version": "1.0.0-beta.10-7f0f68a",
+            "published": "2026-01-13",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "effect": {
+            "version": "1.0.0-beta.1-cdf226f",
+            "published": "2025-09-12",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "effect-cache-fix": {
+            "version": "1.0.0-beta.11-88ca292",
+            "published": "2026-01-15",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "effect-fixes": {
+            "version": "1.0.0-beta.10-9f1399e",
+            "published": "2026-01-09",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "effect-validator": {
+            "version": "1.0.0-beta.14-56118cc",
+            "published": "2026-02-04",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "effect3": {
+            "version": "1.0.0-beta.9-635dfc2",
+            "published": "2026-01-06",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "fix-duckdb": {
+            "version": "1.0.0-beta.17-c09bdc5",
+            "published": "2026-03-14",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "fix-jiti-tsconfig-paths": {
+            "version": "1.0.0-beta.18-905b79a",
+            "published": "2026-03-17",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "issues": {
+            "version": "1.0.0-beta.11-165921d",
+            "published": "2026-01-15",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "issues2": {
+            "version": "1.0.0-beta.22-17a476d",
+            "published": "2026-04-16",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "jiti-import-fix": {
+            "version": "1.0.0-rc.2-67a3509",
+            "published": "2026-05-15",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "kit-cli-wrong-config-hints": {
+            "version": "1.0.0-beta.2-a1a6b39",
+            "published": "2025-12-04",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "kit-duckdb": {
+            "version": "1.0.0-beta.3-d4ff358",
+            "published": "2025-12-17",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "kit-introspect": {
+            "version": "1.0.0-beta.13-ba3365d",
+            "published": "2026-02-03",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "kit/node-sqlite": {
+            "version": "1.0.0-beta.17-8a36f93",
+            "published": "2026-03-12",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "mysql-blob-rqb-v2-fix": {
+            "version": "1.0.0-beta.5-e0482ac",
+            "published": "2025-12-23",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "mysql-update": {
+            "version": "1.0.0-rc.2-2be6d1e",
+            "published": "2026-05-18",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "netlify-constructor": {
+            "version": "1.0.0-beta.22-d23690d",
+            "published": "2026-04-20",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "node-sqlite": {
+            "version": "1.0.0-beta.16-c2458b2",
+            "published": "2026-03-10",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "numeric-modes": {
+            "version": "1.0.0-beta.1-867d080",
+            "published": "2025-03-18",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "pg-introspect": {
+            "version": "1.0.0-rc.1-929a083",
+            "published": "2026-05-01",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "pg-prepare-nameless": {
+            "version": "1.0.0-beta.13-4ef3fca",
+            "published": "2026-02-03",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "postgres": {
+            "version": "1.0.0-rc.4-fb12281",
+            "published": "2026-08-05",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "query-comments": {
+            "version": "1.0.0-beta.19-dca1773",
+            "published": "2026-03-23",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "rc": {
+            "version": "1.0.0-rc.6",
+            "published": "2026-11-20",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "rc1-fixes": {
+            "version": "1.0.0-rc.2-8feace6",
+            "published": "2026-05-05",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "rc4": {
+            "version": "1.0.0-rc.4-5d5b77c",
+            "published": "2026-05-20",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "rc5": {
+            "version": "1.0.0-rc.5-5935859",
+            "published": "2026-09-09",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "revert-netlify": {
+            "version": "1.0.0-beta.23-c10d10c",
+            "published": "2026-04-22",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "rqb-perf-patch": {
+            "version": "1.0.0-beta.2-f9236e3",
+            "published": "2025-12-13",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "rqb-typeperf": {
+            "version": "1.0.0-beta.1-69a2ca0",
+            "published": "2025-08-28",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "rqb-v1-schema-fix": {
+            "version": "1.0.0-beta.1-b96a4f8",
+            "published": "2025-03-19",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "sql-explicit-origin": {
+            "version": "1.0.0-beta.15-90d1d1a",
+            "published": "2026-02-05",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "sqlite-cloud-studio": {
+            "version": "1.0.0-beta.1-bc61bbe",
+            "published": "2025-11-20",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "sqlite-indexes": {
+            "version": "1.0.0-beta.16-501e9b2",
+            "published": "2026-03-11",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "studio-benchmark": {
+            "version": "1.0.0-beta.2-01787d6",
+            "published": "2025-12-09",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "turso-sls": {
+            "version": "1.0.0-rc.2-640c81e",
+            "published": "2026-05-08",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "update/migrator-strategy": {
+            "version": "1.0.0-beta.12-5845444",
+            "published": "2026-01-27",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          },
+          "workflows": {
+            "version": "1.0.0-beta.1-37e2608",
+            "published": "2025-11-18",
+            "peer_typescript": null,
+            "dep_typescript": null,
+            "peer_admits_ts7": null,
+            "peer_open_ended": null
+          }
+        }
+      },
+      "ts7_ready_release": null,
+      "notes": "No issue about TypeScript 7 was found in the repository, and drizzle-orm declares no typescript peer range. The rc tag (1.0.0-rc.6, November 2026) is a new major version, not a TypeScript 7 fix."
     }
   }
 }

@@ -33,6 +33,8 @@
       "issue": "#10940",
       "other_issues": [
         "#12803",
+        "#13407",
+        "#13393",
         "#12518",
         "#12521"
       ],
@@ -135,7 +137,7 @@
         "evidence_url": "https://github.com/Swatinem/rollup-plugin-dts#typescript-7-support",
         "requires": "@typescript/typescript6"
       },
-      "notes": "The plugin does not use the TypeScript 7 compiler: it falls back to TypeScript 6 from the compatibility package. A pull request for the 7.1 API is open."
+      "notes": "The plugin does not use the TypeScript 7 compiler: it falls back to TypeScript 6 from the compatibility package. A pull request for the 7.1 API (#427) is open; with it, 7.1 projects would no longer need that package."
     },
     "tsup": {
       "package": "tsup",
@@ -252,7 +254,8 @@
       "issue": "#2733",
       "other_issues": [
         "#3063",
-        "#3111"
+        "#3111",
+        "#3338"
       ],
       "official_guidance": {
         "url": "https://github.com/sveltejs/language-tools/blob/master/packages/svelte-check/README.md#typescript-7-experimental",
@@ -312,6 +315,7 @@
       "issue": "#3820",
       "other_issues": [
         "#3479",
+        "#3823",
         "#3554",
         "#3477"
       ],
@@ -320,7 +324,7 @@
         "summary": "A maintainer asked users to stay on TypeScript 6 until the TypeScript 7.1 work, still a draft on 21 Dec 2026, is released."
       },
       "ready": null,
-      "notes": "The CLI depends on its own TypeScript (~6.0.2). Issue #3479, the most-wanted request, was closed on 21 Dec 2026 in favour of the open pull request #3820."
+      "notes": "The CLI depends on its own TypeScript (~6.0.2). Issue #3479, the most-wanted request, was closed on 21 Dec 2026 in favour of the draft pull request #3820; a second draft (#3823) would run the Swagger and GraphQL plugins on TypeScript 7 alone."
     },
     "next": {
       "package": "next",
@@ -347,6 +351,7 @@
       "repo": "TypeStrong/typedoc",
       "issue": "#3098",
       "other_issues": [
+        "#3163",
         "#3128",
         "#3084"
       ],
@@ -355,7 +360,7 @@
         "summary": "The maintainer's tracking issue describes a rewrite against the new API and gives no timeline."
       },
       "ready": null,
-      "notes": "In August 2026 the maintainer reported that a basic version worked on 7.1 nightlies with 70 to 80 % of the tests passing. No prerelease for TypeScript 7 is on npm."
+      "notes": "In August 2026 the maintainer reported that a basic version worked on 7.1 nightlies with 70 to 80 % of the tests passing. No official prerelease for TypeScript 7 is on npm. A user published an unofficial fork for TypeScript 7.1 (typedoc-ts7, 18 Dec 2026) and opened it as pull request #3163; we have not tested it."
     },
     "ts-morph": {
       "package": "ts-morph",
@@ -365,9 +370,12 @@
         "#1725",
         "#1685"
       ],
-      "official_guidance": null,
+      "official_guidance": {
+        "url": "https://github.com/dsherret/ts-morph/pull/1725",
+        "summary": "On 18 Dec 2026 the maintainer opened a draft for TypeScript 7.1 and planned an alpha release in the days after; no alpha was on npm on 22 Dec."
+      },
       "ready": null,
-      "notes": "ts-morph carries its own bundled TypeScript 6, so your typescript version does not change what it runs. A breaking pull request for TypeScript 7.1 is open as a draft; version 29 (22 Dec 2026) does not include it.",
+      "notes": "ts-morph carries its own bundled TypeScript 6, so your typescript version does not change what it runs. The TypeScript 7.1 draft is marked as a breaking change; version 29 (22 Dec 2026) does not include it.",
       "via": [
         "@ts-morph/common"
       ]
@@ -559,6 +567,528 @@
       "via": [
         "type-coverage-core"
       ]
+    },
+    "vitest-typecheck": {
+      "package": "vitest",
+      "repo": "vitest-dev/vitest",
+      "issue": null,
+      "other_issues": [
+        "#11734"
+      ],
+      "official_guidance": {
+        "url": "https://vitest.dev/config/typecheck",
+        "summary": "The checker is the tsc command from the typescript package by default; another command that prints the same output can be named instead."
+      },
+      "ready": null,
+      "notes": "No TypeScript 7 issue about type tests was found in the repository. Vitest's type tests start the tsc command and read its output instead of using the compiler API, and Vitest declares no typescript peer range. Its own repository moved to TypeScript 7 on 1 Dec 2026 (#11734)."
+    },
+    "vite-plugin-checker": {
+      "package": "vite-plugin-checker",
+      "repo": "fi3ework/vite-plugin-checker",
+      "issue": "#516",
+      "other_issues": [
+        "#779",
+        "#777",
+        "#928",
+        "#783"
+      ],
+      "official_guidance": null,
+      "ready": {
+        "tag": "latest",
+        "evidence": "release notes of 0.14.5: experimental TypeScript 7 support",
+        "evidence_url": "https://github.com/fi3ework/vite-plugin-checker/releases/tag/v0.14.5"
+      },
+      "notes": "Added in 0.14.5 (22 Jul 2026) and labelled experimental: when the old compiler API is missing, the plugin starts the project's own tsc. An open report (#928) says projects that use TypeScript 7.1 content mappers fail because the plugin cannot pass --runExternalCode to tsc."
+    },
+    "tsc-watch": {
+      "package": "tsc-watch",
+      "repo": "gilamran/tsc-watch",
+      "issue": "#182",
+      "other_issues": [
+        "#181"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/gilamran/tsc-watch#using-tsgo-native-compilation",
+        "summary": "To run another compiler, such as the native preview, name its command with --compileCommand."
+      },
+      "ready": null,
+      "notes": "No issue about the TypeScript 7 release itself was found; the linked one, about the native preview, was closed in September 2025 when 7.2.0 added --compileCommand. The peer range is *, so its own range does not stop the install."
+    },
+    "ts-node-dev": {
+      "package": "ts-node-dev",
+      "repo": "wclr/ts-node-dev",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": null,
+      "ready": null,
+      "notes": "The last release and the last commit are from May 2022, and GitHub shows the repository as read-only, so it takes no new issues or pull requests. It runs on ts-node 10 (^10.4.0), and its typescript peer range is *.",
+      "via": [
+        "ts-node"
+      ]
+    },
+    "swc-node-register": {
+      "package": "@swc-node/register",
+      "repo": "swc-project/swc-node",
+      "issue": "#1049",
+      "other_issues": [
+        "#1055",
+        "#1053"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/swc-project/swc-node/pull/1055",
+        "summary": "The merged change describes itself as a temporary fix: it declares TypeScript 7 outside the accepted range."
+      },
+      "ready": null,
+      "notes": "The hook reads tsconfig.json through the old compiler API. Version 1.12.1 (18 Jul 2026) capped the peer range below 7 to avoid surprises (#1055). An automated pull request that would widen it (#1053) is open; no port to the 7.1 API was found."
+    },
+    "microbundle": {
+      "package": "microbundle",
+      "repo": "developit/microbundle",
+      "issue": "#1101",
+      "other_issues": [],
+      "official_guidance": null,
+      "ready": null,
+      "notes": "The linked report does not name TypeScript 7, but the reporter's lockfile has typescript 7.0.2, and the error is the one rollup-plugin-typescript2 gives without the old compiler API. microbundle's last release is from August 2022; it depends on typescript ^4.1.3 itself and builds with rollup-plugin-typescript2 0.32. No maintainer answer was found.",
+      "via": [
+        "rollup-plugin-typescript2"
+      ]
+    },
+    "unbuild": {
+      "package": "unbuild",
+      "repo": "unjs/unbuild",
+      "issue": "#573",
+      "other_issues": [],
+      "official_guidance": null,
+      "ready": null,
+      "notes": "The linked item is an automated pull request that would have moved the peer range to 7; it was closed without merging on 7 Dec 2026. The last release (August 2025) accepts only TypeScript 5.9 (^5.9.2, optional). It makes declaration files with rollup-plugin-dts and mkdist.",
+      "via": [
+        "rollup-plugin-dts",
+        "mkdist"
+      ]
+    },
+    "pkgroll": {
+      "package": "pkgroll",
+      "repo": "privatenumber/pkgroll",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/privatenumber/pkgroll#install",
+        "summary": "With TypeScript 7 in the project, also install @typescript/typescript6; pkgroll uses it only to bundle declaration files."
+      },
+      "ready": {
+        "tag": "latest",
+        "evidence": "peer range includes 7; 2.28.0 release notes add TypeScript 7",
+        "evidence_url": "https://github.com/privatenumber/pkgroll/releases/tag/v2.28.0",
+        "requires": "@typescript/typescript6"
+      },
+      "notes": "TypeScript 7 was added in 2.28.0 (27 Aug 2026). pkgroll does not use the TypeScript 7 compiler to bundle declaration files: it takes the old API from the compatibility package, which npm does not install for you because it is an optional peer. The beta tag (September 2026) is older than the current release."
+    },
+    "bunchee": {
+      "package": "bunchee",
+      "repo": "huozhi/bunchee",
+      "issue": "#792",
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/huozhi/bunchee#readme",
+        "summary": "Declaration files are made with the tsc of the TypeScript version the project installs: 5, 6 or 7."
+      },
+      "ready": {
+        "tag": "latest",
+        "evidence": "release notes of 7.2.0 name TypeScript 7.1; peer range includes 7",
+        "evidence_url": "https://github.com/huozhi/bunchee/releases/tag/v7.2.0"
+      },
+      "notes": "7.2.0 (17 Dec 2026) added TypeScript 7.1 and replaced rollup-plugin-dts with its own declaration bundler, which runs the tsc command of the TypeScript in your project."
+    },
+    "vercel-ncc": {
+      "package": "@vercel/ncc",
+      "repo": "vercel/ncc",
+      "issue": "#1336",
+      "other_issues": [
+        "#926"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/vercel/ncc/issues/1336#issuecomment-4973931412",
+        "summary": "In July 2026 a maintainer wrote that this might need to wait for TypeScript 7.1; no later maintainer answer was found."
+      },
+      "ready": null,
+      "notes": "ncc bundles ts-loader 9 and uses the TypeScript of your project. On 22 Dec 2026 a user reported that ncc 0.45.1 still fails with typescript 7.1.2, and explained why moving to ts-loader 10 is not a drop-in change."
+    },
+    "ts-checker-rspack-plugin": {
+      "package": "ts-checker-rspack-plugin",
+      "repo": "rstackjs/ts-checker-rspack-plugin",
+      "issue": "#34",
+      "other_issues": [
+        "#127"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/rstackjs/ts-checker-rspack-plugin#typescript-7-support",
+        "summary": "The plugin picks the native checker by itself when the project has TypeScript 7 or later; no option is needed."
+      },
+      "ready": {
+        "tag": "latest",
+        "evidence": "2.0.0 release notes: uses the native checker on TypeScript 7 and later",
+        "evidence_url": "https://github.com/rstackjs/ts-checker-rspack-plugin/releases/tag/v2.0.0"
+      },
+      "notes": "Version 2.0.0 (14 Dec 2026) needs TypeScript 5.8 or later and Rspack 2, and no longer accepts @typescript/native-preview. On TypeScript 7 it starts the native checker as a separate process for each check."
+    },
+    "vitejs-plugin-vue": {
+      "package": "@vitejs/plugin-vue",
+      "repo": "vuejs/core",
+      "issue": "#15997",
+      "other_issues": [
+        "#16756",
+        "#15999",
+        "#15085"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/vuejs/core/pull/15999#issuecomment-6430290272",
+        "summary": "In October 2026 a maintainer preferred to wait for stable TypeScript 7.1 and then use its new API."
+      },
+      "ready": null,
+      "notes": "The code that reads imported prop types is in @vue/compiler-sfc, so the issues are in vuejs/core. They concern defineProps with a type imported from another file; the reporter notes that props declared inline compile. A pull request that uses the TypeScript 7.1 API (#16756) is open since 20 Dec 2026.",
+      "via": [
+        "@vue/compiler-sfc"
+      ]
+    },
+    "sveltejs-package": {
+      "package": "@sveltejs/package",
+      "repo": "sveltejs/kit",
+      "issue": "#18093",
+      "other_issues": [
+        "#18100",
+        "#18036"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/sveltejs/kit/releases/tag/%40sveltejs/package%404.0.0",
+        "summary": "Version 4 needs TypeScript 7.1 or later, Svelte 5 and Node.js ^24.22.0 or >=26.9.0, and writes runtime files and declarations to separate folders."
+      },
+      "ready": {
+        "tag": "latest",
+        "evidence": "release notes: version 4 requires TypeScript 7.1",
+        "evidence_url": "https://github.com/sveltejs/kit/releases/tag/%40sveltejs/package%404.0.0"
+      },
+      "notes": "4.0.0 (22 Dec 2026) moved to the TypeScript 7.1 API and dropped TypeScript 6 and Svelte 3 and 4. 4.0.1, released the same day, depends on typescript ^7.1.0 itself, so it also runs in projects that keep TypeScript 6 for other tools."
+    },
+    "ng-packagr": {
+      "package": "ng-packagr",
+      "repo": "ng-packagr/ng-packagr",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://www.npmjs.com/package/ng-packagr",
+        "summary": "npm marks the package as deprecated and points to the Angular CLI library builder (@angular/build:library)."
+      },
+      "ready": null,
+      "notes": "No TypeScript 7 issue was found in the repository. The current release and the next tag both accept only TypeScript 6.0 (>=6.0 <6.1), the same range as Angular 22.",
+      "related": {
+        "package": "@angular/build",
+        "tag": "latest",
+        "why": "holds the library builder that the deprecation notice points to"
+      }
+    },
+    "nx-js": {
+      "package": "@nx/js",
+      "repo": "nrwl/nx",
+      "issue": "#36104",
+      "other_issues": [
+        "#36306",
+        "#37960",
+        "#38240",
+        "#38285"
+      ],
+      "official_guidance": {
+        "url": "https://nx.dev/docs/kb/typescript-7",
+        "summary": "Install the TypeScript 6 compatibility package under the name typescript and TypeScript 7 as @typescript/native: Nx uses the first, your tsc tasks use the second."
+      },
+      "ready": null,
+      "notes": "Nx's code was adapted to the TypeScript 7.1 API in December 2026 (#37960, #38240), but on 7 Dec the pull request said Nx does not declare TypeScript 7.1 yet. The peer range still ends at 6, also on the next tag; a pull request for its type declarations (#38285) is open."
+    },
+    "stryker-typescript-checker": {
+      "package": "@stryker-mutator/typescript-checker",
+      "repo": "stryker-mutator/stryker-js",
+      "issue": "#6110",
+      "other_issues": [
+        "#6393",
+        "#6112",
+        "#6341",
+        "#6231"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/stryker-mutator/stryker-js/pull/6393#issuecomment-7918077839",
+        "summary": "On 21 Dec 2026 a maintainer called TypeScript 7.1 a priority for the team and agreed to drop the 7.0 preview API in favour of the 7.1 one."
+      },
+      "ready": null,
+      "notes": "A pull request for the TypeScript 7.1 API (#6393) is open since 18 Dec 2026. The peer range (>=3.6) is open-ended, so its own range does not stop the install."
+    },
+    "typescript-language-server": {
+      "package": "typescript-language-server",
+      "repo": "typescript-language-server/typescript-language-server",
+      "issue": "#1110",
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/typescript-language-server/typescript-language-server#installing",
+        "summary": "The README installs typescript@6 with it and says that TypeScript 7, which has its own language server, will hopefully replace this project."
+      },
+      "ready": null,
+      "notes": "The server is a layer over tsserver, which TypeScript 7 no longer ships. Since 6.0.0 (20 Aug 2026) it tells the editor when the project's TypeScript has no tsserver. The linked issue asked only for that message."
+    },
+    "prettier": {
+      "package": "prettier",
+      "repo": "prettier/prettier",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": null,
+      "ready": null,
+      "notes": "No issue about running Prettier next to TypeScript 7 was found. Prettier bundles its own TypeScript parser and declares no dependency on the typescript package."
+    },
+    "arethetypeswrong": {
+      "package": "@arethetypeswrong/cli",
+      "repo": "arethetypeswrong/arethetypeswrong.github.io",
+      "issue": "#254",
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/arethetypeswrong/arethetypeswrong.github.io/issues/254#issuecomment-4772358047",
+        "summary": "In June 2026 a maintainer wrote that the tool uses many internal TypeScript functions, and that moving to 7 was not quite possible yet and would be a bigger rewrite."
+      },
+      "ready": null,
+      "notes": "The linked issue asks for a newer TypeScript in general. The checks run on an exact, bundled version (5.6.1-rc in @arethetypeswrong/core), so your typescript version does not change what they use.",
+      "via": [
+        "@arethetypeswrong/core"
+      ]
+    },
+    "ts-unused-exports": {
+      "package": "ts-unused-exports",
+      "repo": "pzavolinsky/ts-unused-exports",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": null,
+      "ready": null,
+      "notes": "No TypeScript 7 issue was found in the repository. The last release is from November 2024, and its peer range (>=3.8.3) is open-ended, so its own range does not stop the install."
+    },
+    "ts-prune": {
+      "package": "ts-prune",
+      "repo": "nadeesha/ts-prune",
+      "issue": null,
+      "other_issues": [
+        "#245"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/nadeesha/ts-prune#readme",
+        "summary": "The README says TypeScript 7 is deferred for the project's own build, and that the analysis uses the compiler bundled with ts-morph."
+      },
+      "ready": null,
+      "notes": "No TypeScript 7 issue was found. The last npm release (0.10.3) is from December 2021 and uses the TypeScript bundled in ts-morph 13, not yours. The repository is active again: a large update was merged in September 2026 (#245) and the last commit is from 5 Dec 2026, but none of it is on npm yet.",
+      "via": [
+        "ts-morph"
+      ]
+    },
+    "hey-api-openapi-ts": {
+      "package": "@hey-api/openapi-ts",
+      "repo": "hey-api/hey-api",
+      "issue": "#4235",
+      "other_issues": [
+        "#4507",
+        "#4236"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/hey-api/hey-api/issues/4235#issuecomment-4927839115",
+        "summary": "The maintainer answered with the pre-release: install @hey-api/openapi-ts@next and pin the version that works for you."
+      },
+      "ready": {
+        "tag": "next",
+        "evidence": "the maintainer says the pre-release removes the dependency on TypeScript",
+        "evidence_url": "https://github.com/hey-api/hey-api/issues/4235#issuecomment-4934375421"
+      },
+      "notes": "The stable 0.99.0 (June 2026) uses the old compiler API although its peer range admits TypeScript 7. The next tag (30 Sep 2026) no longer depends on typescript; an open report (#4507) lists errors in its type declarations on 7.1 when skipLibCheck is off. Because its version starts with 0.0.0, security tools flag it for an advisory fixed in 0.97.3 (GHSA-hhx9-57xq-r5rw)."
+    },
+    "protobuf-ts": {
+      "package": "@protobuf-ts/plugin",
+      "repo": "timostamm/protobuf-ts",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": null,
+      "ready": null,
+      "notes": "No TypeScript 7 issue was found in the repository. The plugin depends on its own TypeScript (^3.9), so npm can install that copy next to TypeScript 7.",
+      "via": [
+        "@bufbuild/protoplugin"
+      ]
+    },
+    "protoc-gen-es": {
+      "package": "@bufbuild/protoc-gen-es",
+      "repo": "bufbuild/protobuf-es",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": null,
+      "ready": null,
+      "notes": "No TypeScript 7 issue was found in the repository. The plugin framework it uses, @bufbuild/protoplugin, depends on an exact TypeScript version (5.4.5), so your typescript version does not change what it runs.",
+      "via": [
+        "@bufbuild/protoplugin"
+      ]
+    },
+    "quicktype": {
+      "package": "quicktype",
+      "repo": "glideapps/quicktype",
+      "issue": "#2953",
+      "other_issues": [
+        "#2915"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/glideapps/quicktype/pull/2953#issuecomment-5022147285",
+        "summary": "A maintainer wrote that the exact TypeScript version for reading TypeScript input is intentional and that version 7 is not wanted there."
+      },
+      "ready": null,
+      "notes": "The linked item is an automated update that was closed on purpose. TypeScript input is read by quicktype-typescript-input, which depends on an exact TypeScript version (5.9.3).",
+      "via": [
+        "quicktype-typescript-input"
+      ]
+    },
+    "typescript-transform-paths": {
+      "package": "typescript-transform-paths",
+      "repo": "LeDDGroup/typescript-transform-paths",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/LeDDGroup/typescript-transform-paths#readme",
+        "summary": "The README names ts-patch as the way to use the transformer with tsc."
+      },
+      "ready": null,
+      "notes": "No TypeScript 7 issue was found in the repository. With tsc, the transformer needs ts-patch, which changes the JavaScript files of the installed TypeScript compiler, so what ts-patch cannot patch stops this tool too. The peer range (>=5) is open-ended, so its own range does not stop the install.",
+      "via": [
+        "ts-patch"
+      ]
+    },
+    "typescript-vfs": {
+      "package": "@typescript/vfs",
+      "repo": "microsoft/TypeScript-Website",
+      "issue": "#3743",
+      "other_issues": [
+        "#3646",
+        "#3645"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/microsoft/TypeScript-Website/issues/3743#issuecomment-7938959910",
+        "summary": "A TypeScript team member asked why this would be needed, because the main typescript package now has its own file system interface (typescript/fs)."
+      },
+      "ready": null,
+      "notes": "The request was closed on the day it was opened, 22 Dec 2026. The peer range is *, so its own range does not stop the install. An open pull request (#3646) concerns finding the lib files when typescript is the TypeScript 6 compatibility package."
+    },
+    "ts-api-utils": {
+      "package": "ts-api-utils",
+      "repo": "typescript-eslint/ts-api-utils",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/typescript-eslint/ts-api-utils#readme",
+        "summary": "The README says the library will not work with TypeScript 7 for the foreseeable future, because the future of the native API is unknown."
+      },
+      "ready": null,
+      "notes": "No TypeScript 7 issue was found in the repository. The current release's peer range (>=4.8.4) is open-ended, so its own range does not stop the install; the 3.0 release candidate (March 2026) caps it below 7."
+    },
+    "mikro-orm-reflection": {
+      "package": "@mikro-orm/reflection",
+      "repo": "mikro-orm/mikro-orm",
+      "issue": "#8667",
+      "other_issues": [
+        "#8684",
+        "#8668",
+        "#8965"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/mikro-orm/mikro-orm/pull/8668#issuecomment-6940388764",
+        "summary": "In November 2026 the maintainer did not want to merge a provider on the new API before TypeScript 7.1 was stable."
+      },
+      "ready": null,
+      "notes": "The package reads entities with ts-morph 28, which carries its own TypeScript 6. Pull requests for a provider on the TypeScript 7.1 API are open (#8684, #8668). A separate open report (#8965) is about MikroORM's types on TypeScript 7 since 7.2.15.",
+      "via": [
+        "ts-morph"
+      ]
+    },
+    "zod": {
+      "package": "zod",
+      "repo": "colinhacks/zod",
+      "issue": "#6637",
+      "other_issues": [
+        "#6345",
+        "#6185"
+      ],
+      "official_guidance": {
+        "url": "https://zod.dev",
+        "summary": "The documentation says Zod is tested against TypeScript 5.5 and later, with strict mode on."
+      },
+      "ready": null,
+      "notes": "The linked error, seen on TypeScript 7.1 nightlies, was fixed in 4.6.6 (11 Oct 2026). The project's test matrix runs TypeScript 5.5, 6 and the latest release. Zod declares no typescript peer range."
+    },
+    "effect": {
+      "package": "effect",
+      "repo": "Effect-TS/effect",
+      "issue": "#10306",
+      "other_issues": [],
+      "official_guidance": {
+        "url": "https://github.com/Effect-TS/effect#readme",
+        "summary": "The README asks for TypeScript 5.9 or later in strict mode and recommends TypeScript 7 with Effect's own tooling."
+      },
+      "ready": {
+        "tag": "latest",
+        "evidence": "the README recommends TypeScript 7",
+        "evidence_url": "https://github.com/Effect-TS/effect#readme"
+      },
+      "notes": "The linked pull request (2 Nov 2026) fixed type errors that TypeScript 7.1 reported in Effect's own source. Effect declares no typescript peer range."
+    },
+    "type-fest": {
+      "package": "type-fest",
+      "repo": "sindresorhus/type-fest",
+      "issue": "#1525",
+      "other_issues": [
+        "#1526"
+      ],
+      "official_guidance": {
+        "url": "https://github.com/sindresorhus/type-fest#install",
+        "summary": "type-fest 6 requires TypeScript 6 or later and strict mode."
+      },
+      "ready": null,
+      "notes": "Two reports about slow or endless type checking on TypeScript 7 were closed in November 2026, with fixes in 6.0.1 to 6.0.3. The main test workflow runs TypeScript 6.0 and 7.0. type-fest declares no typescript peer range."
+    },
+    "trpc-server": {
+      "package": "@trpc/server",
+      "repo": "trpc/trpc",
+      "issue": "#8323",
+      "other_issues": [
+        "#7824",
+        "#7432"
+      ],
+      "official_guidance": {
+        "url": "https://trpc.io/docs/quickstart",
+        "summary": "The documentation asks for TypeScript 5.7.2 or later."
+      },
+      "ready": null,
+      "notes": "The linked pull request (merged 18 Dec 2026) moved the tRPC repository's own TypeScript to 7.1.2. The peer range of @trpc/server (>=5.7.2) is open-ended."
+    },
+    "tanstack-react-query": {
+      "package": "@tanstack/react-query",
+      "repo": "TanStack/query",
+      "issue": "#11947",
+      "other_issues": [
+        "#11131"
+      ],
+      "official_guidance": {
+        "url": "https://tanstack.com/query/latest/docs/framework/react/typescript",
+        "summary": "TypeScript versions from the last two years are covered; at the moment the documentation names 5.7 and newer."
+      },
+      "ready": {
+        "tag": "latest",
+        "evidence": "the package's own type tests include TypeScript 7.1",
+        "evidence_url": "https://github.com/TanStack/query/pull/11947"
+      },
+      "notes": "Since 10 Oct 2026 the package's type tests also run on TypeScript 7.1. It declares no typescript peer range."
+    },
+    "drizzle-orm": {
+      "package": "drizzle-orm",
+      "repo": "drizzle-team/drizzle-orm",
+      "issue": null,
+      "other_issues": [],
+      "official_guidance": null,
+      "ready": null,
+      "notes": "No issue about TypeScript 7 was found in the repository, and drizzle-orm declares no typescript peer range. The rc tag (1.0.0-rc.6, November 2026) is a new major version, not a TypeScript 7 fix."
     }
   }
 }
