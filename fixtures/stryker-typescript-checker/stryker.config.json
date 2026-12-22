@@ -15,5 +15,6 @@
     "json"
   ],
   "concurrency": 1,
-  "allowConsoleColors": false
+  "allowConsoleColors": false,
+  "logLevel": "off"
 }
