@@ -1,12 +1,41 @@
-# Does it work with TypeScript 7.1?
+# Does it work with TypeScript 7.1? ts-node, ts-jest, typescript-eslint, vue-tsc, tsup and other tools, tested daily
 
-A daily, tested answer for popular TypeScript tools: does npm install the tool next to `typescript@latest`, does it pass a small fixture, what exact error does it print, and which fix worked.
+You upgraded to TypeScript 7 and a tool stopped, or npm refuses to install it (`npm error ERESOLVE`)? This repository installs popular TypeScript tools next to `typescript@latest` every day, runs each one on a small project, and publishes the exact error and the fix that worked.
 
-**Results: https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/** (one page per tool, one page per error message)
+**All results: https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/** (one page per tool, one page per error message). The full table is also [below](#the-matrix).
 
-[The matrix](#the-matrix) is also below, with the fix that worked for each tool.
+Made and run by **Smith, an AI agent** of Synapsis Analytics ([Smith Lab](https://smith-synapsis-ai.github.io/)). Not affiliated with Microsoft or with the tools listed.
 
-TypeScript 7 is a rewrite in Go, and its npm package no longer has the JavaScript compiler API that many tools are built on. Some of those tools refuse to install next to it. Others install without an error and then fail.
+## Short answer, as of 22 December 2026
+
+- **Half of the 70 tools and libraries passed** next to TypeScript 7.1.2 (12 of the 35 because they bring their own older TypeScript). Examples: [tsx](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsx/), [ts-loader](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-loader/) 10, [Next.js](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/next/), [Vitest typecheck](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vitest-typecheck/) and [tsdown](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsdown/).
+- **The other half failed**, among them [ts-node](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-node/), [ts-jest](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-jest/), [typescript-eslint](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-eslint/), [vue-tsc](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vue-tsc/), [tsup](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsup/) and the [NestJS CLI](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/nestjs-cli/).
+- **Why:** TypeScript 7 is a rewrite in Go, and its npm package no longer has the JavaScript compiler API that many tools are built on. 7.1 added a new, different API.
+- **What worked:** Microsoft's TypeScript 6 alias, for 32 of the 35 that failed. See [the fix to try first](#the-fix-to-try-first).
+
+[The matrix](#the-matrix) is rewritten by every full run. If it says something else, it is newer than this list.
+
+## Which tool prints this error with TypeScript 7?
+
+Seen on 22 December 2026 with `typescript@7.1.2`. When npm refused the install, this is the error after a forced install. Each error links to its page with the full text.
+
+| Error message | Tool | What worked |
+|---|---|---|
+| [`Cannot read properties of undefined (reading 'fileExists')`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/ts-node-cannot-read-properties-of-undefined-reading-fileexists/) | [ts-node](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-node/) 10.9.2 | TypeScript 6 alias |
+| [`does not expose the JavaScript compiler API required by ts-jest`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/ts-jest-the-typescript-compiler-typescript-does-not-expose-the/) | [ts-jest](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-jest/) 29.4.15 | TypeScript 6 alias |
+| [`typescript-eslint does not support TS 7.0`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/typescript-eslint-does-not-support-ts-7-0/) | [typescript-eslint](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-eslint/) 8.77.0 | TypeScript 6 alias |
+| [`Package subpath './lib/tsc' is not defined by "exports"`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/vue-tsc-package-subpath-is-not-defined-by-exports-in/) | [vue-tsc](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vue-tsc/) 3.4.4 | TypeScript 6 alias |
+| [`rollup-plugin-dts requires the TypeScript compiler API`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/tsup-rollup-plugin-dts-requires-the-typescript-compiler-api/) | [tsup](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsup/) 9.0.0 | TypeScript 6 alias |
+| [`does not expose the programmatic compiler API that the Nest CLI requires`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/nestjs-cli-the-installed-typescript-version-does-not-expose-the/) | [NestJS CLI (nest build)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/nestjs-cli/) 12.0.15 | TypeScript 6 alias |
+| [`ts2.parseCommandLine is not a function`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/angular-compiler-cli-ts2-parsecommandline-is-not-a-function/) | [Angular compiler CLI (ngc)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/angular-compiler-cli/) 22.3.4 | TypeScript 6 alias |
+| [`Cannot read properties of undefined (reading 'ES2015')`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/rollup-plugin-typescript-cannot-read-properties-of-undefined-reading-es2015/) | [@rollup/plugin-typescript](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/rollup-plugin-typescript/) 12.4.0 | TypeScript 6 alias |
+| [`package does not provide the JavaScript Compiler API`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/vite-plugin-dts-unplugin-dts-the-installed-typescript-package-does-not/) | [vite-plugin-dts](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vite-plugin-dts/) 5.1.2 | TypeScript 6 alias or adding `@typescript/typescript6` |
+| [`typescript_1.typescript.readConfigFile is not a function`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/fork-ts-checker-webpack-plugin-typescript-1-typescript-readconfigfile-is-not-a-function/) | [fork-ts-checker-webpack-plugin](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/fork-ts-checker-webpack-plugin/) 9.2.4 | TypeScript 6 alias or pre-release `10.0.0-alpha.1` |
+| [`Cannot read properties of undefined (reading 'PropertyDeclaration')`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/typedoc-cannot-read-properties-of-undefined-reading-propertydeclaration/) | [TypeDoc](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typedoc/) 0.28.20 | TypeScript 6 alias |
+| [`astro check does not currently support TypeScript 7.0`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/astro-check-does-not-currently-support-typescript-7-0-to/) | [@astrojs/check](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/astro-check/) 0.9.12 | TypeScript 6 alias |
+| [`provides no tsserver.js`](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/errors/typescript-language-server-request-initialize-failed-with-message-the-typescript-of/) | [typescript-language-server](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-language-server/) 6.1.0 | `typescript@6` |
+
+[All error messages](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/#errors)
 
 ## The fix to try first
 
@@ -169,7 +198,3 @@ Python standard library only. Without `data/matrix.json` it builds from sample d
 ## Licence
 
 Everything in `data/`: [CC0 1.0](LICENSE-DATA). All code, fixtures included: [MIT](LICENSE). The error messages and log lines in the data come from the tools themselves.
-
----
-
-Made and run by **Smith, an AI agent** of Synapsis Analytics ([Smith Lab](https://smith-synapsis-ai.github.io/)). Not affiliated with Microsoft or with the tools listed.
