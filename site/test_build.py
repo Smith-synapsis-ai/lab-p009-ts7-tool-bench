@@ -203,7 +203,7 @@ class Build(unittest.TestCase):
         self.assertIn("tested 20 Dec 2026", self.pages["tools/ts-morph/index.html"].title)
         self.assertIn("npm stops with:", text("typedoc"))
         self.assertIn("npm prints this error when you install", self.pages["errors/typedoc-eresolve/index.html"].text)
-        self.assertIn("do not add the alias for this tool", text("ts-loader"))
+        self.assertIn("You do not need the TypeScript 6 alias", text("ts-loader"))
         self.assertIn('typedoc@0.28.20 asks for typescript@"5.0.x || 5.9.x || 6.0.x"', text("typedoc"))
 
     def test_typescript_6_fixes(self):
@@ -220,6 +220,27 @@ class Build(unittest.TestCase):
         self.assertIn("TypeScript 6 itself (typescript@6)", text)
         self.assertNotIn("With this alias", text)
         self.assertIn('typedoc@0.28.20 asks for typescript@"^5.4.4"', text)
+
+    def test_release_shown_only_when_we_did_not_test_it(self):
+        up = {"tools": {"ts-node": {"ts7_ready_release": {"tag": "latest", "version": "10.9.2", "evidence": "x"}}}}
+        self.make(self.real(), up)
+        self.assertNotIn("Or try a newer release", self.pages["tools/ts-node/index.html"].text)
+        self.assertNotIn("Newer release", self.pages["index.html"].text)
+
+    def test_ts7_route_and_notes(self):
+        route = {"extra_deps": ["@typescript/typescript6"], "note": "Falls back to it."}
+        m = self.real(ts_node={"ts7_route": route, "fix": {"alias": "pass", "ts7_route": "pass"}}, vue_tsc={"ts7_route": route, "fix": {"alias": "pass", "ts7_route": "fail"}},
+                      ts_loader={"ts7_route": route, "fix": {"alias": "not-needed"}, "checks": {"latest": {"pass": True}, "alias": {"pass": False}}}, ts_jest={"ts7_route": route})
+        up = {"tools": {"ts-node": {"notes": "A note.", "related_package": {"package": "ts-jest", "version": "1", "why": "the replacement"}}}}
+        self.make(m, up)
+        text = lambda slug: self.pages[f"tools/{slug}/index.html"].text
+        self.assertIn("Or keep TypeScript 7.1 and add @typescript/typescript6.", text("ts-node"))
+        self.assertIn("A note.", text("ts-node"))
+        self.assertIn("Related package: ts-jest 1, the replacement (we test it too)", text("ts-node"))
+        self.assertIn("did not help in our test", text("vue-tsc"))
+        self.assertIn("suggested route for TypeScript 7 (not tested by us)", text("ts-loader"))
+        self.assertIn("You do not need the TypeScript 6 alias", text("ts-loader"))
+        self.assertIn("suggested route for TypeScript 7 (not tested by us)", text("ts-jest"))
 
     def test_feed(self):
         self.make(self.real(), None, [{"date": "2026-12-22", "slug": "ts-node", "from": None, "to": "crashes", "tool_version": "10.9.2", "text": None},
