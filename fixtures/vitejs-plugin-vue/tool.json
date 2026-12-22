@@ -10,7 +10,7 @@
   ],
   "command": "npx vite build",
   "expect_in_files": {
-    "dist/index.js": "value: \\{ type: Number"
+    "dist/index.mjs": "value: \\{ type: Number"
   },
   "what_is_tested": "Builds one Vue component whose defineProps uses a type imported from another file. To turn that type into runtime props, Vue's compiler loads the typescript package."
 }

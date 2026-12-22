@@ -1,11 +1,12 @@
 {
   "compilerOptions": {
-    "target": "ES2020",
+    "target": "ES2022",
     "module": "ESNext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "strict": true,
-    "declaration": true,
-    "types": []
+    "types": [],
+    "rootDir": "src",
+    "declaration": true
   },
   "include": [
     "src"

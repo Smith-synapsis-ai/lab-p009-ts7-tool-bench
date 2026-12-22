@@ -9,7 +9,7 @@
   ],
   "command": "npx vite build && node dev-check.mjs",
   "expect_files": [
-    "dist/index.js"
+    "dist/index.mjs"
   ],
   "expect_output": "fixture-ok dev server checked",
   "expect_failure": {
