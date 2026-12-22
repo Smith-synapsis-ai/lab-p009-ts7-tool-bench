@@ -1,1 +1,1 @@
-export interface AnswerProps { label: string; value: number }
+export interface AnswerProps { label: string; strong: boolean }

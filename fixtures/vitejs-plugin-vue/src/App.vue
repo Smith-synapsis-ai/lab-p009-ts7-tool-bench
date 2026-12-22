@@ -5,5 +5,5 @@ const props = defineProps<AnswerProps>();
 </script>
 
 <template>
-  <p>{{ props.label }} {{ props.value * 2 }}</p>
+  <p :class="{ strong: props.strong }">{{ props.label }}</p>
 </template>
