@@ -392,7 +392,7 @@ def run_text(c: dict) -> str:
 
 
 def checks_table(t: Tool) -> str:
-    labels = {"latest": "TypeScript latest, normal install", "forced": "TypeScript latest, forced with --legacy-peer-deps", "alias": "TypeScript 6 alias" + (", with --legacy-peer-deps" if t.alias_forced else ""),
+    labels = {"latest": "TypeScript latest, normal install", "forced": "TypeScript latest, forced install", "alias": "TypeScript 6 alias" + (", forced install" if t.alias_forced else ""),
               "ts6": "TypeScript 6 itself (typescript@6)"}
     rows = []
     for mode, label in labels.items():
