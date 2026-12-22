@@ -586,6 +586,8 @@ def tool_page(t: Tool) -> str:
     body += [fix_section(t), route_section(t), upstream_section(t), "<h2>What we tested</h2>"]
     if t.what:
         body.append(f"<p>{prose(t.what)} A real project does more than this fixture, so your result can differ.</p>")
+    if t.fx.get("notes"):
+        body.append(f"<p>{prose(t.fx['notes'])}</p>")
     body.append(checks_table(t))
     env = site.env
     facts = [("Tool", f"<code>{esc(t.package)}@{esc(t.version or 'unknown')}</code>"), ("Install", f"<code>{esc(t.install_command('latest'))}</code>"),

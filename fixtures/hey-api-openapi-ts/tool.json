@@ -1,6 +1,8 @@
 {
   "slug": "hey-api-openapi-ts",
   "package": "@hey-api/openapi-ts",
+  "next_spec": "0.0.0-next-20260930190945",
+  "next_tag": "next",
   "name": "Hey API openapi-ts",
   "category": "codegen",
   "uses_ts_api": true,

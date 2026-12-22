@@ -300,6 +300,13 @@ class Build(unittest.TestCase):
         self.assertIn("c-other", ids)
         rows = [i for i in p.ids if i in {t["slug"] for t in m["tools"]}]
         self.assertEqual(sorted(rows), sorted(t["slug"] for t in m["tools"]))
+        (self.tmp / "repo/fixtures/ts-node").mkdir(parents=True)
+        (self.tmp / "repo/fixtures/ts-node/tool.json").write_text(json.dumps({"notes": "A limit of this fixture. " + EVIL}))
+        with contextlib.redirect_stdout(io.StringIO()):
+            bp.build(self.tmp / "repo", self.out)
+        noted = (self.out / "tools/ts-node/index.html").read_text(encoding="utf-8")
+        self.assertIn("<p>A limit of this fixture. ", noted)
+        self.assertNotIn("<script>alert", noted)
         self.assertIn("own tsc checks a file that uses the types of ts-node", self.pages["tools/ts-node/index.html"].text)
 
     def test_feed(self):
