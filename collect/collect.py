@@ -211,6 +211,8 @@ def fix_text(verdict, pkg, fix, ts, alias_forced=False, ts6=None, route=None, al
     if fix.get("ts7_route") == "pass" and route:
         keep = f" With TypeScript {v} kept, it passed after adding: npm i -D {' '.join(route['extra_deps'])}. {route.get('note', '')}".rstrip()
         return (alias + "." + keep) if fix["alias"] == "pass" else keep.strip()
+    if fix.get("ts7_route") == "fail" and route and fix["alias"] == "pass":
+        return f"{alias}. Keeping TypeScript {v} and adding {' '.join(route['extra_deps'])} did not make our fixture pass."
     if fix["alias"] == "pass":
         return alias
     if ts6 and ts6.get("pass"):

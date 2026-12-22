@@ -12,6 +12,7 @@
     ]
   },
   "include": [
-    "src/Bad.svelte"
+    "src/Bad.svelte",
+    "src/unit.ts"
   ]
 }

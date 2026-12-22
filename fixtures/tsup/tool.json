@@ -13,7 +13,7 @@
     "extra_deps": [
       "@typescript/typescript6"
     ],
-    "note": "On TypeScript 7 this tool falls back to the TypeScript 6 API when @typescript/typescript6 is installed next to typescript."
+    "note": "The error message suggests this package."
   },
   "what_is_tested": "Bundles two TypeScript files with tsup and the --dts option, and checks the bundled .d.ts, including an inferred return type."
 }

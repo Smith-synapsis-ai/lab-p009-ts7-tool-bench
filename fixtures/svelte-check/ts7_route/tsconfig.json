@@ -12,7 +12,8 @@
     ]
   },
   "include": [
-    "src/App.svelte"
+    "src/App.svelte",
+    "src/unit.ts"
   ],
   "contentMappers": [
     {
