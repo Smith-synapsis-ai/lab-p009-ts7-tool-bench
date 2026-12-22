@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T16:05:18Z",
+  "checked_at": "2026-12-22T16:07:36Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -1585,7 +1585,7 @@
         }
       },
       "ts7_ready_release": null,
-      "notes": "In August 2026 the maintainer reported that a basic version worked on 7.1 nightlies with 70 to 80 % of the tests passing. No official prerelease for TypeScript 7 is on npm. A user, birkskyum, wrote a TypeScript 7.1 port. On 14 Nov 2026 the maintainer opened pull request #3163 (open) with it, to compare it with their own port. Since 17 Dec 2026 the same user publishes it on npm as an unofficial fork, typedoc-ts7; we have not tested it."
+      "notes": "In August 2026 the maintainer reported that a basic version worked on 7.1 nightlies with 70 to 80 % of the tests passing. No official prerelease for TypeScript 7 is on npm. A user, birkskyum, wrote a TypeScript 7.1 port. On 14 Nov 2026 the maintainer opened a pull request with that port, #3163 (open), to compare it with their own. Since 17 Dec 2026 the same user publishes it on npm as an unofficial fork, typedoc-ts7; we have not tested it."
     },
     "ts-morph": {
       "repo": "dsherret/ts-morph",
