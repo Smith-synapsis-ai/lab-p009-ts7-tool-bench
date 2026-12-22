@@ -304,7 +304,7 @@
       ],
       "official_guidance": {
         "url": "https://blog.angular.dev/an-update-on-angulars-typescript-7-powered-compiler-9619a35e2b0a",
-        "summary": "The Angular team is building a new compiler for TypeScript 7 and in September 2026 aimed to ship an experimental version later in the year."
+        "summary": "The Angular team is building a new compiler for TypeScript 7 and in September 2026 aimed to ship an experimental version later in the year. Angular 22.3 releases (from 18 November 2026) already contain work on its preprocessor. We did not test it."
       },
       "ready": null,
       "notes": "Both feature requests were closed as not planned because the work is tracked on Angular's roadmap instead. The version table still lists TypeScript >=6.0.0 <6.1.0 for Angular 22."

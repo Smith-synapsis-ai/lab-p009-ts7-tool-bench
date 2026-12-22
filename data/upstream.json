@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T16:07:36Z",
+  "checked_at": "2026-12-22T17:08:35Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -1081,7 +1081,7 @@
       ],
       "official_guidance": {
         "url": "https://blog.angular.dev/an-update-on-angulars-typescript-7-powered-compiler-9619a35e2b0a",
-        "summary": "The Angular team is building a new compiler for TypeScript 7 and in September 2026 aimed to ship an experimental version later in the year."
+        "summary": "The Angular team is building a new compiler for TypeScript 7 and in September 2026 aimed to ship an experimental version later in the year. Angular 22.3 releases (from 18 November 2026) already contain work on its preprocessor. We did not test it."
       },
       "npm": {
         "latest": "22.3.4",
@@ -3250,8 +3250,8 @@
             "peer_open_ended": false
           },
           "next": {
-            "version": "24.2.0-beta.6",
-            "published": "2026-12-12",
+            "version": "24.2.0-beta.7",
+            "published": "2026-12-22",
             "peer_typescript": "^5.9.0 || ^6.0.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,

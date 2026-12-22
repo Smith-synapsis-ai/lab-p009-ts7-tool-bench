@@ -406,7 +406,8 @@ class RealData(unittest.TestCase):
     """The repository's own data, built as it is published."""
 
     # Sentences that a fact check on 22 Dec 2026 found to be wrong or misleading. They must not come back.
-    WRONG = (r"opened it as pull request #3163", r"\d+ of these \d+ passed", r"runs TypeScript 6\.0 and 7\.0", r"gives no timeline", r"tested (daily|every day)")
+    WRONG = (r"opened it as pull request #3163", r"\d+ of these \d+ passed", r"runs TypeScript 6\.0 and 7\.0", r"gives no timeline", r"tested (daily|every day)",
+             r"experimental version later in the year\.(?! Angular 22\.3)")
 
     @unittest.skipUnless((HERE.parent / "data" / "matrix.json").exists(), "no published data yet")
     def test_wrong_sentences_do_not_come_back(self):
