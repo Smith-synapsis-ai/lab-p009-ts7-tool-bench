@@ -7,8 +7,13 @@ CLI) and versions, dist-tags and peer ranges (npm registry). Nothing is installe
 
     python3 tools/upstream/fetch_upstream.py [--out data/upstream.json] [--only ts-jest,next]
 
+A note never says by hand that something is open or a draft: it writes {#123}, and the run turns
+that into "#123 (open)", "#123 (open draft)" or "#123 (merged 22 Dec 2026)" from what GitHub says.
+.github/workflows/upstream.yml runs this once a day.
+
 Needs Python 3.9+ and a signed-in `gh` (or GH_TOKEN). Standard library only.
-If GitHub or npm fails for a tool, its previous values are kept and named in "stale".
+If GitHub or npm fails for a tool, its previous values are kept and named in "stale". If GitHub
+answers nothing at all, nothing is written, so that old states never get a new date.
 Made by Smith, an AI agent (Smith Lab, Synapsis Analytics).
 """
 import argparse
@@ -189,6 +194,25 @@ def github_items(refs):
 
 # ---------------------------------------------------------------- put together
 
+MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+REF = re.compile(r"\{(#\d+)\}")
+
+
+def label(facts):
+    """'open', 'open draft', 'merged 22 Dec 2026' or 'closed 3 Dec 2026', from GitHub's answer."""
+    if facts["state"] == "open":
+        return "open draft" if facts.get("draft") else "open"
+    y, m, d = (facts.get("closed") or "--").split("-")
+    return facts["state"] + (f" {int(d)} {MONTHS[int(m) - 1]} {y}" if y else "")
+
+
+def fill(text, known):
+    """Replace each {#123} by the number and its state. known: {'123': facts}; without facts only the number stays."""
+    def one(match):
+        facts = known.get(match[1][1:]) or {}
+        return match[1] + (f" ({label(facts)})" if facts.get("state") else "")
+    return REF.sub(one, text) if text else text
+
 
 def build(picked, old, ts, docs, items):
     tools, stale = {}, []
@@ -206,6 +230,10 @@ def build(picked, old, ts, docs, items):
 
         issue = item(pick["issue"]) if pick["issue"] else None
         others = [x for x in map(item, pick["other_issues"]) if x]
+        states = {i["url"].rsplit("/", 1)[1]: i for i in [issue, *others] if i}
+        guidance = pick["official_guidance"]
+        if guidance:
+            guidance = {**guidance, "summary": fill(guidance.get("summary"), states)}
         doc = docs.get(pick["package"])
         if doc:
             npm = npm_facts(doc, ts)
@@ -227,8 +255,8 @@ def build(picked, old, ts, docs, items):
             ready = {"tag": tag, "version": version, "evidence": f"peer range includes 7 ({peer})",
                      "evidence_url": f"https://www.npmjs.com/package/{pick['package']}/v/{version}"}
 
-        row = {"repo": pick["repo"], "issue": issue, "other_issues": others, "official_guidance": pick["official_guidance"],
-               "npm": npm, "ts7_ready_release": ready, "notes": pick["notes"]}
+        row = {"repo": pick["repo"], "issue": issue, "other_issues": others, "official_guidance": guidance,
+               "npm": npm, "ts7_ready_release": ready, "notes": fill(pick["notes"], states)}
         related = pick.get("related")
         if related and docs.get(related["package"]):
             doc = docs[related["package"]]
@@ -272,7 +300,10 @@ def main():
     ts = docs["typescript"]["dist-tags"]["latest"]
 
     refs = sorted({(p["repo"], int(r.lstrip("#"))) for p in picked.values() for r in [p["issue"], *p["other_issues"]] if r})
-    tools, stale = build(picked, old, ts, docs, github_items(refs))
+    items = github_items(refs)
+    if refs and not items:
+        sys.exit("GitHub not readable; nothing written")
+    tools, stale = build(picked, old, ts, docs, items)
     if only:
         tools = {s: tools.get(s) or (old.get("tools") or {}).get(s) for s in source["tools"]}
         tools = {s: t for s, t in tools.items() if t}

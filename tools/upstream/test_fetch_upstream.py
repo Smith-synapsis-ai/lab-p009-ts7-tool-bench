@@ -1,5 +1,7 @@
 """python3 -m unittest tools/upstream/test_fetch_upstream.py (no network)"""
+import json
 import pathlib
+import re
 import sys
 import unittest
 
@@ -48,6 +50,25 @@ class Build(unittest.TestCase):
         self.assertEqual(tools["x"]["issue"]["title"], "old")
         self.assertEqual(tools["x"]["npm"]["latest"], "1.0.0")
         self.assertEqual(len(stale), 2)
+
+    def test_states_in_notes_come_from_github(self):
+        pick = {**PICK, "other_issues": ["#2", "#3"], "notes": "See {#1}, {#2} and {#3}.", "official_guidance": {"url": "u", "summary": "Wait for {#1}."}}
+        at = "https://github.com/a/b/pull/"
+        items = {("a/b", 1): {"url": at + "1", "state": "open", "draft": True}, ("a/b", 2): {"url": at + "2", "state": "merged", "closed": "2026-12-22", "draft": True},
+                 ("a/b", 3): {"url": at + "3", "state": "open"}}
+        row = f.build({"x": pick}, {}, "7.1.2", {"x": DOC}, items)[0]["x"]
+        self.assertEqual(row["notes"], "See #1 (open draft), #2 (merged 22 Dec 2026) and #3 (open).")
+        self.assertEqual(row["official_guidance"]["summary"], "Wait for #1 (open draft).")
+        self.assertEqual(f.fill("See {#9}.", {}), "See #9.")
+
+    def test_no_state_is_typed_by_hand(self):
+        """Found on 22 Dec 2026: two pull requests shown as open had been merged for hours."""
+        source = json.loads((pathlib.Path(f.HERE) / "issues.json").read_text(encoding="utf-8"))
+        for slug, pick in source["tools"].items():
+            text = pick["notes"] + " " + ((pick["official_guidance"] or {}).get("summary") or "")
+            self.assertIsNone(re.search(r"\bopen\b(?!-ended)|\bdraft|\bunmerged\b|none is merged", text, re.I), f"{slug}: write {{#123}} instead: {text}")
+            listed = {pick["issue"], *pick["other_issues"]}
+            self.assertLessEqual(set(f.REF.findall(text)), listed, f"{slug}: a number in braces must be in issue or other_issues")
 
 
 if __name__ == "__main__":

@@ -73,7 +73,7 @@
         "evidence": "release notes: version 10 runs on the TypeScript 7.1 API",
         "evidence_url": "https://github.com/TypeStrong/ts-loader/releases/tag/v10.0.0"
       },
-      "notes": "ts-loader 10.0.0 (18 Dec 2026) requires TypeScript 7.1.2 or later, so with TypeScript 6 or the TypeScript 6 alias you need ts-loader 9. The older tracking issue is still open."
+      "notes": "ts-loader 10.0.0 (18 Dec 2026) requires TypeScript 7.1.2 or later, so with TypeScript 6 or the TypeScript 6 alias you need ts-loader 9. The older tracking issue is {#1671}."
     },
     "fork-ts-checker-webpack-plugin": {
       "package": "fork-ts-checker-webpack-plugin",
@@ -137,7 +137,7 @@
         "evidence_url": "https://github.com/Swatinem/rollup-plugin-dts#typescript-7-support",
         "requires": "@typescript/typescript6"
       },
-      "notes": "The plugin does not use the TypeScript 7 compiler: it falls back to TypeScript 6 from the compatibility package. A pull request for the 7.1 API (#427) is open; with it, 7.1 projects would no longer need that package."
+      "notes": "The plugin does not use the TypeScript 7 compiler: it falls back to TypeScript 6 from the compatibility package. With pull request {#427}, for the 7.1 API, 7.1 projects would no longer need that package."
     },
     "tsup": {
       "package": "tsup",
@@ -321,10 +321,10 @@
       ],
       "official_guidance": {
         "url": "https://github.com/nestjs/nest-cli/issues/3479#issuecomment-7908056296",
-        "summary": "A maintainer asked users to stay on TypeScript 6 until the TypeScript 7.1 work, still a draft on 21 Dec 2026, is released."
+        "summary": "A maintainer asked users to stay on TypeScript 6 until the TypeScript 7.1 work, pull request {#3820}, is released."
       },
       "ready": null,
-      "notes": "The CLI depends on its own TypeScript (~6.0.2). Issue #3479, the most-wanted request, was closed on 21 Dec 2026 in favour of the draft pull request #3820; a second draft (#3823) would run the Swagger and GraphQL plugins on TypeScript 7 alone."
+      "notes": "The CLI depends on its own TypeScript (~6.0.2). Issue #3479, the most-wanted request, was closed on 21 Dec 2026 in favour of pull request {#3820}. A second pull request, {#3823}, runs the Swagger and GraphQL plugins on TypeScript 7 alone; its target is the branch of #3820, not the main branch. Neither was in a release on 22 Dec 2026."
     },
     "next": {
       "package": "next",
@@ -357,10 +357,10 @@
       ],
       "official_guidance": {
         "url": "https://github.com/TypeStrong/typedoc/issues/3098",
-        "summary": "The maintainer's tracking issue describes a rewrite against the new API and gives no timeline."
+        "summary": "The maintainer's tracking issue describes a rewrite against the new API. In September 2026 the maintainer hoped to have it ready around the 7.1 release candidate; no TypeDoc release for it was on npm on 22 Dec 2026."
       },
       "ready": null,
-      "notes": "In August 2026 the maintainer reported that a basic version worked on 7.1 nightlies with 70 to 80 % of the tests passing. No official prerelease for TypeScript 7 is on npm. A user published an unofficial fork for TypeScript 7.1 (typedoc-ts7, 18 Dec 2026) and opened it as pull request #3163; we have not tested it."
+      "notes": "In August 2026 the maintainer reported that a basic version worked on 7.1 nightlies with 70 to 80 % of the tests passing. No official prerelease for TypeScript 7 is on npm. A user, birkskyum, wrote a TypeScript 7.1 port. On 14 Nov 2026 the maintainer opened pull request {#3163} with it, to compare it with their own port. Since 17 Dec 2026 the same user publishes it on npm as an unofficial fork, typedoc-ts7; we have not tested it."
     },
     "ts-morph": {
       "package": "ts-morph",
@@ -372,10 +372,10 @@
       ],
       "official_guidance": {
         "url": "https://github.com/dsherret/ts-morph/pull/1725",
-        "summary": "On 18 Dec 2026 the maintainer opened a draft for TypeScript 7.1 and planned an alpha release in the days after; no alpha was on npm on 22 Dec."
+        "summary": "On 18 Dec 2026 the maintainer opened a pull request for TypeScript 7.1 and planned an alpha release in the days after; no alpha was on npm on 22 Dec."
       },
       "ready": null,
-      "notes": "ts-morph carries its own bundled TypeScript 6, so your typescript version does not change what it runs. The TypeScript 7.1 draft is marked as a breaking change; version 29 (22 Dec 2026) does not include it.",
+      "notes": "ts-morph carries its own bundled TypeScript 6, so your typescript version does not change what it runs. The TypeScript 7.1 pull request, {#1725}, is marked as a breaking change; version 29 (22 Dec 2026) does not include it.",
       "via": [
         "@ts-morph/common"
       ]
@@ -394,7 +394,7 @@
         "summary": "The project went into maintenance mode on 19 Sep 2026: no more updates, and users are asked to move to another tool."
       },
       "ready": null,
-      "notes": "The last release (February 2026) accepts only TypeScript 5. Community pull requests for TypeScript 6 and 7 are open but, given the notice, are not expected to be released."
+      "notes": "The last release (February 2026) accepts only TypeScript 5. Given the notice, community pull requests for TypeScript 6 and 7, such as {#2872}, are not expected to be released."
     },
     "ts-json-schema-generator": {
       "package": "ts-json-schema-generator",
@@ -467,7 +467,7 @@
       ],
       "official_guidance": null,
       "ready": null,
-      "notes": "Three competing pull requests add TypeScript 7 and none is merged. tsoa's command line package depends on its own TypeScript (^5.7.2 || ^6.0.3).",
+      "notes": "Three competing pull requests add TypeScript 7: {#1951}, {#1912} and {#1928}. tsoa's command line package depends on its own TypeScript (^5.7.2 || ^6.0.3).",
       "via": [
         "@tsoa/cli"
       ]
@@ -494,7 +494,7 @@
       ],
       "official_guidance": null,
       "ready": null,
-      "notes": "The last release is from August 2024 and accepts only TypeScript 5. An open pull request (#466) would make madge ship its own TypeScript 5 instead of using yours."
+      "notes": "The last release is from August 2024 and accepts only TypeScript 5. Pull request {#466} would make madge ship its own TypeScript 5 instead of using yours."
     },
     "dependency-cruiser": {
       "package": "dependency-cruiser",
@@ -563,7 +563,7 @@
         "evidence": "changelog: checks coverage with the TypeScript 7.1 API since 2.31.0",
         "evidence_url": "https://github.com/plantain-00/type-coverage/blob/master/CHANGELOG.md"
       },
-      "notes": "The peer range sits in type-coverage-core and includes 7. TypeScript 7.0 is not enough because it has no public API. The original request is still open.",
+      "notes": "The peer range sits in type-coverage-core and includes 7. TypeScript 7.0 is not enough because it has no public API. The original request is {#147}.",
       "via": [
         "type-coverage-core"
       ]
@@ -598,7 +598,7 @@
         "evidence": "release notes of 0.14.5: experimental TypeScript 7 support",
         "evidence_url": "https://github.com/fi3ework/vite-plugin-checker/releases/tag/v0.14.5"
       },
-      "notes": "Added in 0.14.5 (22 Jul 2026) and labelled experimental: when the old compiler API is missing, the plugin starts the project's own tsc. An open report (#928) says projects that use TypeScript 7.1 content mappers fail because the plugin cannot pass --runExternalCode to tsc."
+      "notes": "Added in 0.14.5 (22 Jul 2026) and labelled experimental: when the old compiler API is missing, the plugin starts the project's own tsc. Report {#928} says projects that use TypeScript 7.1 content mappers fail because the plugin cannot pass --runExternalCode to tsc."
     },
     "tsc-watch": {
       "package": "tsc-watch",
@@ -639,7 +639,7 @@
         "summary": "The merged change describes itself as a temporary fix: it declares TypeScript 7 outside the accepted range."
       },
       "ready": null,
-      "notes": "The hook reads tsconfig.json through the old compiler API. Version 1.12.1 (18 Jul 2026) capped the peer range below 7 to avoid surprises (#1055). An automated pull request that would widen it (#1053) is open; no port to the 7.1 API was found."
+      "notes": "The hook reads tsconfig.json through the old compiler API. Version 1.12.1 (18 Jul 2026) capped the peer range below 7 to avoid surprises (#1055). An automated pull request, {#1053}, would widen it; no port to the 7.1 API was found."
     },
     "microbundle": {
       "package": "microbundle",
@@ -745,7 +745,7 @@
         "summary": "In October 2026 a maintainer preferred to wait for stable TypeScript 7.1 and then use its new API."
       },
       "ready": null,
-      "notes": "The code that reads imported prop types is in @vue/compiler-sfc, so the issues are in vuejs/core. They concern defineProps with a type imported from another file; the reporter notes that props declared inline compile. A pull request that uses the TypeScript 7.1 API (#16756) is open since 20 Dec 2026.",
+      "notes": "The code that reads imported prop types is in @vue/compiler-sfc, so the issues are in vuejs/core. They concern defineProps with a type imported from another file; the reporter notes that props declared inline compile. Pull request {#16756}, from 20 Dec 2026, uses the TypeScript 7.1 API.",
       "via": [
         "@vue/compiler-sfc"
       ]
@@ -801,7 +801,7 @@
         "summary": "Install the TypeScript 6 compatibility package under the name typescript and TypeScript 7 as @typescript/native: Nx uses the first, your tsc tasks use the second."
       },
       "ready": null,
-      "notes": "Nx's code was adapted to the TypeScript 7.1 API in December 2026 (#37960, #38240), but on 7 Dec the pull request said Nx does not declare TypeScript 7.1 yet. The peer range still ends at 6, also on the next tag; a pull request for its type declarations (#38285) is open."
+      "notes": "Nx's code was adapted to the TypeScript 7.1 API in December 2026 (#37960, #38240), but on 7 Dec the pull request said Nx does not declare TypeScript 7.1 yet. The peer range still ends at 6, also on the next tag; pull request {#38285} is about its type declarations."
     },
     "stryker-typescript-checker": {
       "package": "@stryker-mutator/typescript-checker",
@@ -818,7 +818,7 @@
         "summary": "On 21 Dec 2026 a maintainer called TypeScript 7.1 a priority for the team and agreed to drop the 7.0 preview API in favour of the 7.1 one."
       },
       "ready": null,
-      "notes": "A pull request for the TypeScript 7.1 API (#6393) is open since 18 Dec 2026. The peer range (>=3.6) is open-ended, so its own range does not stop the install."
+      "notes": "Pull request {#6393}, from 18 Dec 2026, is for the TypeScript 7.1 API. The peer range (>=3.6) is open-ended, so its own range does not stop the install."
     },
     "typescript-language-server": {
       "package": "typescript-language-server",
@@ -899,7 +899,7 @@
         "evidence": "the maintainer says the pre-release removes the dependency on TypeScript",
         "evidence_url": "https://github.com/hey-api/hey-api/issues/4235#issuecomment-4934375421"
       },
-      "notes": "The stable 0.99.0 (June 2026) uses the old compiler API although its peer range admits TypeScript 7. The next tag (30 Sep 2026) no longer depends on typescript; an open report (#4507) lists errors in its type declarations on 7.1 when skipLibCheck is off. Because its version starts with 0.0.0, security tools flag it for an advisory fixed in 0.97.3 (GHSA-hhx9-57xq-r5rw)."
+      "notes": "The stable 0.99.0 (June 2026) uses the old compiler API although its peer range admits TypeScript 7. The next tag (30 Sep 2026) no longer depends on typescript; report {#4507} lists errors in its type declarations on 7.1 when skipLibCheck is off. Because its version starts with 0.0.0, security tools flag it for an advisory fixed in 0.97.3 (GHSA-hhx9-57xq-r5rw)."
     },
     "protobuf-ts": {
       "package": "@protobuf-ts/plugin",
@@ -970,7 +970,7 @@
         "summary": "A TypeScript team member asked why this would be needed, because the main typescript package now has its own file system interface (typescript/fs)."
       },
       "ready": null,
-      "notes": "The request was closed on the day it was opened, 22 Dec 2026. The peer range is *, so its own range does not stop the install. An open pull request (#3646) concerns finding the lib files when typescript is the TypeScript 6 compatibility package."
+      "notes": "The request was closed on the day it was opened, 22 Dec 2026. The peer range is *, so its own range does not stop the install. Pull request {#3646} concerns finding the lib files when typescript is the TypeScript 6 compatibility package."
     },
     "ts-api-utils": {
       "package": "ts-api-utils",
@@ -998,7 +998,7 @@
         "summary": "In November 2026 the maintainer did not want to merge a provider on the new API before TypeScript 7.1 was stable."
       },
       "ready": null,
-      "notes": "The package reads entities with ts-morph 28, which carries its own TypeScript 6. Pull requests for a provider on the TypeScript 7.1 API are open (#8684, #8668). A separate open report (#8965) is about MikroORM's types on TypeScript 7 since 7.2.15.",
+      "notes": "The package reads entities with ts-morph 28, which carries its own TypeScript 6. Two pull requests add a provider on the TypeScript 7.1 API: {#8684} and {#8668}. A separate report, {#8965}, is about MikroORM's types on TypeScript 7 since 7.2.15.",
       "via": [
         "ts-morph"
       ]
@@ -1046,7 +1046,7 @@
         "summary": "type-fest 6 requires TypeScript 6 or later and strict mode."
       },
       "ready": null,
-      "notes": "Two reports about slow or endless type checking on TypeScript 7 were closed in November 2026, with fixes in 6.0.1 to 6.0.3. The main test workflow runs TypeScript 6.0 and 7.0. type-fest declares no typescript peer range."
+      "notes": "Two reports about slow or endless type checking on TypeScript 7 were closed in November 2026, with fixes in 6.0.1 to 6.0.3. The main test workflow runs the latest TypeScript (7.1.2 on 22 Dec 2026), 7.0 and 6.0. type-fest declares no typescript peer range."
     },
     "trpc-server": {
       "package": "@trpc/server",
