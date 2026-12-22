@@ -1,0 +1,18 @@
+{
+  "slug": "microbundle",
+  "package": "microbundle",
+  "name": "microbundle",
+  "category": "bundler",
+  "uses_ts_api": true,
+  "extra_deps": [],
+  "command": "npx microbundle -f esm,cjs --no-compress",
+  "expect_files": [
+    "dist/index.js",
+    "dist/index.module.js"
+  ],
+  "expect_in_files": {
+    "dist/answer.d.ts": "doubled: number"
+  },
+  "notes": "microbundle 0.15.1 installs rollup-plugin-typescript2 0.32, whose default file pattern stopped matching .ts files with picomatch 2.3.2 (https://github.com/ezolenko/rollup-plugin-typescript2/issues/480). That fault has nothing to do with TypeScript 7; the picomatch pin keeps it out of this result.",
+  "what_is_tested": "Builds a two-file TypeScript library with microbundle and checks the emitted .d.ts, including an inferred return type. The fixture pins picomatch 2.3.1 (npm overrides): with picomatch 2.3.2, which a fresh install gets since March 2026, microbundle 0.15.1 failed our fixture on TypeScript 6 too."
+}
