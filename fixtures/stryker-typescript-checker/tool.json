@@ -1,0 +1,13 @@
+{
+  "slug": "stryker-typescript-checker",
+  "package": "@stryker-mutator/typescript-checker",
+  "name": "Stryker TypeScript checker",
+  "category": "test",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "@stryker-mutator/core"
+  ],
+  "command": "npx stryker run && node count.mjs",
+  "expect_output": "fixture-ok checker rejected a mutant",
+  "what_is_tested": "Runs StrykerJS mutation testing on one TypeScript function with the typescript checker, and checks that at least one mutant is rejected as a compile error, which only the checker can do."
+}

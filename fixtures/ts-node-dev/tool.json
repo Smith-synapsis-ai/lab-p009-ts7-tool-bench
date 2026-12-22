@@ -1,0 +1,14 @@
+{
+  "slug": "ts-node-dev",
+  "package": "ts-node-dev",
+  "name": "ts-node-dev",
+  "category": "runner",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "@types/node"
+  ],
+  "command": "npx ts-node-dev src/index.ts",
+  "timeout_s": 90,
+  "expect_output": "fixture-ok 42",
+  "what_is_tested": "Type-checks and runs one TypeScript file once with ts-node-dev (no --respawn, no --transpile-only)."
+}

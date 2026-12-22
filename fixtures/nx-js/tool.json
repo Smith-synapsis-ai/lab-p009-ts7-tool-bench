@@ -1,0 +1,19 @@
+{
+  "slug": "nx-js",
+  "package": "@nx/js",
+  "name": "Nx (@nx/js:tsc)",
+  "category": "bundler",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "nx"
+  ],
+  "command": "NX_DAEMON=false NX_NO_CLOUD=true npx nx build answer --skip-nx-cache --outputStyle=static",
+  "expect_in_files": {
+    "dist/libs/answer/src/answer.d.ts": "doubled: number"
+  },
+  "expect_failure": {
+    "command": "NX_DAEMON=false NX_NO_CLOUD=true npx nx run answer:build-bad --skip-nx-cache --outputStyle=static",
+    "output": "TS2322|not assignable to type"
+  },
+  "what_is_tested": "Builds one TypeScript library in an Nx workspace with the @nx/js:tsc executor (daemon and cloud off), checks the emitted .d.ts, then checks that a deliberate type error is reported."
+}

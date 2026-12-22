@@ -1,0 +1,17 @@
+{
+  "slug": "vitest-typecheck",
+  "package": "vitest",
+  "name": "Vitest typecheck",
+  "category": "test",
+  "uses_ts_api": false,
+  "extra_deps": [
+    "vite"
+  ],
+  "command": "npx vitest run --typecheck --typecheck.tsconfig=tsconfig.json test/good",
+  "expect_output": "Type Errors.*no errors",
+  "expect_failure": {
+    "command": "npx vitest run --typecheck --typecheck.tsconfig=tsconfig.bad.json test/bad",
+    "output": "TypeCheckError|TS2344|does not satisfy"
+  },
+  "what_is_tested": "Runs one Vitest type test (expectTypeOf in a *.test-d.ts file) with vitest run --typecheck, then checks that a deliberately wrong type test is reported."
+}
