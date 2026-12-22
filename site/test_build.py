@@ -62,7 +62,7 @@ class Build(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp)
 
-    def make(self, matrix=None, upstream=None, changes=None, history=None):
+    def make(self, matrix=None, upstream=None, changes=None, history=None, errors=None):
         """Build from a small copy of the repository; matrix None means sample mode."""
         root, out = self.tmp / "repo", self.tmp / "out"
         shutil.rmtree(root, ignore_errors=True)
@@ -70,7 +70,7 @@ class Build(unittest.TestCase):
         (root / "data").mkdir()
         shutil.copytree(HERE / "testdata", root / "site" / "testdata")
         (root / "LICENSE-DATA").write_text("CC0")
-        for name, value in (("matrix", matrix), ("upstream", upstream), ("changes", changes)):
+        for name, value in (("matrix", matrix), ("upstream", upstream), ("changes", changes), ("errors", errors)):
             if value is not None:
                 (root / "data" / f"{name}.json").write_text(json.dumps(value))
         if history is not None:
@@ -242,6 +242,65 @@ class Build(unittest.TestCase):
         self.assertIn("suggested route for TypeScript 7 (not tested by us)", text("ts-loader"))
         self.assertIn("You do not need the TypeScript 6 alias", text("ts-loader"))
         self.assertIn("suggested route for TypeScript 7 (not tested by us)", text("ts-jest"))
+
+    def test_pre_release(self):
+        """fix.next is listed as a fix, and never changes the verdict."""
+        pre = lambda res: {"next": {"version": "10.0.0-alpha.1", "tag": "alpha", "error": None if res == "pass" else "Error: still broken"}, "fix": {"alias": "pass", "next": res}}
+        m = self.real(ts_node=pre("pass"), vue_tsc=pre("fail"))
+        node, vue = (next(t for t in m["tools"] if t["slug"] == s) for s in ("ts-node", "vue-tsc"))
+        node["checks"]["next"] = {"install_exit": 0, "run_exit": 0, "pass": True, "typescript": "7.1.2", "legacy_peer_deps": True}
+        vue["checks"]["next"] = {"install_exit": 0, "run_exit": 1, "pass": False, "typescript": "7.1.2"}
+        node["logs"]["next"] = "log of the pre-release"
+        ready = {"ts7_ready_release": {"tag": "alpha", "version": "10.0.0-alpha.1", "evidence": "peer range includes 7"}}
+        self.make(m, {"tools": {"ts-node": ready}})
+        text = lambda slug: self.pages[f"tools/{slug}/index.html"].text
+        self.assertIn("No: ts-node", text("ts-node"))
+        self.assertIn("The pre-release 10.0.0-alpha.1 (npm tag alpha) passed our fixture on TypeScript 7.1", text("ts-node"))
+        self.assertIn("npm i -D ts-node@10.0.0-alpha.1 typescript@latest --legacy-peer-deps", text("ts-node"))
+        self.assertIn("log of the pre-release", text("ts-node"))
+        self.assertNotIn("We have not tested it", text("ts-node"))
+        self.assertIn("The pre-release 10.0.0-alpha.1 did not help.", text("vue-tsc"))
+        self.assertIn("Error: still broken", text("vue-tsc"))
+        self.assertEqual(self.pages["index.html"].text.count("or pre-release 10.0.0-alpha.1"), 1)
+        self.assertIn("pre-release 10.0.0-alpha.1", self.pages["tools/ts-node/index.html"].ld[0]["mainEntity"][0]["acceptedAnswer"]["text"])
+
+    def test_old_error_pages_stay(self):
+        old = {"text": "Error: an old message", "tool_version": "1.0.0", "typescript": "7.1.2", "first_seen": "2026-12-01", "last_seen": "2026-12-03"}
+        errors = {"ts-node-old": {**old, "slug": "ts-node"}, "tsx-old": {**old, "slug": "ts-loader"}, "gone-old": {**old, "slug": "gone", "name": "Gone " + EVIL},
+                  SAMPLE["tools"][0]["error_slug"] or "x": {**old, "slug": SAMPLE["tools"][0]["slug"]}}
+        self.make(self.real(), None, [], None, errors)
+        now = {t["error_slug"] for t in SAMPLE["tools"] if t["error_slug"]}
+        got = {p.split("/")[1] for p in self.pages if p.startswith("errors/")}
+        self.assertEqual(got, now | set(errors))
+        node, fixed, gone = (self.pages[f"errors/{s}/index.html"] for s in ("ts-node-old", "tsx-old", "gone-old"))
+        for p in (node, fixed, gone):
+            self.assertIn("We last saw this error on 3 Dec 2026", p.text)
+            self.assertIn("last seen 3 Dec 2026", p.title)
+            self.assertIn("Seen in our tests from 1 Dec 2026 to 3 Dec 2026.", p.text)
+        self.assertIn("still fails our fixture, but this is no longer the error we see", node.text)
+        self.assertTrue(any(h.startswith("../ts-node-") for h in node.links))
+        self.assertIn("../../tools/ts-node/", node.links)
+        self.assertIn("no longer prints it: that release passed our fixture", fixed.text)
+        self.assertIn("npm i -D ts-loader@", fixed.text)
+        self.assertIn("We no longer test Gone", gone.text)
+        self.assertNotIn("<script>alert", (self.out / "errors/gone-old/index.html").read_text())
+        self.assertIn("3 older messages that no tool prints in the newest run", self.pages["index.html"].text)
+        self.assertIn("errors/gone-old/", (self.out / "sitemap.xml").read_text())
+        self.assertTrue((self.out / "data/errors.json").exists())
+
+    def test_index_groups_and_types(self):
+        m = self.real(ts_node={"category": "types", "uses_ts_api": False}, ts_loader={"category": "no such thing"})
+        self.make(m)
+        p = self.pages["index.html"]
+        self.assertTrue(p.title.endswith("TypeScript tools and libraries"))
+        ids = [i for i in p.ids if i.startswith("c-")]
+        self.assertEqual(ids, [f"c-{c}" for c in bp.CATEGORIES if f"c-{c}" in ids])
+        self.assertEqual({h for h in p.links if h.startswith("#c-")}, {"#" + i for i in ids})
+        self.assertIn("c-types", ids)
+        self.assertIn("c-other", ids)
+        rows = [i for i in p.ids if i in {t["slug"] for t in m["tools"]}]
+        self.assertEqual(sorted(rows), sorted(t["slug"] for t in m["tools"]))
+        self.assertIn("own tsc checks a file that uses the types of ts-node", self.pages["tools/ts-node/index.html"].text)
 
     def test_feed(self):
         self.make(self.real(), None, [{"date": "2026-12-22", "slug": "ts-node", "from": None, "to": "crashes", "tool_version": "10.9.2", "text": None},
