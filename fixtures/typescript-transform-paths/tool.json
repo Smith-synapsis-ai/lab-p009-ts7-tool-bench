@@ -14,5 +14,5 @@
   ],
   "expect_output": "fixture-ok 42",
   "what_is_tested": "Compiles a two-file project that uses a tsconfig paths alias with ts-patch (the route in the tool's README), checks that the alias is gone from the .js and .d.ts output, and runs it.",
-  "notes": "The transformer runs inside the TypeScript compiler, which ts-patch patches. A failure can come from ts-patch before the transformer is loaded."
+  "notes": "The transformer runs inside a TypeScript compiler patched by ts-patch, so ts-patch has to work first. On TypeScript 7.1 and with the alias, ts-patch itself stopped before the transformer was loaded."
 }
