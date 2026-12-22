@@ -1,0 +1,18 @@
+{
+  "slug": "protoc-gen-es",
+  "package": "@bufbuild/protoc-gen-es",
+  "name": "Protobuf-ES (protoc-gen-es)",
+  "category": "codegen",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "@bufbuild/buf",
+    "@bufbuild/protobuf"
+  ],
+  "command": "npx buf generate && node check.mjs",
+  "expect_output": "fixture-ok Ada",
+  "expect_in_files": {
+    "gen/person_pb.d.ts": "emails: string\\[\\]"
+  },
+  "what_is_tested": "Runs buf generate with target=js+dts (the option that runs a TypeScript compiler) on one message, checks a generated type and loads the generated JavaScript.",
+  "notes": "@bufbuild/protoplugin depends on its own pinned typescript version and does not use the project's typescript package to compile."
+}

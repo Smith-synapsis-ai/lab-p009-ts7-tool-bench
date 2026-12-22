@@ -1,0 +1,15 @@
+{
+  "slug": "trpc-server",
+  "package": "@trpc/server",
+  "name": "tRPC server (types)",
+  "category": "types",
+  "uses_ts_api": false,
+  "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.json && echo fixture-ok",
+  "expect_output": "fixture-ok",
+  "expect_failure": {
+    "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json",
+    "output": "bad/index\\.ts\\([0-9]+,[0-9]+\\): error TS2322"
+  },
+  "what_is_tested": "Type-checks one file with tsc --noEmit that builds a router with context, middleware and a nested router and infers its inputs and outputs, and checks that a wrong input is reported.",
+  "notes": "The library does not run the compiler: the question is whether its types still check with TypeScript 7.1's own tsc. The fixture also checks the library's declaration files (skipLibCheck: false)."
+}

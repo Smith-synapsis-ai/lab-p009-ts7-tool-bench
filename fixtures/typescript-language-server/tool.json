@@ -1,0 +1,12 @@
+{
+  "slug": "typescript-language-server",
+  "package": "typescript-language-server",
+  "name": "typescript-language-server",
+  "category": "analysis",
+  "uses_ts_api": true,
+  "command": "node lsp.mjs",
+  "expect_output": "fixture-ok hover and TS2322",
+  "timeout_s": 120,
+  "what_is_tested": "Starts the language server over stdio, opens a file with one deliberate type error, and checks that it reports the error and that hovering a function shows its inferred return type.",
+  "notes": "The server drives lib/tsserver.js of the typescript package. TypeScript 7.1 has no such file, and neither has Microsoft's alias package, so only a real typescript@6 helps. The tool's README asks for typescript@6."
+}

@@ -1,0 +1,15 @@
+{
+  "slug": "arethetypeswrong",
+  "package": "@arethetypeswrong/cli",
+  "name": "Are the types wrong? (attw)",
+  "category": "analysis",
+  "uses_ts_api": true,
+  "command": "npx attw --pack good --format ascii && echo fixture-ok",
+  "expect_output": "fixture-ok",
+  "expect_failure": {
+    "command": "npx attw --pack bad --format ascii",
+    "output": "Masquerading as CJS"
+  },
+  "what_is_tested": "Checks a small npm package with correct types (must pass) and one whose ES module entry has CommonJS types (must be reported).",
+  "notes": "@arethetypeswrong/core depends on its own pinned typescript version and does not load the project's typescript package."
+}

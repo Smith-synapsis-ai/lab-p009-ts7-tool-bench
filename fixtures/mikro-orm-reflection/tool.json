@@ -1,0 +1,16 @@
+{
+  "slug": "mikro-orm-reflection",
+  "package": "@mikro-orm/reflection",
+  "name": "MikroORM reflection",
+  "category": "analysis",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "@mikro-orm/core",
+    "@mikro-orm/decorators",
+    "@mikro-orm/postgresql"
+  ],
+  "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T -p tsconfig.json && node check.mjs",
+  "expect_output": "fixture-ok name:string bio:optional tags:array",
+  "what_is_tested": "Compiles one entity whose decorators name no types, and lets TsMorphMetadataProvider read the property types from the declaration file (no database connection).",
+  "notes": "The provider reads types through ts-morph, which bundles its own TypeScript and does not load the project's typescript package."
+}

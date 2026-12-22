@@ -1,0 +1,11 @@
+{
+  "slug": "ts-prune",
+  "package": "ts-prune",
+  "name": "ts-prune",
+  "category": "analysis",
+  "uses_ts_api": true,
+  "command": "npx ts-prune -p tsconfig.json | tee out.txt && grep -q 'lib.ts:2 - neverUsed' out.txt && ! grep -q 'lib.ts:1' out.txt && echo fixture-ok",
+  "expect_output": "fixture-ok",
+  "what_is_tested": "Runs on a two-file project and checks that the unused export is listed and the used one is not.",
+  "notes": "The ts-prune repository is archived; its README recommends knip. It bundles an old TypeScript inside ts-morph 13 and does not load the project's typescript package."
+}

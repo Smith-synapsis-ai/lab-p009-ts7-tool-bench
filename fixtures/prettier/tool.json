@@ -1,0 +1,15 @@
+{
+  "slug": "prettier",
+  "package": "prettier",
+  "name": "Prettier",
+  "category": "other",
+  "uses_ts_api": false,
+  "command": "npx prettier --write src/index.ts && diff src/index.ts expected.txt && echo fixture-ok",
+  "expect_output": "fixture-ok",
+  "expect_failure": {
+    "command": "npx prettier --check broken.ts",
+    "output": "SyntaxError"
+  },
+  "what_is_tested": "Formats one file with TypeScript-only syntax (enum, satisfies, generics, a decorator, a type-only import), compares it with the expected text, and checks that a syntax error is reported.",
+  "notes": "Prettier ships its own TypeScript parser (plugins/typescript) and does not load the project's typescript package."
+}

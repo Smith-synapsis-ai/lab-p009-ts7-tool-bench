@@ -1,0 +1,14 @@
+{
+  "slug": "hey-api-openapi-ts",
+  "package": "@hey-api/openapi-ts",
+  "name": "Hey API openapi-ts",
+  "category": "codegen",
+  "uses_ts_api": true,
+  "command": "npx openapi-ts -i openapi.yaml -o client && grep -q 'email?: string' client/types.gen.ts && grep -q 'getUser' client/sdk.gen.ts && echo fixture-ok",
+  "expect_files": [
+    "client/types.gen.ts",
+    "client/sdk.gen.ts"
+  ],
+  "expect_output": "fixture-ok",
+  "what_is_tested": "Generates a typed client from an OpenAPI file with one path and one schema, and checks the generated type and function."
+}

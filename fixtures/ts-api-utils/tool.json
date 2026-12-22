@@ -1,0 +1,11 @@
+{
+  "slug": "ts-api-utils",
+  "package": "ts-api-utils",
+  "name": "ts-api-utils",
+  "category": "analysis",
+  "uses_ts_api": true,
+  "command": "node check.mjs",
+  "expect_output": "fixture-ok comments=1 union=2 thenable=true",
+  "what_is_tested": "Parses and type-checks one file and calls three helpers: forEachComment, unionConstituents and isThenableType.",
+  "notes": "typescript-eslint uses this library."
+}
