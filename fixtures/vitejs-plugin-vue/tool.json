@@ -1,0 +1,16 @@
+{
+  "slug": "vitejs-plugin-vue",
+  "package": "@vitejs/plugin-vue",
+  "name": "@vitejs/plugin-vue",
+  "category": "framework",
+  "uses_ts_api": true,
+  "extra_deps": [
+    "vite",
+    "vue"
+  ],
+  "command": "npx vite build",
+  "expect_in_files": {
+    "dist/index.mjs": "strong: \\{ type: Boolean"
+  },
+  "what_is_tested": "Builds one Vue component whose defineProps uses a type imported from another file. To turn that type into runtime props, Vue's compiler loads the typescript package. The built component must hold the boolean prop."
+}
