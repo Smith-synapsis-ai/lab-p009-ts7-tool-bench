@@ -329,6 +329,12 @@ class Build(unittest.TestCase):
         entries = ET.parse(self.out / "feed.xml").getroot().findall(a + "entry")
         self.assertEqual([e.find(a + "title").text for e in entries], ["gone 1 now passes", "ts-node 10.9.2: first tested, installs, then fails"])
 
+    def test_check_your_own_project(self):
+        self.make(self.real())
+        index = (self.out / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<h2 id="check">Check your own project</h2>', index)
+        self.assertIn("npx -y github:Smith-synapsis-ai/lab-p009-ts7-tool-bench", index)
+
     def test_our_words(self):
         """We report what a fixture did; we do not call a tool supported or compatible."""
         source = (HERE / "build_pages.py").read_text(encoding="utf-8")

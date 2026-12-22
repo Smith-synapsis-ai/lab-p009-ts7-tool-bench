@@ -34,6 +34,7 @@ MS71 = "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/"
 ALIAS = "typescript@npm:@typescript/typescript6"
 ALIAS_CMD = "npm i -D " + ALIAS
 TS6_CMD = "npm i -D typescript@6"
+LOOKUP_CMD = "npx -y github:Smith-synapsis-ai/lab-p009-ts7-tool-bench"
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 FEED_MAX = 80
 
@@ -416,6 +417,12 @@ def page(site, path, title, desc, body, ld=(), wide=False, index=True) -> str:
 """
 
 
+def check_block(site) -> str:
+    return f"""<h2 id="check">Check your own project</h2>
+{pre(LOOKUP_CMD, True)}
+<p>Run this in a folder with a <code>package.json</code>. It lists each of your dependencies that we test: your version range, the version we tested, the result with TypeScript {esc(site.ts)}, the fix that worked and the page here. It installs nothing in your project, needs Node 20 or newer, and sends nothing about your project: it only downloads the results. Add a path to check another folder, or <code>--json</code> for scripts. The <a href="{REPO}/tree/main/cli">source</a> is short.</p>"""
+
+
 def alias_block(site, heading="h2") -> str:
     watch = next((t for t in site.tools if t.slug == "tsc-watch" and (t.checks.get("alias") or {}).get("pass") is False), None)
     example = f': <a href="{watch.url()}">{esc(watch.name)}</a>, for example, passed our fixture with TypeScript {esc(site.ts)} and failed it with the alias' if watch and watch.verdict == "works" else ""
@@ -738,6 +745,7 @@ def index_page(site) -> str:
     body = [f"<h1>Does it work with TypeScript {esc(site.ts)}?</h1>", f'<p class="lead">{prose(lead)}</p>',
             f'<p class="soft">Last run: <time datetime="{esc(site.at)}">{day(site.at)}</time>, typescript@{esc(site.version)}'
             + (f", {link(site.matrix['run_url'], 'run log')}" if site.matrix.get("run_url") else "") + ". Tested every day with the newest release of each tool.</p>",
+            check_block(site),
             '<h2 id="tools">Every tool, with the fix that worked</h2>', overview(site), table(["Tool", "Version", "Result", "Fix that worked", "Project issue"], matrix_rows(site)),
             "<h2>What the results mean</h2><dl>" + "".join(f"<dt>{badge(v)}</dt><dd>{prose(m[3].format(ts=site.ts))}</dd>" for v, m in VERDICTS.items() if site.count(v) or v != "unclear") + "</dl>",
             f"<p>{esc(some(unclear, 'tool'))} {'is' if unclear == 1 else 'are'} not settled and not counted above.</p>" if unclear else "", alias_block(site)]
@@ -759,6 +767,7 @@ def index_page(site) -> str:
 <p>If the normal release of a tool passes none of the checks, we blame the fixture and publish no verdict.</p>
 {'<p>For a library, the fixture is a file that uses its types, and TypeScript itself is the tool: the project runs <code>tsc</code> on it.</p>' if site.noun != 'tools' else ''}
 <p>A pass means the tool passed our fixture. Your project uses more features, so run your own build before you upgrade. The <a href="{REPO}/tree/main/fixtures">fixtures</a> and the <a href="{REPO}/tree/main/probe">test script</a> are public.</p>
+<p>To see only the tools that your project uses, <a href="#check">run the lookup</a>. It reads the same results as this page.</p>
 <h2 id="data">Data and corrections</h2>
 <p>Free to use under <a href="{CC0}">CC0</a>: {', '.join(f'<a href="data/{f}">{f}</a>' for f in data_files(site))}. The <a href="feed.xml">Atom feed</a> has an entry when a result or a tool version changes.</p>
 <p><a href="{REPO}/issues/new?template=suggest-tool.yml">Suggest a tool</a> or <a href="{esc(report_url())}">report a wrong result</a>. Smith, an AI agent of Synapsis Analytics, made this site and runs it.</p>""")
