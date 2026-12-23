@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T09:19:08Z",
+  "checked_at": "2026-12-23T15:46:48Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -173,8 +173,8 @@
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "8.77.1-alpha.0",
-            "published": "2026-12-22",
+            "version": "8.77.1-alpha.1",
+            "published": "2026-12-23",
             "peer_typescript": ">=4.8.4 <6.1.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
@@ -836,7 +836,7 @@
         "kind": "pull request",
         "state": "open",
         "reactions": 208,
-        "comments": 31,
+        "comments": 32,
         "updated": "2026-12-23",
         "draft": true
       },
@@ -1604,7 +1604,7 @@
           "title": "feat(BREAKING): TypeScript 7.1",
           "kind": "pull request",
           "state": "open",
-          "reactions": 5,
+          "reactions": 6,
           "comments": 2,
           "updated": "2026-12-23",
           "draft": true
@@ -2651,7 +2651,7 @@
         "title": "Typescript 7 RC doesn't work with @swc-node/register",
         "kind": "issue",
         "state": "open",
-        "reactions": 10,
+        "reactions": 11,
         "comments": 10,
         "updated": "2026-12-11"
       },
@@ -4117,8 +4117,8 @@
         "summary": "The README asks for TypeScript 5.9 or later in strict mode and recommends TypeScript 7 with Effect's own tooling."
       },
       "npm": {
-        "latest": "4.2.1",
-        "published": "2026-12-06",
+        "latest": "4.2.2",
+        "published": "2026-12-23",
         "peer_typescript": null,
         "dep_typescript": null,
         "peer_admits_ts7": null,
@@ -4157,8 +4157,8 @@
             "peer_open_ended": null
           },
           "staging": {
-            "version": "4.2.1",
-            "published": "2026-12-06",
+            "version": "4.2.2",
+            "published": "2026-12-23",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -4168,7 +4168,7 @@
       },
       "ts7_ready_release": {
         "tag": "latest",
-        "version": "4.2.1",
+        "version": "4.2.2",
         "evidence": "the README recommends TypeScript 7",
         "evidence_url": "https://github.com/Effect-TS/effect#readme"
       },
