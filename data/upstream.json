@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-22T17:08:35Z",
+  "checked_at": "2026-12-23T09:19:08Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -55,7 +55,7 @@
         "title": "[Feature]: TypeScript 7 Compatibility",
         "kind": "issue",
         "state": "open",
-        "reactions": 68,
+        "reactions": 70,
         "comments": 30,
         "updated": "2026-12-22"
       },
@@ -835,9 +835,9 @@
         "title": "feat: content mapper (v4 alpha)",
         "kind": "pull request",
         "state": "open",
-        "reactions": 200,
-        "comments": 30,
-        "updated": "2026-12-22",
+        "reactions": 208,
+        "comments": 31,
+        "updated": "2026-12-23",
         "draft": true
       },
       "other_issues": [
@@ -892,7 +892,7 @@
         "package": "@vue/content-mapper",
         "tag": "alpha",
         "why": "the replacement for vue-tsc on TypeScript 7.1",
-        "version": "4.0.0-alpha.16",
+        "version": "4.0.0-alpha.17",
         "peer_typescript": "*"
       }
     },
@@ -934,7 +934,7 @@
           "title": "feat(svelte-check): leave type checking to tsc",
           "kind": "pull request",
           "state": "open",
-          "reactions": 0,
+          "reactions": 1,
           "comments": 6,
           "updated": "2026-12-22",
           "draft": true
@@ -1405,8 +1405,8 @@
             "peer_open_ended": null
           },
           "canary": {
-            "version": "16.6.0-canary.30",
-            "published": "2026-12-22",
+            "version": "16.6.0-canary.32",
+            "published": "2026-12-23",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -1606,7 +1606,7 @@
           "state": "open",
           "reactions": 5,
           "comments": 2,
-          "updated": "2026-12-22",
+          "updated": "2026-12-23",
           "draft": true
         },
         {
@@ -1626,7 +1626,7 @@
         "summary": "On 18 Dec 2026 the maintainer opened a pull request for TypeScript 7.1 and planned an alpha release in the days after; no alpha was on npm on 22 Dec."
       },
       "npm": {
-        "latest": "29.0.1",
+        "latest": "29.1.0",
         "published": "2026-12-22",
         "peer_typescript": null,
         "dep_typescript": null,
@@ -1794,8 +1794,8 @@
             "peer_open_ended": null
           },
           "next": {
-            "version": "3.1.0-next.12",
-            "published": "2026-12-21",
+            "version": "3.1.0-next.13",
+            "published": "2026-12-22",
             "peer_typescript": null,
             "dep_typescript": "^7.1.2",
             "peer_admits_ts7": null,
@@ -2673,7 +2673,7 @@
           "state": "open",
           "reactions": 0,
           "comments": 2,
-          "updated": "2026-12-18"
+          "updated": "2026-12-22"
         }
       ],
       "official_guidance": {
@@ -2998,7 +2998,7 @@
           "title": "fix(compiler-sfc): resolve type imports with TypeScript 7.1",
           "kind": "pull request",
           "state": "open",
-          "reactions": 3,
+          "reactions": 4,
           "comments": 3,
           "updated": "2026-12-20"
         },
@@ -3242,15 +3242,15 @@
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "24.2.0-canary.20261208-a946edc",
-            "published": "2026-12-08",
-            "peer_typescript": "^5.8.0 || ^6.0.0",
+            "version": "24.2.0-canary.20261222-651444c",
+            "published": "2026-12-22",
+            "peer_typescript": "^5.9.0 || ^6.0.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
             "peer_open_ended": false
           },
           "next": {
-            "version": "24.2.0-beta.7",
+            "version": "24.2.0-beta.8",
             "published": "2026-12-22",
             "peer_typescript": "^5.9.0 || ^6.0.0",
             "dep_typescript": null,
@@ -3504,7 +3504,7 @@
         "via": [
           {
             "package": "ts-morph",
-            "version": "29.0.1",
+            "version": "29.1.0",
             "published": "2026-12-22",
             "peer_typescript": null,
             "dep_typescript": null,
@@ -3681,8 +3681,8 @@
         "summary": "A maintainer wrote that the exact TypeScript version for reading TypeScript input is intentional and that version 7 is not wanted there."
       },
       "npm": {
-        "latest": "26.0.0",
-        "published": "2026-07-20",
+        "latest": "26.1.0",
+        "published": "2026-12-23",
         "peer_typescript": null,
         "dep_typescript": null,
         "peer_admits_ts7": null,
@@ -3700,8 +3700,8 @@
         "via": [
           {
             "package": "quicktype-typescript-input",
-            "version": "26.0.0",
-            "published": "2026-07-20",
+            "version": "26.1.0",
+            "published": "2026-12-23",
             "peer_typescript": null,
             "dep_typescript": "5.9.3",
             "peer_admits_ts7": null,
@@ -4002,7 +4002,7 @@
         "via": [
           {
             "package": "ts-morph",
-            "version": "29.0.1",
+            "version": "29.1.0",
             "published": "2026-12-22",
             "peer_typescript": null,
             "dep_typescript": null,
