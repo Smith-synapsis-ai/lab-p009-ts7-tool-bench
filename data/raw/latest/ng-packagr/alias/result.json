@@ -1,7 +1,7 @@
 {
   "slug": "ng-packagr",
   "mode": "alias",
-  "at": "2026-12-23T09:19:26Z",
+  "at": "2026-12-23T15:13:09Z",
   "package": "ng-packagr",
   "tool_version": "22.3.0",
   "peer_typescript": ">=6.0 <6.1",
@@ -32,9 +32,9 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "missing": [],
-    "log_tail": "------------------------------------------------------------------------------\n- Compiling with Angular sources in partial compilation mode.\n✔ Compiling with Angular sources in partial compilation mode.\n✔ Generating FESM and DTS bundles\n- Copying assets\n✔ Copying assets\n- Writing package manifest\n✔ Writing package manifest\n✔ Built fixture-lib\n\n------------------------------------------------------------------------------\nBuilt Angular Package\n- from: /tmp/tmp.DfsesZAip0/lib\n- to:   /tmp/tmp.DfsesZAip0/dist\n------------------------------------------------------------------------------\n\nBuild at: 2026-12-23T09:19:25.774Z - Time: 978ms\n\n\n--- dist/fesm2022/fixture-lib.mjs\nimport * as i0 from \"@angular/core\";\nimport { Component } from \"@angular/core\";\nvar AnswerComponent = class AnswerComponent {\n\ttitle = \"fixture\";\n\tcount = 42;\n\tstatic ɵfac = i0.ɵɵngDeclareFactory({\n\t\tminVersion: \"12.0.0\",\n\t\tversion: \"22.3.4\",\n\t\tngImport: i0,\n\t\ttype: AnswerComponent,\n\t\tdeps: [],\n\t\ttarget: i0.ɵɵFactoryTarget.Component\n\t});\n\tstatic ɵcmp = i0.ɵɵngDeclareComponent({\n\t\tminVersion: \"17.0.0\",\n\t\tversion: \"22.3.4\",\n\t\ttype: AnswerComponent,\n\t\tisStandalone: true,\n\t\tselector: \"fixture-answer\",\n\t\tngImport: i0,\n\t\ttemplate: `<p>{{ title }}</p>@if (count > 1) { <p>{{ count }} items</p> }`,\n\t\tisInline: true\n\t});\n};\ni0.ɵɵngDeclareClassMetadata({\n\tminVersion: \"12.0.0\",\n\tversion: \"22.3.4\",\n\tngImport: i0,\n\ttype: AnswerComponent,\n\tdecorators: [{\n\t\ttype: Component,\n\t\targs: [{\n\t\t\tselector: \"fixture-answer\",\n\t\t\ttemplate: `<p>{{ title }}</p>@if (count > 1) { <p>{{ count }} items</p> }`\n\t\t}]\n\t}]\n});\nexport { AnswerComponent };\n\n//# sourceMappingURL=fixture-lib.mjs.map"
+    "log_tail": "------------------------------------------------------------------------------\n- Compiling with Angular sources in partial compilation mode.\n✔ Compiling with Angular sources in partial compilation mode.\n✔ Generating FESM and DTS bundles\n- Copying assets\n✔ Copying assets\n- Writing package manifest\n✔ Writing package manifest\n✔ Built fixture-lib\n\n------------------------------------------------------------------------------\nBuilt Angular Package\n- from: /tmp/tmp.ogaynVaVru/lib\n- to:   /tmp/tmp.ogaynVaVru/dist\n------------------------------------------------------------------------------\n\nBuild at: 2026-12-23T15:13:09.351Z - Time: 835ms\n\n\n--- dist/fesm2022/fixture-lib.mjs\nimport * as i0 from \"@angular/core\";\nimport { Component } from \"@angular/core\";\nvar AnswerComponent = class AnswerComponent {\n\ttitle = \"fixture\";\n\tcount = 42;\n\tstatic ɵfac = i0.ɵɵngDeclareFactory({\n\t\tminVersion: \"12.0.0\",\n\t\tversion: \"22.3.4\",\n\t\tngImport: i0,\n\t\ttype: AnswerComponent,\n\t\tdeps: [],\n\t\ttarget: i0.ɵɵFactoryTarget.Component\n\t});\n\tstatic ɵcmp = i0.ɵɵngDeclareComponent({\n\t\tminVersion: \"17.0.0\",\n\t\tversion: \"22.3.4\",\n\t\ttype: AnswerComponent,\n\t\tisStandalone: true,\n\t\tselector: \"fixture-answer\",\n\t\tngImport: i0,\n\t\ttemplate: `<p>{{ title }}</p>@if (count > 1) { <p>{{ count }} items</p> }`,\n\t\tisInline: true\n\t});\n};\ni0.ɵɵngDeclareClassMetadata({\n\tminVersion: \"12.0.0\",\n\tversion: \"22.3.4\",\n\tngImport: i0,\n\ttype: AnswerComponent,\n\tdecorators: [{\n\t\ttype: Component,\n\t\targs: [{\n\t\t\tselector: \"fixture-answer\",\n\t\t\ttemplate: `<p>{{ title }}</p>@if (count > 1) { <p>{{ count }} items</p> }`\n\t\t}]\n\t}]\n});\nexport { AnswerComponent };\n\n//# sourceMappingURL=fixture-lib.mjs.map"
   },
   "pass": true
 }

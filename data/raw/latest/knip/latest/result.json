@@ -1,7 +1,7 @@
 {
   "slug": "knip",
   "mode": "latest",
-  "at": "2026-12-23T09:18:59Z",
+  "at": "2026-12-23T15:12:49Z",
   "package": "knip",
   "tool_version": "6.57.0",
   "peer_typescript": "",
@@ -23,11 +23,11 @@
   "command": "npx knip --include exports --no-exit-code",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 5,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 25 packages in 3s"
+    "log_tail": "\nadded 25 packages in 5s"
   },
   "run": {
     "ran": true,

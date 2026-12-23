@@ -1,7 +1,7 @@
 {
   "slug": "ts-jest",
   "mode": "forced",
-  "at": "2026-12-23T09:19:51Z",
+  "at": "2026-12-23T15:13:28Z",
   "package": "ts-jest",
   "tool_version": "29.4.15",
   "peer_typescript": ">=4.3 <7",
@@ -23,11 +23,11 @@
   "command": "npx jest --ci",
   "install": {
     "exit": 0,
-    "seconds": 6,
+    "seconds": 5,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": true,
-    "log_tail": "npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 293 packages in 6s"
+    "log_tail": "npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 293 packages in 5s"
   },
   "run": {
     "ran": true,
@@ -36,7 +36,7 @@
     "missing": [
       "output:/Tests: +1 passed/"
     ],
-    "log_tail": "FAIL src/answer.test.ts\n  ● Test suite failed to run\n\n    The TypeScript compiler \"typescript\" (version 7.1.2) does not expose the JavaScript compiler API required by ts-jest. To use TypeScript 7 for project type-checking, install it as \"@typescript/native\" and alias \"@typescript/typescript6\" as \"typescript\" for ts-jest.\n\n      at Importer.typescript (node_modules/ts-jest/dist/utils/importer.js:35:19)\n      at new ConfigSet (node_modules/ts-jest/dist/legacy/config/config-set.js:203:51)\n      at TsJestTransformer._createConfigSet (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:119:16)\n      at TsJestTransformer._configsFor (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:98:34)\n      at TsJestTransformer.getCacheKey (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:252:30)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        0.206 s\nRan all test suites."
+    "log_tail": "FAIL src/answer.test.ts\n  ● Test suite failed to run\n\n    The TypeScript compiler \"typescript\" (version 7.1.2) does not expose the JavaScript compiler API required by ts-jest. To use TypeScript 7 for project type-checking, install it as \"@typescript/native\" and alias \"@typescript/typescript6\" as \"typescript\" for ts-jest.\n\n      at Importer.typescript (node_modules/ts-jest/dist/utils/importer.js:35:19)\n      at new ConfigSet (node_modules/ts-jest/dist/legacy/config/config-set.js:203:51)\n      at TsJestTransformer._createConfigSet (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:119:16)\n      at TsJestTransformer._configsFor (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:98:34)\n      at TsJestTransformer.getCacheKey (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:252:30)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        0.084 s\nRan all test suites."
   },
   "pass": false
 }

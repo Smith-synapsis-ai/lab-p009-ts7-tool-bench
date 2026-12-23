@@ -96,7 +96,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [dependency-cruiser](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/dependency-cruiser/) | 18.9.1 | ✅ Passed | Nothing to fix |
 | [Drizzle ORM (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/drizzle-orm/) | 0.45.4 | ✅ Passed | Nothing to fix |
 | [dts-bundle-generator](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/dts-bundle-generator/) | 10.0.0 | ✅ Passed, own TypeScript | Nothing to fix |
-| [Effect (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/effect/) | 4.2.1 | ✅ Passed | Nothing to fix |
+| [Effect (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/effect/) | 4.2.2 | ✅ Passed | Nothing to fix |
 | [fork-ts-checker-webpack-plugin](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/fork-ts-checker-webpack-plugin/) | 9.2.4 | ❌ Installs, then fails | TypeScript 6 alias or pre-release `10.0.0-alpha.1` |
 | [Hey API openapi-ts](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/hey-api-openapi-ts/) | 0.99.0 | ❌ Installs, then fails | TypeScript 6 alias or pre-release `0.0.0-next-20260930190945` |
 | [Knip](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/knip/) | 6.57.0 | ✅ Passed | Nothing to fix |

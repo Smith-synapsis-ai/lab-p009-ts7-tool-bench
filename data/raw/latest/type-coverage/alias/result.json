@@ -1,7 +1,7 @@
 {
   "slug": "type-coverage",
   "mode": "alias",
-  "at": "2026-12-23T09:20:14Z",
+  "at": "2026-12-23T15:13:45Z",
   "package": "type-coverage",
   "tool_version": "2.31.3",
   "peer_typescript": "",
@@ -27,14 +27,14 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 18 packages in 627ms"
+    "log_tail": "\nadded 18 packages in 856ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "/tmp/tmp.1tXs84D40n/src/index.ts:3:14: loose\n(2 / 3) 66.66%\ntype-coverage success."
+    "log_tail": "/tmp/tmp.4N6KAoMquv/src/index.ts:3:14: loose\n(2 / 3) 66.66%\ntype-coverage success."
   },
   "pass": true
 }

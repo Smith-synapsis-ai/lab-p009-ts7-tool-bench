@@ -1,7 +1,7 @@
 {
   "slug": "vue-tsc",
   "mode": "alias",
-  "at": "2026-12-23T09:20:40Z",
+  "at": "2026-12-23T15:14:09Z",
   "package": "vue-tsc",
   "tool_version": "3.4.4",
   "peer_typescript": ">=5.0.0",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 40 packages in 973ms"
+    "log_tail": "\nadded 40 packages in 955ms"
   },
   "run": {
     "ran": true,

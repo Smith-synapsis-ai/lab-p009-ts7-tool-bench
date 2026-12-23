@@ -1,7 +1,7 @@
 {
   "slug": "ts-jest",
   "mode": "alias",
-  "at": "2026-12-23T09:19:56Z",
+  "at": "2026-12-23T15:13:31Z",
   "package": "ts-jest",
   "tool_version": "29.4.15",
   "peer_typescript": ">=4.3 <7",
@@ -23,18 +23,18 @@
   "command": "npx jest --ci",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 293 packages in 3s"
+    "log_tail": "npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 293 packages in 2s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "missing": [],
-    "log_tail": "PASS src/answer.test.ts\n  ✓ answer is typed and doubled (1 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        1.052 s\nRan all test suites."
+    "log_tail": "PASS src/answer.test.ts\n  ✓ answer is typed and doubled (1 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        0.81 s\nRan all test suites."
   },
   "pass": true
 }

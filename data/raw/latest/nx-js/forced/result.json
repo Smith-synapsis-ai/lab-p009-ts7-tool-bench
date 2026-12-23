@@ -1,7 +1,7 @@
 {
   "slug": "nx-js",
   "mode": "forced",
-  "at": "2026-12-23T09:19:25Z",
+  "at": "2026-12-23T15:13:10Z",
   "package": "@nx/js",
   "tool_version": "24.1.1",
   "peer_typescript": "^5.8.0 || ^6.0.0",
@@ -36,7 +36,7 @@
     "missing": [
       "dist/libs/answer/src/answer.d.ts:/doubled: number/"
     ],
-    "log_tail": "\n::group::❌ \u001b[2m> \u001b[22m\u001b[2mnx run\u001b[22m answer:build\n\n\n\u001b[7m\u001b[1m\u001b[31m NX \u001b[39m\u001b[22m\u001b[27m  \u001b[31mCannot read properties of undefined (reading 'readFile')\u001b[39m\n\nPass --verbose to see the stacktrace.\n\n::endgroup::\n\n\u001b[2m\u001b[31m\u001b[39m\u001b[22m\n\n\u001b[7m\u001b[1m\u001b[31m NX \u001b[39m\u001b[22m\u001b[27m  \u001b[31mRunning target \u001b[1mbuild\u001b[22m for project answer failed\u001b[39m\n\n\u001b[2mFailed tasks:\u001b[22m\n\n\u001b[2m-\u001b[22m answer:build\n\n\u001b[2mHint: run the command with\u001b[22m --verbose \u001b[2mfor more details.\u001b[22m\n\n  Run duration:      217ms\n  Cache:             Skipped (--skip-nx-cache)\n  Critical path:     214ms (1 task)\n  Recoverable time:  <1ms\n\n--- dist/libs/answer/src/answer.d.ts\ncat: dist/libs/answer/src/answer.d.ts: No such file or directory"
+    "log_tail": "\n::group::❌ \u001b[2m> \u001b[22m\u001b[2mnx run\u001b[22m answer:build\n\n\n\u001b[7m\u001b[1m\u001b[31m NX \u001b[39m\u001b[22m\u001b[27m  \u001b[31mCannot read properties of undefined (reading 'readFile')\u001b[39m\n\nPass --verbose to see the stacktrace.\n\n::endgroup::\n\n\u001b[2m\u001b[31m\u001b[39m\u001b[22m\n\n\u001b[7m\u001b[1m\u001b[31m NX \u001b[39m\u001b[22m\u001b[27m  \u001b[31mRunning target \u001b[1mbuild\u001b[22m for project answer failed\u001b[39m\n\n\u001b[2mFailed tasks:\u001b[22m\n\n\u001b[2m-\u001b[22m answer:build\n\n\u001b[2mHint: run the command with\u001b[22m --verbose \u001b[2mfor more details.\u001b[22m\n\n  Run duration:      201ms\n  Cache:             Skipped (--skip-nx-cache)\n  Critical path:     198ms (1 task)\n  Recoverable time:  <1ms\n\n--- dist/libs/answer/src/answer.d.ts\ncat: dist/libs/answer/src/answer.d.ts: No such file or directory"
   },
   "pass": false
 }

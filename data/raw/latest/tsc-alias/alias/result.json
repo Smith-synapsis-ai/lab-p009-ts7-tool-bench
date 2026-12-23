@@ -1,7 +1,7 @@
 {
   "slug": "tsc-alias",
   "mode": "alias",
-  "at": "2026-12-23T09:20:03Z",
+  "at": "2026-12-23T15:13:34Z",
   "package": "tsc-alias",
   "tool_version": "1.9.12",
   "peer_typescript": "",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 39 packages in 807ms"
+    "log_tail": "\nadded 39 packages in 634ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "missing": [],
     "log_tail": "fixture-ok 42"
   },

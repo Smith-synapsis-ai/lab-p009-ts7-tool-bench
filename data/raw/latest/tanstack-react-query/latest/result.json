@@ -1,7 +1,7 @@
 {
   "slug": "tanstack-react-query",
   "mode": "latest",
-  "at": "2026-12-23T09:19:41Z",
+  "at": "2026-12-23T15:13:23Z",
   "package": "@tanstack/react-query",
   "tool_version": "5.108.9",
   "peer_typescript": "",
@@ -23,11 +23,11 @@
   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.json && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 7 packages in 3s"
+    "log_tail": "\nadded 7 packages in 4s"
   },
   "run": {
     "ran": true,

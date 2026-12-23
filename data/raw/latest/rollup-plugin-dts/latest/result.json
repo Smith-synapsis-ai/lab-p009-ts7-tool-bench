@@ -1,7 +1,7 @@
 {
   "slug": "rollup-plugin-dts",
   "mode": "latest",
-  "at": "2026-12-23T09:19:26Z",
+  "at": "2026-12-23T15:13:08Z",
   "package": "rollup-plugin-dts",
   "tool_version": "6.5.1",
   "peer_typescript": "^4.5 || ^5 || ^6 || ^7",
@@ -23,11 +23,11 @@
   "command": "npx rollup -c",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 16 packages in 3s"
+    "log_tail": "\nadded 16 packages in 4s"
   },
   "run": {
     "ran": true,
@@ -36,7 +36,7 @@
     "missing": [
       "dist/index.d.ts:/doubled: number/"
     ],
-    "log_tail": "\u001b[1m\u001b[31m[!] \u001b[1mError: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.\nTypeScript 7 does not ship a compiler API, so please additionally install the compatibility package:\n  npm install -D @typescript/typescript6\u001b[22m\u001b[1m\u001b[39m\u001b[22m\n\u001b[2m    at loadTypeScript (file:///tmp/tmp.blJgJgpvho/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:36:13)\n    at file:///tmp/tmp.blJgJgpvho/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:51:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async getConfigFileExport (/tmp/tmp.blJgJgpvho/node_modules/rollup/dist/shared/setEnvironment.js:481:17)\n    at async Object.loadConfigFile (/tmp/tmp.blJgJgpvho/node_modules/rollup/dist/shared/setEnvironment.js:435:59)\n    at async getConfigs (/tmp/tmp.blJgJgpvho/node_modules/rollup/dist/bin/rollup:1980:39)\n    at async runRollup (/tmp/tmp.blJgJgpvho/node_modules/rollup/dist/bin/rollup:1951:43)\u001b[22m\n\n\n\n--- dist/index.d.ts\ncat: dist/index.d.ts: No such file or directory"
+    "log_tail": "\u001b[1m\u001b[31m[!] \u001b[1mError: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.\nTypeScript 7 does not ship a compiler API, so please additionally install the compatibility package:\n  npm install -D @typescript/typescript6\u001b[22m\u001b[1m\u001b[39m\u001b[22m\n\u001b[2m    at loadTypeScript (file:///tmp/tmp.vSpL4fUanS/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:36:13)\n    at file:///tmp/tmp.vSpL4fUanS/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:51:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async getConfigFileExport (/tmp/tmp.vSpL4fUanS/node_modules/rollup/dist/shared/setEnvironment.js:481:17)\n    at async Object.loadConfigFile (/tmp/tmp.vSpL4fUanS/node_modules/rollup/dist/shared/setEnvironment.js:435:59)\n    at async getConfigs (/tmp/tmp.vSpL4fUanS/node_modules/rollup/dist/bin/rollup:1980:39)\n    at async runRollup (/tmp/tmp.vSpL4fUanS/node_modules/rollup/dist/bin/rollup:1951:43)\u001b[22m\n\n\n\n--- dist/index.d.ts\ncat: dist/index.d.ts: No such file or directory"
   },
   "pass": false
 }

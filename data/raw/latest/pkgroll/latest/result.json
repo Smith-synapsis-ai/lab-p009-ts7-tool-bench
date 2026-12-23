@@ -1,7 +1,7 @@
 {
   "slug": "pkgroll",
   "mode": "latest",
-  "at": "2026-12-23T09:19:25Z",
+  "at": "2026-12-23T15:13:05Z",
   "package": "pkgroll",
   "tool_version": "2.29.1",
   "peer_typescript": "^4.1 || ^5.0 || ^6.0 || ^7.0",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 58 packages in 4s"
+    "log_tail": "\nadded 58 packages in 5s"
   },
   "run": {
     "ran": true,
     "exit": 1,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [
       "dist/index.js",
       "dist/index.d.ts:/doubled: number/"

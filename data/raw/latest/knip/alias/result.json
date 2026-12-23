@@ -1,7 +1,7 @@
 {
   "slug": "knip",
   "mode": "alias",
-  "at": "2026-12-23T09:19:00Z",
+  "at": "2026-12-23T15:12:51Z",
   "package": "knip",
   "tool_version": "6.57.0",
   "peer_typescript": "",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 25 packages in 919ms"
+    "log_tail": "\nadded 25 packages in 1s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "Unused exports (1)\nunusedHelper  src/util.ts:3:14"
   },

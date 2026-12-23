@@ -1,7 +1,7 @@
 {
   "slug": "typedoc",
   "mode": "alias",
-  "at": "2026-12-23T09:20:13Z",
+  "at": "2026-12-23T15:13:53Z",
   "package": "typedoc",
   "tool_version": "0.28.20",
   "peer_typescript": "5.0.x || 5.1.x || 5.2.x || 5.3.x || 5.4.x || 5.5.x || 5.6.x || 5.7.x || 5.8.x || 5.9.x || 6.0.x",

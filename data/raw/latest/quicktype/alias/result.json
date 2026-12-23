@@ -1,7 +1,7 @@
 {
   "slug": "quicktype",
   "mode": "alias",
-  "at": "2026-12-23T09:19:32Z",
+  "at": "2026-12-23T15:13:13Z",
   "package": "quicktype",
   "tool_version": "26.1.0",
   "peer_typescript": "",
@@ -41,7 +41,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "missing": [],
     "log_tail": "fixture-ok"
   },

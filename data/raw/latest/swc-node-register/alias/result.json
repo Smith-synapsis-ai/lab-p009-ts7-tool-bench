@@ -1,7 +1,7 @@
 {
   "slug": "swc-node-register",
   "mode": "alias",
-  "at": "2026-12-23T09:19:45Z",
+  "at": "2026-12-23T15:13:20Z",
   "package": "@swc-node/register",
   "tool_version": "1.12.1",
   "peer_typescript": ">= 4.3 < 7",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 24 packages in 1s"
+    "log_tail": "\nadded 24 packages in 879ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
     "log_tail": "fixture-ok 42"
   },

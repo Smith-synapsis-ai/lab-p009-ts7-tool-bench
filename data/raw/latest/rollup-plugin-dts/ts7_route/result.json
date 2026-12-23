@@ -1,7 +1,7 @@
 {
   "slug": "rollup-plugin-dts",
   "mode": "ts7_route",
-  "at": "2026-12-23T09:19:30Z",
+  "at": "2026-12-23T15:13:12Z",
   "package": "rollup-plugin-dts",
   "tool_version": "6.5.1",
   "peer_typescript": "^4.5 || ^5 || ^6 || ^7",
@@ -34,7 +34,7 @@
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "\u001b[36m\n\u001b[1msrc/index.ts\u001b[22m → \u001b[1mdist/index.d.ts\u001b[22m...\u001b[39m\n\u001b[32mcreated \u001b[1mdist/index.d.ts\u001b[22m in \u001b[1m449ms\u001b[22m\u001b[39m\n\n--- dist/index.d.ts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };"
+    "log_tail": "\u001b[36m\n\u001b[1msrc/index.ts\u001b[22m → \u001b[1mdist/index.d.ts\u001b[22m...\u001b[39m\n\u001b[32mcreated \u001b[1mdist/index.d.ts\u001b[22m in \u001b[1m456ms\u001b[22m\u001b[39m\n\n--- dist/index.d.ts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };"
   },
   "pass": true
 }

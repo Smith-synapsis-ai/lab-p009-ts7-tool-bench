@@ -1,6 +1,14 @@
 [
  {
   "date": "2026-12-23",
+  "slug": "effect",
+  "to": "works",
+  "tool_version": "4.2.2",
+  "from": "works",
+  "text": "Effect (types) 4.2.1 -> 4.2.2: result unchanged (works)."
+ },
+ {
+  "date": "2026-12-23",
   "slug": "quicktype",
   "to": "own-typescript",
   "tool_version": "26.1.0",

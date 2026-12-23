@@ -1,7 +1,7 @@
 {
   "slug": "hey-api-openapi-ts",
   "mode": "next",
-  "at": "2026-12-23T09:19:08Z",
+  "at": "2026-12-23T15:12:45Z",
   "package": "@hey-api/openapi-ts",
   "tool_version": "0.0.0-next-20260930190945",
   "peer_typescript": "",
@@ -23,18 +23,18 @@
   "command": "npx openapi-ts -i openapi.yaml -o client && grep -q 'email?: string' client/types.gen.ts && grep -q 'getUser' client/sdk.gen.ts && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 47 packages in 1s"
+    "log_tail": "\nadded 47 packages in 955ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
     "seconds": 0,
     "missing": [],
-    "log_tail": "@hey-api/openapi-ts v0.0.0-next-20260930190945\n\n[Job 1] ~ Generating...\n[Job 1]   [1] openapi.yaml\n[Job 1] ✓ ./client · 4 files · 53ms\nfixture-ok"
+    "log_tail": "@hey-api/openapi-ts v0.0.0-next-20260930190945\n\n[Job 1] ~ Generating...\n[Job 1]   [1] openapi.yaml\n[Job 1] ✓ ./client · 4 files · 42ms\nfixture-ok"
   },
   "pass": true
 }

@@ -1,7 +1,7 @@
 {
   "slug": "ts-node-dev",
   "mode": "latest",
-  "at": "2026-12-23T09:19:54Z",
+  "at": "2026-12-23T15:13:31Z",
   "package": "ts-node-dev",
   "tool_version": "2.0.0",
   "peer_typescript": "*",
@@ -36,7 +36,7 @@
     "missing": [
       "output:/fixture-ok 42/"
     ],
-    "log_tail": "[INFO] 09:19:54 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 7.1.2)\n/tmp/tmp.Yx5aX1REcD/node_modules/ts-node/dist/configuration.js:91\n    const { fileExists = ts.sys.fileExists, readFile = ts.sys.readFile, skipProject = index_1.DEFAULTS.skipProject, project = index_1.DEFAULTS.project, tsTrace = index_1.DEFAULTS.tsTrace, } = rawApiOptions;\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at readConfig (/tmp/tmp.Yx5aX1REcD/node_modules/ts-node/dist/configuration.js:91:33)\n    at findAndReadConfig (/tmp/tmp.Yx5aX1REcD/node_modules/ts-node/dist/configuration.js:50:84)\n    at create (/tmp/tmp.Yx5aX1REcD/node_modules/ts-node/dist/index.js:146:69)\n    at Object.register (/tmp/tmp.Yx5aX1REcD/node_modules/ts-node/dist/index.js:127:19)\n    at registerTsNode (/tmp/tmp.Yx5aX1REcD/node_modules/ts-node-dev/lib/compiler.js:174:16)\n    at Object.init (/tmp/tmp.Yx5aX1REcD/node_modules/ts-node-dev/lib/compiler.js:121:9)\n    at exports.runDev (/tmp/tmp.Yx5aX1REcD/node_modules/ts-node-dev/lib/index.js:256:14)\n    at Object.<anonymous> (/tmp/tmp.Yx5aX1REcD/node_modules/ts-node-dev/lib/bin.js:136:4)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object.<anonymous> (node:internal/modules/cjs/loader:2108:10)\n\nNode.js v26.13.1"
+    "log_tail": "[INFO] 15:13:31 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 7.1.2)\n/tmp/tmp.RjcTNEkPEK/node_modules/ts-node/dist/configuration.js:91\n    const { fileExists = ts.sys.fileExists, readFile = ts.sys.readFile, skipProject = index_1.DEFAULTS.skipProject, project = index_1.DEFAULTS.project, tsTrace = index_1.DEFAULTS.tsTrace, } = rawApiOptions;\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at readConfig (/tmp/tmp.RjcTNEkPEK/node_modules/ts-node/dist/configuration.js:91:33)\n    at findAndReadConfig (/tmp/tmp.RjcTNEkPEK/node_modules/ts-node/dist/configuration.js:50:84)\n    at create (/tmp/tmp.RjcTNEkPEK/node_modules/ts-node/dist/index.js:146:69)\n    at Object.register (/tmp/tmp.RjcTNEkPEK/node_modules/ts-node/dist/index.js:127:19)\n    at registerTsNode (/tmp/tmp.RjcTNEkPEK/node_modules/ts-node-dev/lib/compiler.js:174:16)\n    at Object.init (/tmp/tmp.RjcTNEkPEK/node_modules/ts-node-dev/lib/compiler.js:121:9)\n    at exports.runDev (/tmp/tmp.RjcTNEkPEK/node_modules/ts-node-dev/lib/index.js:256:14)\n    at Object.<anonymous> (/tmp/tmp.RjcTNEkPEK/node_modules/ts-node-dev/lib/bin.js:136:4)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object.<anonymous> (node:internal/modules/cjs/loader:2108:10)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

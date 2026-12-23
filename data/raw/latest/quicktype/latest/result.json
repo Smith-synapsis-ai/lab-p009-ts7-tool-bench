@@ -1,7 +1,7 @@
 {
   "slug": "quicktype",
   "mode": "latest",
-  "at": "2026-12-23T09:19:28Z",
+  "at": "2026-12-23T15:13:08Z",
   "package": "quicktype",
   "tool_version": "26.1.0",
   "peer_typescript": "",
@@ -32,11 +32,11 @@
   "command": "npx quicktype --src-lang typescript --lang schema --out schema.json src/types.ts && node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 5,
+    "seconds": 7,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 110 packages in 5s"
+    "log_tail": "npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 110 packages in 6s"
   },
   "run": {
     "ran": true,
