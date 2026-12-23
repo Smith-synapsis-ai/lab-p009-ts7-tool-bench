@@ -1,7 +1,7 @@
 {
   "slug": "type-coverage",
   "mode": "latest",
-  "at": "2026-12-22T15:19:15Z",
+  "at": "2026-12-23T09:20:12Z",
   "package": "type-coverage",
   "tool_version": "2.31.3",
   "peer_typescript": "",
@@ -23,7 +23,7 @@
   "command": "npx type-coverage --detail -p tsconfig.json",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -32,9 +32,9 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
-    "log_tail": "/tmp/tmp.O8dMbOhy02/src/index.ts:3:14: loose\n(2 / 3) 66.66%\ntype-coverage success."
+    "log_tail": "/tmp/tmp.wvjYV5v6Gz/src/index.ts:3:14: loose\n(2 / 3) 66.66%\ntype-coverage success."
   },
   "pass": true
 }

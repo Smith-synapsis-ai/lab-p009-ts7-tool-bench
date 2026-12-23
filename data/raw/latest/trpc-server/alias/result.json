@@ -1,7 +1,7 @@
 {
   "slug": "trpc-server",
   "mode": "alias",
-  "at": "2026-12-22T15:19:04Z",
+  "at": "2026-12-23T09:19:47Z",
   "package": "@trpc/server",
   "tool_version": "11.37.2",
   "peer_typescript": ">=5.7.2",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 736ms"
+    "log_tail": "\nadded 3 packages in 705ms"
   },
   "run": {
     "ran": true,

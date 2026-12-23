@@ -1,7 +1,7 @@
 {
   "slug": "mikro-orm-reflection",
   "mode": "latest",
-  "at": "2026-12-22T15:18:08Z",
+  "at": "2026-12-23T09:19:03Z",
   "package": "@mikro-orm/reflection",
   "tool_version": "7.2.16",
   "peer_typescript": "",
@@ -32,12 +32,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 38 packages in 4s"
+    "log_tail": "\nadded 38 packages in 5s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "missing": [],
     "log_tail": "{ name: 'string', bio: [ 'string', true ], tags: [ 'string[]', true ] }\nfixture-ok name:string bio:optional tags:array"
   },

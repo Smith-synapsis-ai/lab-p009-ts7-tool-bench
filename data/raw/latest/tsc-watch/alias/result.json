@@ -1,7 +1,7 @@
 {
   "slug": "tsc-watch",
   "mode": "alias",
-  "at": "2026-12-22T15:19:10Z",
+  "at": "2026-12-23T09:20:02Z",
   "package": "tsc-watch",
   "tool_version": "7.2.1",
   "peer_typescript": "*",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 20 packages in 967ms"
+    "log_tail": "\nadded 20 packages in 663ms"
   },
   "run": {
     "ran": true,
@@ -36,7 +36,7 @@
     "missing": [
       "output:/fixture-ok 42/"
     ],
-    "log_tail": "Cannot find module 'typescript/bin/tsc'\nRequire stack:\n- /tmp/tmp.KGJ9UwbN0T/node_modules/tsc-watch/dist/lib/compiler-provider.js\n- /tmp/tmp.KGJ9UwbN0T/node_modules/tsc-watch/dist/lib/args-manager.js\n- /tmp/tmp.KGJ9UwbN0T/node_modules/tsc-watch/dist/lib/tsc-watch.js\ncat: ran.txt: No such file or directory"
+    "log_tail": "Cannot find module 'typescript/bin/tsc'\nRequire stack:\n- /tmp/tmp.Ymo49KdF8B/node_modules/tsc-watch/dist/lib/compiler-provider.js\n- /tmp/tmp.Ymo49KdF8B/node_modules/tsc-watch/dist/lib/args-manager.js\n- /tmp/tmp.Ymo49KdF8B/node_modules/tsc-watch/dist/lib/tsc-watch.js\ncat: ran.txt: No such file or directory"
   },
   "pass": false
 }

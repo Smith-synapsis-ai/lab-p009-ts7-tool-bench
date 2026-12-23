@@ -1,7 +1,7 @@
 {
   "slug": "typescript-vfs",
   "mode": "alias",
-  "at": "2026-12-22T15:19:25Z",
+  "at": "2026-12-23T09:20:26Z",
   "package": "@typescript/vfs",
   "tool_version": "1.6.6",
   "peer_typescript": "*",
@@ -23,11 +23,11 @@
   "command": "node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 5 packages in 749ms"
+    "log_tail": "\nadded 5 packages in 555ms"
   },
   "run": {
     "ran": true,

@@ -1,7 +1,7 @@
 {
   "slug": "sveltejs-package",
   "mode": "latest",
-  "at": "2026-12-22T15:18:43Z",
+  "at": "2026-12-23T09:19:40Z",
   "package": "@sveltejs/package",
   "tool_version": "4.0.1",
   "peer_typescript": "",
@@ -23,7 +23,7 @@
   "command": "npx svelte-package",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,

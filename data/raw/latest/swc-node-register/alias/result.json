@@ -1,7 +1,7 @@
 {
   "slug": "swc-node-register",
   "mode": "alias",
-  "at": "2026-12-22T15:18:50Z",
+  "at": "2026-12-23T09:19:45Z",
   "package": "@swc-node/register",
   "tool_version": "1.12.1",
   "peer_typescript": ">= 4.3 < 7",

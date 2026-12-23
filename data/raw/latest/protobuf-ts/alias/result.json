@@ -1,7 +1,7 @@
 {
   "slug": "protobuf-ts",
   "mode": "alias",
-  "at": "2026-12-22T15:18:43Z",
+  "at": "2026-12-23T09:19:23Z",
   "package": "@protobuf-ts/plugin",
   "tool_version": "2.11.1",
   "peer_typescript": "",
@@ -36,12 +36,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 13 packages in 962ms"
+    "log_tail": "\nadded 13 packages in 1s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "    constructor() {\n        super(\"fixture.v1.Person\", [\n            { no: 1, name: \"name\", kind: \"scalar\", T: 9 /*ScalarType.STRING*/ },\n            { no: 2, name: \"age\", kind: \"scalar\", opt: true, T: 5 /*ScalarType.INT32*/ },\n            { no: 3, name: \"emails\", kind: \"scalar\", repeat: 2 /*RepeatType.UNPACKED*/, T: 9 /*ScalarType.STRING*/ }\n        ]);\n    }\n    create(value?: PartialMessage<Person>): Person {\n        const message = globalThis.Object.create((this.messagePrototype!));\n        message.name = \"\";\n        message.emails = [];\n        if (value !== undefined)\n            reflectionMergePartial<Person>(this, message, value);\n        return message;\n    }\n    internalBinaryRead(reader: IBinaryReader, length: number, options: BinaryReadOptions, target?: Person): Person {\n        let message = target ?? this.create(), end = reader.pos + length;\n        while (reader.pos < end) {\n            let [fieldNo, wireType] = reader.tag();\n            switch (fieldNo) {\n                case /* string name */ 1:\n                    message.name = reader.string();\n                    break;\n                case /* optional int32 age */ 2:\n                    message.age = reader.int32();\n                    break;\n                case /* repeated string emails */ 3:\n                    message.emails.push(reader.string());\n                    break;\n                default:\n                    let u = options.readUnknownField;\n                    if (u === \"throw\")\n                        throw new globalThis.Error(`Unknown field ${fieldNo} (wire type ${wireType}) for ${this.typeName}`);\n                    let d = reader.skip(wireType);\n                    if (u !== false)\n                        (u === true ? UnknownFieldHandler.onRead : u)(this.typeName, message, fieldNo, wireType, d);\n            }\n        }\n        return message;\n    }\n    internalBinaryWrite(message: Person, writer: IBinaryWriter, options: BinaryWriteOptions): IBinaryWriter {\n        /* string name = 1; */\n        if (message.name !== \"\")\n            writer.tag(1, WireType.LengthDelimited).string(message.name);\n        /* optional int32 age = 2; */\n        if (message.age !== undefined)\n            writer.tag(2, WireType.Varint).int32(message.age);\n        /* repeated string emails = 3; */\n        for (let i = 0; i < message.emails.length; i++)\n            writer.tag(3, WireType.LengthDelimited).string(message.emails[i]);\n        let u = options.writeUnknownFields;\n        if (u !== false)\n            (u == true ? UnknownFieldHandler.onWrite : u)(this.typeName, message, writer);\n        return writer;\n    }\n}\n/**\n * @generated MessageType for protobuf message fixture.v1.Person\n */\nexport const Person = new Person$Type();"
   },

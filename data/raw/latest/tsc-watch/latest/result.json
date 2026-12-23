@@ -1,7 +1,7 @@
 {
   "slug": "tsc-watch",
   "mode": "latest",
-  "at": "2026-12-22T15:19:09Z",
+  "at": "2026-12-23T09:20:01Z",
   "package": "tsc-watch",
   "tool_version": "7.2.1",
   "peer_typescript": "*",
@@ -32,9 +32,9 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
-    "log_tail": "03:19:08 PM - Starting compilation in watch mode...\n\n03:19:09 PM - Found 0 errors. Watching for file changes.\n\nTerminated\nfixture-ok 42"
+    "log_tail": "09:20:01 AM - Starting compilation in watch mode...\n\n09:20:01 AM - Found 0 errors. Watching for file changes.\n\nTerminated\nfixture-ok 42"
   },
   "pass": true
 }

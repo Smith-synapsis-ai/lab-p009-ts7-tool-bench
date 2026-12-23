@@ -1,7 +1,7 @@
 {
   "slug": "hey-api-openapi-ts",
   "mode": "latest",
-  "at": "2026-12-22T15:18:13Z",
+  "at": "2026-12-23T09:19:04Z",
   "package": "@hey-api/openapi-ts",
   "tool_version": "0.99.0",
   "peer_typescript": ">=5.5.3 || >=6.0.0 || 6.0.1-rc",
@@ -23,11 +23,11 @@
   "command": "npx openapi-ts -i openapi.yaml -o client && grep -q 'email?: string' client/types.gen.ts && grep -q 'getUser' client/sdk.gen.ts && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 53 packages in 3s"
+    "log_tail": "\nadded 53 packages in 4s"
   },
   "run": {
     "ran": true,
@@ -38,7 +38,7 @@
       "client/sdk.gen.ts",
       "output:/fixture-ok/"
     ],
-    "log_tail": "file:///tmp/tmp.EaPleD59xV/node_modules/@hey-api/openapi-ts/dist/init-D6Y8JFUS.mjs:4017\n\tany: ts.SyntaxKind.AnyKeyword,\n\t                   ^\n\nTypeError: Cannot read properties of undefined (reading 'AnyKeyword')\n    at file:///tmp/tmp.EaPleD59xV/node_modules/@hey-api/openapi-ts/dist/init-D6Y8JFUS.mjs:4017:21\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1"
+    "log_tail": "file:///tmp/tmp.VGMWx0zOn1/node_modules/@hey-api/openapi-ts/dist/init-D6Y8JFUS.mjs:4017\n\tany: ts.SyntaxKind.AnyKeyword,\n\t                   ^\n\nTypeError: Cannot read properties of undefined (reading 'AnyKeyword')\n    at file:///tmp/tmp.VGMWx0zOn1/node_modules/@hey-api/openapi-ts/dist/init-D6Y8JFUS.mjs:4017:21\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

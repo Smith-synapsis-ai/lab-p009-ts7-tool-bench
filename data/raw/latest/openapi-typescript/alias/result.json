@@ -1,7 +1,7 @@
 {
   "slug": "openapi-typescript",
   "mode": "alias",
-  "at": "2026-12-22T15:18:27Z",
+  "at": "2026-12-23T09:19:26Z",
   "package": "openapi-typescript",
   "tool_version": "7.13.0",
   "peer_typescript": "^5.x",
@@ -27,14 +27,14 @@
     "eresolve": false,
     "peer_warning": true,
     "legacy_peer_deps": false,
-    "log_tail": "npm warn ERESOLVE overriding peer dependency\nnpm warn While resolving: fixture@0.0.0\nnpm warn Found: typescript@5.9.3\nnpm warn node_modules/typescript\nnpm warn   typescript@\"npm:@typescript/typescript6\" from the root project\nnpm warn   1 more (openapi-typescript)\nnpm warn\nnpm warn Could not resolve dependency:\nnpm warn peer typescript@\"^5.x\" from openapi-typescript@7.13.0\nnpm warn node_modules/openapi-typescript\nnpm warn   openapi-typescript@\"7.13.0\" from the root project\n\nadded 34 packages in 915ms"
+    "log_tail": "npm warn ERESOLVE overriding peer dependency\nnpm warn While resolving: fixture@0.0.0\nnpm warn Found: typescript@5.9.3\nnpm warn node_modules/typescript\nnpm warn   typescript@\"npm:@typescript/typescript6\" from the root project\nnpm warn   1 more (openapi-typescript)\nnpm warn\nnpm warn Could not resolve dependency:\nnpm warn peer typescript@\"^5.x\" from openapi-typescript@7.13.0\nnpm warn node_modules/openapi-typescript\nnpm warn   openapi-typescript@\"7.13.0\" from the root project\n\nadded 34 packages in 1s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
-    "log_tail": "✨ openapi-typescript 7.13.0\n🚀 openapi.yaml → schema.d.ts [16.9ms]\nfixture-ok"
+    "log_tail": "✨ openapi-typescript 7.13.0\n🚀 openapi.yaml → schema.d.ts [19.9ms]\nfixture-ok"
   },
   "pass": true
 }

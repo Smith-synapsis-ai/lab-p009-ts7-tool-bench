@@ -1,7 +1,7 @@
 {
   "slug": "protobuf-ts",
   "mode": "latest",
-  "at": "2026-12-22T15:18:42Z",
+  "at": "2026-12-23T09:19:21Z",
   "package": "@protobuf-ts/plugin",
   "tool_version": "2.11.1",
   "peer_typescript": "",
@@ -32,11 +32,11 @@
   "command": "mkdir -p gen && npx protoc --ts_out gen --proto_path proto proto/person.proto && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 13 packages in 4s"
+    "log_tail": "\nadded 13 packages in 2s"
   },
   "run": {
     "ran": true,

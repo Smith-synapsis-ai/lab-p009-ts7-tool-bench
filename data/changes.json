@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-23",
+  "slug": "quicktype",
+  "to": "own-typescript",
+  "tool_version": "26.1.0",
+  "from": "own-typescript",
+  "text": "quicktype 26.0.0 -> 26.1.0: result unchanged (own-typescript)."
+ },
+ {
+  "date": "2026-12-23",
+  "slug": "ts-morph",
+  "to": "own-typescript",
+  "tool_version": "29.1.0",
+  "from": "own-typescript",
+  "text": "ts-morph 29.0.1 -> 29.1.0: result unchanged (own-typescript)."
+ },
+ {
   "date": "2026-12-22",
   "slug": "nestjs-cli",
   "to": "crashes",

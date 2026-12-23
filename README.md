@@ -85,7 +85,7 @@ It needs Node 20 or newer and has no dependencies. It installs nothing in your p
 Each tool links to its page with the exact error text, the commands and the logs. Every full run rewrites this table.
 
 <!-- matrix:start -->
-**70 tools, last full run 22 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 23 · ✅ Passed, own TypeScript: 12 · ❌ Installs, then fails: 24 · ❌ Install refused: 11
+**70 tools, last full run 23 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 23 · ✅ Passed, own TypeScript: 12 · ❌ Installs, then fails: 24 · ❌ Install refused: 11
 
 | Tool | Version | Result | Fix that worked |
 |---|---|---|---|
@@ -113,7 +113,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [Prettier](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/prettier/) | 3.10.3 | ✅ Passed | Nothing to fix |
 | [Protobuf-ES (protoc-gen-es)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/protoc-gen-es/) | 2.17.0 | ✅ Passed, own TypeScript | Nothing to fix |
 | [protobuf-ts](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/protobuf-ts/) | 2.11.1 | ✅ Passed, own TypeScript | Nothing to fix |
-| [quicktype](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/quicktype/) | 26.0.0 | ✅ Passed, own TypeScript | Nothing to fix |
+| [quicktype](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/quicktype/) | 26.1.0 | ✅ Passed, own TypeScript | Nothing to fix |
 | [react-docgen-typescript](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/react-docgen-typescript/) | 2.4.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [rollup-plugin-dts](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/rollup-plugin-dts/) | 6.5.1 | ❌ Installs, then fails | TypeScript 6 alias or adding `@typescript/typescript6` |
 | [rollup-plugin-typescript2](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/rollup-plugin-typescript2/) | 0.37.0 | ❌ Installs, then fails | TypeScript 6 alias |
@@ -129,7 +129,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [ts-jest](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-jest/) | 29.4.15 | ❌ Install refused | TypeScript 6 alias |
 | [ts-json-schema-generator](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-json-schema-generator/) | 3.0.0 | ✅ Passed | Nothing to fix |
 | [ts-loader](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-loader/) | 10.0.0 | ✅ Passed | Nothing to fix |
-| [ts-morph](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-morph/) | 29.0.1 | ✅ Passed, own TypeScript | Nothing to fix |
+| [ts-morph](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-morph/) | 29.1.0 | ✅ Passed, own TypeScript | Nothing to fix |
 | [ts-node](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-node/) | 10.9.2 | ❌ Installs, then fails | TypeScript 6 alias |
 | [ts-node-dev](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-node-dev/) | 2.0.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [ts-patch](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-patch/) | 4.0.1 | ❌ Installs, then fails | `typescript@6` |

@@ -1,7 +1,7 @@
 {
   "slug": "nestjs-cli",
   "mode": "latest",
-  "at": "2026-12-22T15:18:13Z",
+  "at": "2026-12-23T09:19:06Z",
   "package": "@nestjs/cli",
   "tool_version": "12.1.0",
   "peer_typescript": "",
@@ -37,7 +37,7 @@
   "run": {
     "ran": true,
     "exit": 1,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [
       "dist/main.js",
       "dist/app.controller.js",
