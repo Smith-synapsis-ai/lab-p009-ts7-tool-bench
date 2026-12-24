@@ -1,7 +1,7 @@
 {
   "slug": "ng-packagr",
   "mode": "latest",
-  "at": "2026-12-24T09:24:15Z",
+  "at": "2026-12-24T15:07:38Z",
   "package": "ng-packagr",
   "tool_version": "",
   "peer_typescript": "",
@@ -15,11 +15,11 @@
   "command": "npx ng-packagr -p lib/ng-package.json -c lib/tsconfig.json",
   "install": {
     "exit": 1,
-    "seconds": 2,
+    "seconds": 3,
     "eresolve": true,
     "peer_warning": true,
     "legacy_peer_deps": false,
-    "log_tail": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=6.0 <6.1\" from ng-packagr@22.3.0\nnpm error node_modules/ng-packagr\nnpm error   ng-packagr@\"22.3.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-24T09_24_12_509Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-24T09_24_12_509Z-debug-0.log"
+    "log_tail": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=6.0 <6.1\" from ng-packagr@22.3.0\nnpm error node_modules/ng-packagr\nnpm error   ng-packagr@\"22.3.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-24T15_07_35_986Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-24T15_07_35_986Z-debug-0.log"
   },
   "run": {
     "ran": false,

@@ -1,7 +1,7 @@
 {
   "slug": "rollup-plugin-typescript2",
   "mode": "alias",
-  "at": "2026-12-24T09:24:28Z",
+  "at": "2026-12-24T15:08:00Z",
   "package": "rollup-plugin-typescript2",
   "tool_version": "0.37.0",
   "peer_typescript": ">=2.4.0",
@@ -27,14 +27,14 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 25 packages in 1s"
+    "log_tail": "\nadded 25 packages in 829ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "\u001b[36m\n\u001b[1msrc/index.ts\u001b[22m → \u001b[1mdist\u001b[22m...\u001b[39m\n\u001b[32mcreated \u001b[1mdist\u001b[22m in \u001b[1m580ms\u001b[22m\u001b[39m\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
+    "log_tail": "\u001b[36m\n\u001b[1msrc/index.ts\u001b[22m → \u001b[1mdist\u001b[22m...\u001b[39m\n\u001b[32mcreated \u001b[1mdist\u001b[22m in \u001b[1m377ms\u001b[22m\u001b[39m\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
   },
   "pass": true
 }

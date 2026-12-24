@@ -1,7 +1,7 @@
 {
   "slug": "typescript-transform-paths",
   "mode": "ts6",
-  "at": "2026-12-24T09:25:15Z",
+  "at": "2026-12-24T15:08:37Z",
   "package": "typescript-transform-paths",
   "tool_version": "4.0.0",
   "peer_typescript": ">=5",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 28 packages in 506ms"
+    "log_tail": "\nadded 28 packages in 451ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 3,
+    "seconds": 2,
     "missing": [],
     "log_tail": "[+] ts-patch installed!\nfixture-ok 42"
   },

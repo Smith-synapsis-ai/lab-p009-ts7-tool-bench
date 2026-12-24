@@ -1,7 +1,7 @@
 {
   "slug": "ts-node",
   "mode": "alias",
-  "at": "2026-12-24T09:24:46Z",
+  "at": "2026-12-24T15:08:19Z",
   "package": "ts-node",
   "tool_version": "10.9.2",
   "peer_typescript": ">=2.7",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 21 packages in 758ms"
+    "log_tail": "\nadded 21 packages in 739ms"
   },
   "run": {
     "ran": true,

@@ -1,7 +1,7 @@
 {
   "slug": "next",
   "mode": "latest",
-  "at": "2026-12-24T09:24:22Z",
+  "at": "2026-12-24T15:07:46Z",
   "package": "next",
   "tool_version": "16.5.3",
   "peer_typescript": "",
@@ -23,18 +23,18 @@
   "command": "NEXT_TELEMETRY_DISABLED=1 npx next build",
   "install": {
     "exit": 0,
-    "seconds": 12,
+    "seconds": 9,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 30 packages in 12s"
+    "log_tail": "\nadded 30 packages in 9s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 4,
+    "seconds": 3,
     "missing": [],
-    "log_tail": "▲ Next.js 16.5.3 (Turbopack)\n✓ Running next.config took 17ms\n⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 2.4s\n  Running TypeScript ...\n\n  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.\n  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:\n\n  \t- allowJs was set to true\n  \t- include was updated to add '.next/dev/types/**/*.ts'\n\n  Finished TypeScript in 399ms ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/3) ...\n✓ Generating static pages using 3 workers (3/3) in 129ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n└ ○ /_not-found\n\n\n○  (Static)  prerendered as static content\n\n\n--- second step, a deliberate mistake that must be reported: mkdir app/broken && cp broken-page.txt app/broken/page.tsx && NEXT_TELEMETRY_DISABLED=1 npx next build\n▲ Next.js 16.5.3 (Turbopack)\n✓ Running next.config took 18ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 351ms\n  Running TypeScript ...\napp/broken/page.tsx(1,7): error TS2322: Type 'string' is not assignable to type 'number'.\nFailed to type check.\n\n--- exit 1"
+    "log_tail": "▲ Next.js 16.5.3 (Turbopack)\n✓ Running next.config took 12ms\n⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 1509ms\n  Running TypeScript ...\n\n  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.\n  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:\n\n  \t- allowJs was set to true\n  \t- include was updated to add '.next/dev/types/**/*.ts'\n\n  Finished TypeScript in 324ms ...\n  Collecting page data using 3 workers ...\n  Generating static pages using 3 workers (0/3) ...\n✓ Generating static pages using 3 workers (3/3) in 101ms\n  Finalizing page optimization ...\n\nRoute (app)\n┌ ○ /\n└ ○ /_not-found\n\n\n○  (Static)  prerendered as static content\n\n\n--- second step, a deliberate mistake that must be reported: mkdir app/broken && cp broken-page.txt app/broken/page.tsx && NEXT_TELEMETRY_DISABLED=1 npx next build\n▲ Next.js 16.5.3 (Turbopack)\n✓ Running next.config took 12ms\n\n  Creating an optimized production build ...\n✓ Compiled successfully in 260ms\n  Running TypeScript ...\napp/broken/page.tsx(1,7): error TS2322: Type 'string' is not assignable to type 'number'.\nFailed to type check.\n\n--- exit 1"
   },
   "pass": true
 }

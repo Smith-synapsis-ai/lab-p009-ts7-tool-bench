@@ -1,7 +1,7 @@
 {
   "slug": "swc-node-register",
   "mode": "alias",
-  "at": "2026-12-24T09:24:33Z",
+  "at": "2026-12-24T15:07:59Z",
   "package": "@swc-node/register",
   "tool_version": "1.12.1",
   "peer_typescript": ">= 4.3 < 7",
@@ -23,7 +23,7 @@
   "command": "node -r @swc-node/register src/index.ts",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,

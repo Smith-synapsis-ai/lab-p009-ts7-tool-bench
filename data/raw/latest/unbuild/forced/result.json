@@ -1,7 +1,7 @@
 {
   "slug": "unbuild",
   "mode": "forced",
-  "at": "2026-12-24T09:25:14Z",
+  "at": "2026-12-24T15:08:41Z",
   "package": "unbuild",
   "tool_version": "3.6.1",
   "peer_typescript": "^5.9.2",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": true,
-    "log_tail": "\nadded 135 packages in 3s"
+    "log_tail": "\nadded 135 packages in 4s"
   },
   "run": {
     "ran": true,
@@ -37,7 +37,7 @@
       "dist/index.mjs",
       "dist/index.d.mts:/doubled: number/"
     ],
-    "log_tail": "file:///tmp/tmp.y8I4P9H2HG/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:36\n      throw new Error(\n            ^\n\nError: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.\nTypeScript 7 does not ship a compiler API, so please additionally install the compatibility package:\n  npm install -D @typescript/typescript6\n    at loadTypeScript (file:///tmp/tmp.y8I4P9H2HG/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:36:13)\n    at file:///tmp/tmp.y8I4P9H2HG/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:51:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1\n\n--- dist/index.d.mts\ncat: dist/index.d.mts: No such file or directory"
+    "log_tail": "file:///tmp/tmp.TDxaPKcxBW/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:36\n      throw new Error(\n            ^\n\nError: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.\nTypeScript 7 does not ship a compiler API, so please additionally install the compatibility package:\n  npm install -D @typescript/typescript6\n    at loadTypeScript (file:///tmp/tmp.TDxaPKcxBW/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:36:13)\n    at file:///tmp/tmp.TDxaPKcxBW/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.mjs:51:10\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1\n\n--- dist/index.d.mts\ncat: dist/index.d.mts: No such file or directory"
   },
   "pass": false
 }

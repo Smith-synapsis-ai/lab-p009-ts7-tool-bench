@@ -1,7 +1,7 @@
 {
   "slug": "protoc-gen-es",
   "mode": "latest",
-  "at": "2026-12-24T09:24:23Z",
+  "at": "2026-12-24T15:07:44Z",
   "package": "@bufbuild/protoc-gen-es",
   "tool_version": "2.17.0",
   "peer_typescript": "",
@@ -32,7 +32,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 11 packages in 4s"
+    "log_tail": "\nadded 11 packages in 3s"
   },
   "run": {
     "ran": true,

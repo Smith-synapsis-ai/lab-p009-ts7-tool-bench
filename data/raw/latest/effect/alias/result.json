@@ -1,7 +1,7 @@
 {
   "slug": "effect",
   "mode": "alias",
-  "at": "2026-12-24T09:24:03Z",
+  "at": "2026-12-24T15:07:35Z",
   "package": "effect",
   "tool_version": "4.2.2",
   "peer_typescript": "",
@@ -23,7 +23,7 @@
   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.json && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,

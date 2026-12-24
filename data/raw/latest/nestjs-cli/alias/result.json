@@ -1,7 +1,7 @@
 {
   "slug": "nestjs-cli",
   "mode": "alias",
-  "at": "2026-12-24T09:24:02Z",
+  "at": "2026-12-24T15:07:28Z",
   "package": "@nestjs/cli",
   "tool_version": "12.1.0",
   "peer_typescript": "",

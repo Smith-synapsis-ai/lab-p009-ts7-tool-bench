@@ -1,7 +1,7 @@
 {
   "slug": "ng-packagr",
   "mode": "forced",
-  "at": "2026-12-24T09:24:20Z",
+  "at": "2026-12-24T15:07:44Z",
   "package": "ng-packagr",
   "tool_version": "22.3.0",
   "peer_typescript": ">=6.0 <6.1",
@@ -23,20 +23,20 @@
   "command": "npx ng-packagr -p lib/ng-package.json -c lib/tsconfig.json",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 6,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": true,
-    "log_tail": "npm warn deprecated dts-resolver@3.0.0: Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration\nnpm warn deprecated ng-packagr@22.3.0: This package is deprecated. Use the Angular CLI library builder (@angular/build:library) instead.\n\nadded 149 packages in 4s"
+    "log_tail": "npm warn deprecated dts-resolver@3.0.0: Deprecated: oxc-resolver now has a built-in .d.ts resolver. Use ResolverFactory#resolveDtsSync from oxc-resolver >= 11.25.0 instead. See https://github.com/sxzz/dts-resolver#migration\nnpm warn deprecated ng-packagr@22.3.0: This package is deprecated. Use the Angular CLI library builder (@angular/build:library) instead.\n\nadded 149 packages in 6s"
   },
   "run": {
     "ran": true,
     "exit": 1,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [
       "dist/fesm2022/fixture-lib.mjs:/ngDeclareComponent/"
     ],
-    "log_tail": "Building Angular Package\n/tmp/tmp.yc8oQFRCjj/node_modules/ng-packagr/src/lib/ng-package/nodes.js:92\n        moduleResolutionCache: typescript_1.default.createModuleResolutionCache(process.cwd(), s => s),\n                                                    ^\n\nTypeError: typescript_1.default.createModuleResolutionCache is not a function\n    at <instance_members_initializer> (/tmp/tmp.yc8oQFRCjj/node_modules/ng-packagr/src/lib/ng-package/nodes.js:92:53)\n    at new PackageNode (/tmp/tmp.yc8oQFRCjj/node_modules/ng-packagr/src/lib/ng-package/nodes.js:88:1)\n    at /tmp/tmp.yc8oQFRCjj/node_modules/ng-packagr/src/lib/ng-package/package.transform.js:39:19\n    at /tmp/tmp.yc8oQFRCjj/node_modules/rxjs/dist/cjs/internal/util/pipe.js:21:56\n    at Array.reduce (<anonymous>)\n    at piped (/tmp/tmp.yc8oQFRCjj/node_modules/rxjs/dist/cjs/internal/util/pipe.js:21:20)\n    at Observable.pipe (/tmp/tmp.yc8oQFRCjj/node_modules/rxjs/dist/cjs/internal/Observable.js:79:48)\n    at NgPackagr.buildAsObservable (/tmp/tmp.yc8oQFRCjj/node_modules/ng-packagr/src/lib/packagr.js:106:63)\n    at NgPackagr.build (/tmp/tmp.yc8oQFRCjj/node_modules/ng-packagr/src/lib/packagr.js:84:21)\n    at build (/tmp/tmp.yc8oQFRCjj/node_modules/ng-packagr/src/lib/commands/build.command.js:14:90)\n\nNode.js v26.13.1\n\n--- dist/fesm2022/fixture-lib.mjs\ncat: dist/fesm2022/fixture-lib.mjs: No such file or directory"
+    "log_tail": "Building Angular Package\n/tmp/tmp.AFPoyQmJ4f/node_modules/ng-packagr/src/lib/ng-package/nodes.js:92\n        moduleResolutionCache: typescript_1.default.createModuleResolutionCache(process.cwd(), s => s),\n                                                    ^\n\nTypeError: typescript_1.default.createModuleResolutionCache is not a function\n    at <instance_members_initializer> (/tmp/tmp.AFPoyQmJ4f/node_modules/ng-packagr/src/lib/ng-package/nodes.js:92:53)\n    at new PackageNode (/tmp/tmp.AFPoyQmJ4f/node_modules/ng-packagr/src/lib/ng-package/nodes.js:88:1)\n    at /tmp/tmp.AFPoyQmJ4f/node_modules/ng-packagr/src/lib/ng-package/package.transform.js:39:19\n    at /tmp/tmp.AFPoyQmJ4f/node_modules/rxjs/dist/cjs/internal/util/pipe.js:21:56\n    at Array.reduce (<anonymous>)\n    at piped (/tmp/tmp.AFPoyQmJ4f/node_modules/rxjs/dist/cjs/internal/util/pipe.js:21:20)\n    at Observable.pipe (/tmp/tmp.AFPoyQmJ4f/node_modules/rxjs/dist/cjs/internal/Observable.js:79:48)\n    at NgPackagr.buildAsObservable (/tmp/tmp.AFPoyQmJ4f/node_modules/ng-packagr/src/lib/packagr.js:106:63)\n    at NgPackagr.build (/tmp/tmp.AFPoyQmJ4f/node_modules/ng-packagr/src/lib/packagr.js:84:21)\n    at build (/tmp/tmp.AFPoyQmJ4f/node_modules/ng-packagr/src/lib/commands/build.command.js:14:90)\n\nNode.js v26.13.1\n\n--- dist/fesm2022/fixture-lib.mjs\ncat: dist/fesm2022/fixture-lib.mjs: No such file or directory"
   },
   "pass": false
 }

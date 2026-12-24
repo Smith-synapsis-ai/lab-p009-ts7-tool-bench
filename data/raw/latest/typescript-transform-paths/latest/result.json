@@ -1,7 +1,7 @@
 {
   "slug": "typescript-transform-paths",
   "mode": "latest",
-  "at": "2026-12-24T09:25:10Z",
+  "at": "2026-12-24T15:08:33Z",
   "package": "typescript-transform-paths",
   "tool_version": "4.0.0",
   "peer_typescript": ">=5",
@@ -38,7 +38,7 @@
       "dist/index.d.ts",
       "output:/fixture-ok 42/"
     ],
-    "log_tail": "/tmp/tmp.Zt2voTb4YX/node_modules/ts-patch/config.js:31\n    newLine: typescript_1.default.NewLineKind.LineFeed,\n                                              ^\n\nTypeError: Cannot read properties of undefined (reading 'LineFeed')\n    at Object.<anonymous> (/tmp/tmp.Zt2voTb4YX/node_modules/ts-patch/config.js:31:47)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (/tmp/tmp.Zt2voTb4YX/node_modules/ts-patch/patch/patch-detail.js:7:18)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1"
+    "log_tail": "/tmp/tmp.6J3XuxmGik/node_modules/ts-patch/config.js:31\n    newLine: typescript_1.default.NewLineKind.LineFeed,\n                                              ^\n\nTypeError: Cannot read properties of undefined (reading 'LineFeed')\n    at Object.<anonymous> (/tmp/tmp.6J3XuxmGik/node_modules/ts-patch/config.js:31:47)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (/tmp/tmp.6J3XuxmGik/node_modules/ts-patch/patch/patch-detail.js:7:18)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

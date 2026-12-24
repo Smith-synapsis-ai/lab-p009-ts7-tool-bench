@@ -1,7 +1,7 @@
 {
   "slug": "ts-node",
   "mode": "latest",
-  "at": "2026-12-24T09:24:44Z",
+  "at": "2026-12-24T15:08:17Z",
   "package": "ts-node",
   "tool_version": "10.9.2",
   "peer_typescript": ">=2.7",
@@ -23,7 +23,7 @@
   "command": "npx ts-node src/index.ts",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -36,7 +36,7 @@
     "missing": [
       "output:/fixture-ok 42/"
     ],
-    "log_tail": "/tmp/tmp.EIMaJds7PB/node_modules/ts-node/dist/configuration.js:91\n    const { fileExists = ts.sys.fileExists, readFile = ts.sys.readFile, skipProject = index_1.DEFAULTS.skipProject, project = index_1.DEFAULTS.project, tsTrace = index_1.DEFAULTS.tsTrace, } = rawApiOptions;\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at readConfig (/tmp/tmp.EIMaJds7PB/node_modules/ts-node/dist/configuration.js:91:33)\n    at findAndReadConfig (/tmp/tmp.EIMaJds7PB/node_modules/ts-node/dist/configuration.js:50:84)\n    at phase3 (/tmp/tmp.EIMaJds7PB/node_modules/ts-node/dist/bin.js:254:67)\n    at bootstrap (/tmp/tmp.EIMaJds7PB/node_modules/ts-node/dist/bin.js:47:30)\n    at main (/tmp/tmp.EIMaJds7PB/node_modules/ts-node/dist/bin.js:33:12)\n    at Object.<anonymous> (/tmp/tmp.EIMaJds7PB/node_modules/ts-node/dist/bin.js:579:5)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n\nNode.js v26.13.1"
+    "log_tail": "/tmp/tmp.YexT1uh3Dz/node_modules/ts-node/dist/configuration.js:91\n    const { fileExists = ts.sys.fileExists, readFile = ts.sys.readFile, skipProject = index_1.DEFAULTS.skipProject, project = index_1.DEFAULTS.project, tsTrace = index_1.DEFAULTS.tsTrace, } = rawApiOptions;\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at readConfig (/tmp/tmp.YexT1uh3Dz/node_modules/ts-node/dist/configuration.js:91:33)\n    at findAndReadConfig (/tmp/tmp.YexT1uh3Dz/node_modules/ts-node/dist/configuration.js:50:84)\n    at phase3 (/tmp/tmp.YexT1uh3Dz/node_modules/ts-node/dist/bin.js:254:67)\n    at bootstrap (/tmp/tmp.YexT1uh3Dz/node_modules/ts-node/dist/bin.js:47:30)\n    at main (/tmp/tmp.YexT1uh3Dz/node_modules/ts-node/dist/bin.js:33:12)\n    at Object.<anonymous> (/tmp/tmp.YexT1uh3Dz/node_modules/ts-node/dist/bin.js:579:5)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

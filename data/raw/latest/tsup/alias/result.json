@@ -1,7 +1,7 @@
 {
   "slug": "tsup",
   "mode": "alias",
-  "at": "2026-12-24T09:24:57Z",
+  "at": "2026-12-24T15:08:26Z",
   "package": "tsup",
   "tool_version": "9.0.0",
   "peer_typescript": ">=4.5.0",
@@ -27,14 +27,14 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 48 packages in 878ms"
+    "log_tail": "\nadded 48 packages in 900ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "\u001b[34mCLI\u001b[39m Building entry: src/index.ts\n\u001b[34mCLI\u001b[39m Using tsconfig: tsconfig.json\n\u001b[34mCLI\u001b[39m tsup v9.0.0\n\u001b[34mCLI\u001b[39m Target: es2022\n\u001b[34mESM\u001b[39m Build start\n\u001b[32mESM\u001b[39m \u001b[1mdist/index.mjs \u001b[22m\u001b[32m148.00 B\u001b[39m\n\u001b[32mESM\u001b[39m ⚡️ Build success in 21ms\n\u001b[34mDTS\u001b[39m Build start\n\u001b[32mDTS\u001b[39m ⚡️ Build success in 329ms\n\u001b[32mDTS\u001b[39m \u001b[1mdist/index.d.mts \u001b[22m\u001b[32m207.00 B\u001b[39m\n\n--- dist/index.d.mts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };"
+    "log_tail": "\u001b[34mCLI\u001b[39m Building entry: src/index.ts\n\u001b[34mCLI\u001b[39m Using tsconfig: tsconfig.json\n\u001b[34mCLI\u001b[39m tsup v9.0.0\n\u001b[34mCLI\u001b[39m Target: es2022\n\u001b[34mESM\u001b[39m Build start\n\u001b[32mESM\u001b[39m \u001b[1mdist/index.mjs \u001b[22m\u001b[32m148.00 B\u001b[39m\n\u001b[32mESM\u001b[39m ⚡️ Build success in 14ms\n\u001b[34mDTS\u001b[39m Build start\n\u001b[32mDTS\u001b[39m ⚡️ Build success in 366ms\n\u001b[32mDTS\u001b[39m \u001b[1mdist/index.d.mts \u001b[22m\u001b[32m207.00 B\u001b[39m\n\n--- dist/index.d.mts\ninterface Answer {\n    label: string;\n    value: number;\n}\ndeclare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\nexport { answer };\nexport type { Answer };"
   },
   "pass": true
 }

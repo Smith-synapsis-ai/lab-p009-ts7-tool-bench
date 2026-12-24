@@ -1,7 +1,7 @@
 {
   "slug": "vercel-ncc",
   "mode": "alias",
-  "at": "2026-12-24T09:25:12Z",
+  "at": "2026-12-24T15:08:47Z",
   "package": "@vercel/ncc",
   "tool_version": "0.45.1",
   "peer_typescript": "",
@@ -23,18 +23,18 @@
   "command": "npx ncc build src/index.ts -o dist && node dist/index.js",
   "install": {
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 481ms"
+    "log_tail": "\nadded 3 packages in 858ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "missing": [],
-    "log_tail": "ncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@6.0.3 (local user-provided)\n2kB  dist/index.js\n2kB  [753ms] - ncc 0.45.1\nfixture-ok 42\n\n--- second step, a deliberate mistake that must be reported: cd bad && npx ncc build index.ts -o dist\nncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@6.0.3 (local user-provided)\nError: [tsl] ERROR in /tmp/tmp.cWKeNHRr6j/bad/index.ts(1,14)\n      TS2322: Type 'string' is not assignable to type 'number'.\n    at /tmp/tmp.cWKeNHRr6j/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:2437205\n    at /tmp/tmp.cWKeNHRr6j/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:1227991\n    at _done (eval at create (/tmp/tmp.cWKeNHRr6j/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:9:1)\n    at eval (eval at create (/tmp/tmp.cWKeNHRr6j/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:34:22)\n--- exit 1"
+    "log_tail": "ncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@6.0.3 (local user-provided)\n2kB  dist/index.js\n2kB  [1354ms] - ncc 0.45.1\nfixture-ok 42\n\n--- second step, a deliberate mistake that must be reported: cd bad && npx ncc build index.ts -o dist\nncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@6.0.3 (local user-provided)\nError: [tsl] ERROR in /tmp/tmp.nyxEyAZFVF/bad/index.ts(1,14)\n      TS2322: Type 'string' is not assignable to type 'number'.\n    at /tmp/tmp.nyxEyAZFVF/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:2437205\n    at /tmp/tmp.nyxEyAZFVF/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:1227991\n    at _done (eval at create (/tmp/tmp.nyxEyAZFVF/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:9:1)\n    at eval (eval at create (/tmp/tmp.nyxEyAZFVF/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:34:22)\n--- exit 1"
   },
   "pass": true
 }

@@ -1,7 +1,7 @@
 {
   "slug": "bunchee",
   "mode": "latest",
-  "at": "2026-12-24T09:23:53Z",
+  "at": "2026-12-24T15:07:21Z",
   "package": "bunchee",
   "tool_version": "7.2.1",
   "peer_typescript": "^5.0 || ^6.0 || ^7.0",
@@ -23,11 +23,11 @@
   "command": "npx bunchee && grep -rq 'doubled: number' dist --include='*.d.ts' && echo 'fixture-ok types'",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 5,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 56 packages in 3s"
+    "log_tail": "\nadded 56 packages in 4s"
   },
   "run": {
     "ran": true,

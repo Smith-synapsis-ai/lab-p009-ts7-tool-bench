@@ -1,7 +1,7 @@
 {
   "slug": "pkgroll",
   "mode": "alias",
-  "at": "2026-12-24T09:24:24Z",
+  "at": "2026-12-24T15:07:43Z",
   "package": "pkgroll",
   "tool_version": "2.29.1",
   "peer_typescript": "^4.1 || ^5.0 || ^6.0 || ^7.0",
@@ -23,7 +23,7 @@
   "command": "npx pkgroll",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
