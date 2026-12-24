@@ -1,7 +1,7 @@
 {
   "slug": "typescript-transform-paths",
   "mode": "ts6",
-  "at": "2026-12-23T15:13:59Z",
+  "at": "2026-12-24T09:25:15Z",
   "package": "typescript-transform-paths",
   "tool_version": "4.0.0",
   "peer_typescript": ">=5",
@@ -23,11 +23,11 @@
   "command": "npx ts-patch install && npx tspc -p tsconfig.json && ! grep -q '@lib' dist/index.js dist/index.d.ts && node dist/index.js",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 28 packages in 706ms"
+    "log_tail": "\nadded 28 packages in 506ms"
   },
   "run": {
     "ran": true,

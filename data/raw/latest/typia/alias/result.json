@@ -1,7 +1,7 @@
 {
   "slug": "typia",
   "mode": "alias",
-  "at": "2026-12-23T15:18:53Z",
+  "at": "2026-12-24T09:29:41Z",
   "package": "typia",
   "tool_version": "15.7.0",
   "peer_typescript": "",
@@ -23,16 +23,16 @@
   "command": "npx ttsc && node dist/index.js",
   "install": {
     "exit": 0,
-    "seconds": 5,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": true,
     "legacy_peer_deps": false,
-    "log_tail": "npm warn ERESOLVE overriding peer dependency\nnpm warn While resolving: fixture@0.0.0\nnpm warn Found: typescript@7.1.2\nnpm warn node_modules/typescript\nnpm warn   typescript@\"npm:@typescript/typescript6\" from the root project\nnpm warn   1 more (ttsc)\nnpm warn\nnpm warn Could not resolve dependency:\nnpm warn peer typescript@\">=7.1.0\" from ttsc@0.41.2\nnpm warn node_modules/ttsc\nnpm warn   ttsc@\"*\" from the root project\n\nadded 18 packages in 5s"
+    "log_tail": "npm warn ERESOLVE overriding peer dependency\nnpm warn While resolving: fixture@0.0.0\nnpm warn Found: typescript@7.1.2\nnpm warn node_modules/typescript\nnpm warn   typescript@\"npm:@typescript/typescript6\" from the root project\nnpm warn   1 more (ttsc)\nnpm warn\nnpm warn Could not resolve dependency:\nnpm warn peer typescript@\">=7.1.0\" from ttsc@0.41.2\nnpm warn node_modules/ttsc\nnpm warn   ttsc@\"*\" from the root project\n\nadded 18 packages in 4s"
   },
   "run": {
     "ran": true,
     "exit": 2,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [
       "dist/index.js",
       "output:/fixture-ok true false/"

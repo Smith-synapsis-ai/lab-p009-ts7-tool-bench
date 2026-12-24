@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-24",
+  "slug": "knip",
+  "to": "works",
+  "tool_version": "6.58.0",
+  "from": "works",
+  "text": "Knip 6.57.0 -> 6.58.0: result unchanged (works)."
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "nx-js",
+  "to": "works-forced",
+  "tool_version": "24.2.1",
+  "from": "refuses-install",
+  "text": "Nx (@nx/js:tsc) 24.2.1: changed from refuses-install to works-forced. npm refuses to install it next to TypeScript 7.1, but it passed our fixture when the install was forced."
+ },
+ {
+  "date": "2026-12-24",
+  "slug": "tsdown",
+  "to": "works",
+  "tool_version": "0.23.12",
+  "from": "works",
+  "text": "tsdown 0.23.11 -> 0.23.12: result unchanged (works)."
+ },
+ {
   "date": "2026-12-23",
   "slug": "effect",
   "to": "works",

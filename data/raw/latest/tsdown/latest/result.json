@@ -1,9 +1,9 @@
 {
   "slug": "tsdown",
   "mode": "latest",
-  "at": "2026-12-23T15:13:36Z",
+  "at": "2026-12-24T09:24:57Z",
   "package": "tsdown",
-  "tool_version": "0.23.11",
+  "tool_version": "0.23.12",
   "peer_typescript": "^5.0.0 || ^6.0.0 || ^7.0.0",
   "typescript": {
     "name": "typescript",
@@ -23,7 +23,7 @@
   "command": "npx tsdown src/index.ts --format esm --dts",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -32,9 +32,9 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
-    "log_tail": "ℹ tsdown v0.23.11 powered by rolldown v1.5.1\nℹ config file: /tmp/tmp.nYo9VukgRi/package.json \nℹ entry: src/index.ts\nℹ tsconfig: tsconfig.json\nℹ Build start\nℹ Emit types with typescript@7.1.2\nℹ dist/index.mjs    0.13 kB │ gzip: 0.12 kB\nℹ dist/index.d.mts  0.18 kB │ gzip: 0.13 kB\nℹ 2 files, total: 0.31 kB\n✔ Build complete in 127ms\n\n--- dist/index.d.mts\ninterface Answer {\n  label: string;\n  value: number;\n}\nexport declare function answer(value: number): {\n  label: string;\n  value: number;\n  doubled: number;\n};\nexport type { Answer };"
+    "log_tail": "ℹ tsdown v0.23.12 powered by rolldown v1.6.0\nℹ config file: /tmp/tmp.I4nxK5ZyIb/package.json \nℹ entry: src/index.ts\nℹ tsconfig: tsconfig.json\nℹ Build start\nℹ Emit types with typescript@7.1.2\nℹ dist/index.mjs    0.13 kB │ gzip: 0.12 kB\nℹ dist/index.d.mts  0.18 kB │ gzip: 0.13 kB\nℹ 2 files, total: 0.31 kB\n✔ Build complete in 182ms\n\n--- dist/index.d.mts\ninterface Answer {\n  label: string;\n  value: number;\n}\nexport declare function answer(value: number): {\n  label: string;\n  value: number;\n  doubled: number;\n};\nexport type { Answer };"
   },
   "pass": true
 }

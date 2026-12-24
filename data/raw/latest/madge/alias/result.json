@@ -1,7 +1,7 @@
 {
   "slug": "madge",
   "mode": "alias",
-  "at": "2026-12-23T15:12:49Z",
+  "at": "2026-12-24T09:24:01Z",
   "package": "madge",
   "tool_version": "8.0.0",
   "peer_typescript": "^5.4.4",
@@ -40,12 +40,12 @@
     "eresolve": true,
     "peer_warning": true,
     "legacy_peer_deps": true,
-    "log_tail": "npm error code ERESOLVE\nnpm error ERESOLVE could not resolve\nnpm error\nnpm error While resolving: madge@8.0.0\nnpm error Found: typescript@6.0.2\nnpm error node_modules/typescript\nnpm error   typescript@\"npm:@typescript/typescript6\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peerOptional typescript@\"^5.4.4\" from madge@8.0.0\nnpm error node_modules/madge\nnpm error   madge@\"8.0.0\" from the root project\nnpm error\nnpm error Conflicting peer dependency: typescript@5.9.3\nnpm error node_modules/typescript\nnpm error   peerOptional typescript@\"^5.4.4\" from madge@8.0.0\nnpm error   node_modules/madge\nnpm error     madge@\"8.0.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-23T15_12_46_871Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-23T15_12_46_871Z-debug-0.log\n\nadded 145 packages in 1s"
+    "log_tail": "npm error code ERESOLVE\nnpm error ERESOLVE could not resolve\nnpm error\nnpm error While resolving: madge@8.0.0\nnpm error Found: typescript@6.0.2\nnpm error node_modules/typescript\nnpm error   typescript@\"npm:@typescript/typescript6\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peerOptional typescript@\"^5.4.4\" from madge@8.0.0\nnpm error node_modules/madge\nnpm error   madge@\"8.0.0\" from the root project\nnpm error\nnpm error Conflicting peer dependency: typescript@5.9.3\nnpm error node_modules/typescript\nnpm error   peerOptional typescript@\"^5.4.4\" from madge@8.0.0\nnpm error   node_modules/madge\nnpm error     madge@\"8.0.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-24T09_23_58_547Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-24T09_23_58_547Z-debug-0.log\n\nadded 145 packages in 2s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
     "log_tail": "{\n  \"index.ts\": [\n    \"lib/helper.ts\"\n  ],\n  \"lib/helper.ts\": []\n}\nfixture-ok"
   },

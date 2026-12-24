@@ -85,7 +85,7 @@ It needs Node 20 or newer and has no dependencies. It installs nothing in your p
 Each tool links to its page with the exact error text, the commands and the logs. Every full run rewrites this table.
 
 <!-- matrix:start -->
-**70 tools, last full run 23 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 23 · ✅ Passed, own TypeScript: 12 · ❌ Installs, then fails: 24 · ❌ Install refused: 11
+**70 tools, last full run 24 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 23 · ✅ Passed, own TypeScript: 12 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 24 · ❌ Install refused: 10
 
 | Tool | Version | Result | Fix that worked |
 |---|---|---|---|
@@ -99,7 +99,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [Effect (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/effect/) | 4.2.2 | ✅ Passed | Nothing to fix |
 | [fork-ts-checker-webpack-plugin](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/fork-ts-checker-webpack-plugin/) | 9.2.4 | ❌ Installs, then fails | TypeScript 6 alias or pre-release `10.0.0-alpha.1` |
 | [Hey API openapi-ts](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/hey-api-openapi-ts/) | 0.99.0 | ❌ Installs, then fails | TypeScript 6 alias or pre-release `0.0.0-next-20260930190945` |
-| [Knip](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/knip/) | 6.57.0 | ✅ Passed | Nothing to fix |
+| [Knip](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/knip/) | 6.58.0 | ✅ Passed | Nothing to fix |
 | [Madge](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/madge/) | 8.0.0 | ❌ Install refused | TypeScript 6 alias with `--legacy-peer-deps` |
 | [microbundle](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/microbundle/) | 0.15.1 | ❌ Installs, then fails | TypeScript 6 alias |
 | [@microsoft/api-extractor](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/api-extractor/) | 7.61.2 | ✅ Passed, own TypeScript | Nothing to fix |
@@ -107,7 +107,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [NestJS CLI (nest build)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/nestjs-cli/) | 12.1.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [Next.js (next build)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/next/) | 16.5.3 | ✅ Passed | Nothing to fix |
 | [ng-packagr](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ng-packagr/) | 22.3.0 | ❌ Install refused | TypeScript 6 alias |
-| [Nx (@nx/js:tsc)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/nx-js/) | 24.1.1 | ❌ Install refused | TypeScript 6 alias |
+| [Nx (@nx/js:tsc)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/nx-js/) | 24.2.1 | ⚠️ Passed when forced | TypeScript 6 alias or `--legacy-peer-deps` |
 | [openapi-typescript](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/openapi-typescript/) | 7.13.0 | ❌ Install refused | TypeScript 6 alias |
 | [pkgroll](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/pkgroll/) | 2.29.1 | ❌ Installs, then fails | TypeScript 6 alias or adding `@typescript/typescript6` |
 | [Prettier](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/prettier/) | 3.10.3 | ✅ Passed | Nothing to fix |
@@ -138,7 +138,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [tsc-alias](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsc-alias/) | 1.9.12 | ✅ Passed | Nothing to fix |
 | [tsc-watch](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsc-watch/) | 7.2.1 | ✅ Passed | Nothing to fix |
 | [tsd](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsd/) | 0.33.0 | ✅ Passed, own TypeScript | Nothing to fix |
-| [tsdown](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsdown/) | 0.23.11 | ✅ Passed | Nothing to fix |
+| [tsdown](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsdown/) | 0.23.12 | ✅ Passed | Nothing to fix |
 | [tsoa](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsoa/) | 7.0.0-rc.0 | ✅ Passed, own TypeScript | Nothing to fix |
 | [tsup](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsup/) | 9.0.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [tsx](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsx/) | 4.23.16 | ✅ Passed | Nothing to fix |

@@ -1,7 +1,7 @@
 {
   "slug": "effect",
   "mode": "latest",
-  "at": "2026-12-23T15:12:45Z",
+  "at": "2026-12-24T09:23:54Z",
   "package": "effect",
   "tool_version": "4.2.2",
   "peer_typescript": "",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 3s"
+    "log_tail": "\nadded 3 packages in 4s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(8,58): error TS2345: Argument of type 'Effect<number, never, Clock>' is not assignable to parameter of type 'Effect<number, never, never>'.\n  Type 'Clock' is not assignable to type 'never'.\n--- exit 2"
   },

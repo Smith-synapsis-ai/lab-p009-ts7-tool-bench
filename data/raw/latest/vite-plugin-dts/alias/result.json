@@ -1,7 +1,7 @@
 {
   "slug": "vite-plugin-dts",
   "mode": "alias",
-  "at": "2026-12-23T15:14:09Z",
+  "at": "2026-12-24T09:25:24Z",
   "package": "vite-plugin-dts",
   "tool_version": "5.1.2",
   "peer_typescript": "",
@@ -34,7 +34,7 @@
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "\u001b[36mvite v8.4.5 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 3 modules transformed.\nrendering chunks...\n\u001b[32m\n\u001b[36m[unplugin:dts]\u001b[32m Start generate declaration files...\u001b[39m\n\u001b[32m\u001b[36m[unplugin:dts]\u001b[32m Declaration files built in 379ms.\n\u001b[39m\ncomputing gzip size...\ndist/index.mjs  0.12 kB │ gzip: 0.12 kB\n\n\u001b[32m✓ built in 448ms\u001b[39m\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
+    "log_tail": "\u001b[36mvite v8.4.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 3 modules transformed.\nrendering chunks...\n\u001b[32m\n\u001b[36m[unplugin:dts]\u001b[32m Start generate declaration files...\u001b[39m\n\u001b[32m\u001b[36m[unplugin:dts]\u001b[32m Declaration files built in 402ms.\n\u001b[39m\ncomputing gzip size...\ndist/index.mjs  0.12 kB │ gzip: 0.12 kB\n\n\u001b[32m✓ built in 453ms\u001b[39m\n\n--- dist/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};"
   },
   "pass": true
 }

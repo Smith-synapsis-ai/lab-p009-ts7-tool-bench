@@ -1,7 +1,7 @@
 {
   "slug": "mikro-orm-reflection",
   "mode": "alias",
-  "at": "2026-12-23T15:12:45Z",
+  "at": "2026-12-24T09:23:58Z",
   "package": "@mikro-orm/reflection",
   "tool_version": "7.2.16",
   "peer_typescript": "",
@@ -37,7 +37,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "missing": [],
     "log_tail": "{ name: 'string', bio: [ 'string', true ], tags: [ 'string[]', true ] }\nfixture-ok name:string bio:optional tags:array"
   },
