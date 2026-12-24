@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-23T15:46:48Z",
+  "checked_at": "2026-12-24T09:23:47Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -173,7 +173,7 @@
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "8.77.1-alpha.1",
+            "version": "8.77.1-alpha.6",
             "published": "2026-12-23",
             "peer_typescript": ">=4.8.4 <6.1.0",
             "dep_typescript": null,
@@ -452,10 +452,11 @@
           "url": "https://github.com/Swatinem/rollup-plugin-dts/pull/427",
           "title": "feat: support TypeScript 7.1 compiler API",
           "kind": "pull request",
-          "state": "open",
+          "state": "closed",
           "reactions": 0,
-          "comments": 0,
-          "updated": "2026-12-21"
+          "comments": 1,
+          "updated": "2026-12-24",
+          "closed": "2026-12-24"
         },
         {
           "url": "https://github.com/Swatinem/rollup-plugin-dts/issues/395",
@@ -508,7 +509,7 @@
         "evidence_url": "https://github.com/Swatinem/rollup-plugin-dts#typescript-7-support",
         "requires": "@typescript/typescript6"
       },
-      "notes": "The plugin does not use the TypeScript 7 compiler: it falls back to TypeScript 6 from the compatibility package. With pull request #427 (open), for the 7.1 API, 7.1 projects would no longer need that package."
+      "notes": "The plugin does not use the TypeScript 7 compiler: it falls back to TypeScript 6 from the compatibility package. With pull request #427 (closed 24 Dec 2026), for the 7.1 API, 7.1 projects would no longer need that package."
     },
     "tsup": {
       "repo": "egoist/tsup",
@@ -563,7 +564,7 @@
         "package": "tsdown",
         "tag": "latest",
         "why": "the replacement suggested by tsup's maintainers",
-        "version": "0.23.11",
+        "version": "0.23.12",
         "peer_typescript": "^5.0.0 || ^6.0.0 || ^7.0.0"
       }
     },
@@ -598,7 +599,7 @@
           "state": "open",
           "reactions": 4,
           "comments": 1,
-          "updated": "2026-12-19"
+          "updated": "2026-12-23"
         }
       ],
       "official_guidance": {
@@ -606,8 +607,8 @@
         "summary": "For declaration files made with TypeScript 7, install 7.1 or later; the 7.0 backend is deprecated and the tsgo generator is experimental."
       },
       "npm": {
-        "latest": "0.23.11",
-        "published": "2026-12-19",
+        "latest": "0.23.12",
+        "published": "2026-12-23",
         "peer_typescript": "^5.0.0 || ^6.0.0 || ^7.0.0",
         "dep_typescript": null,
         "peer_admits_ts7": true,
@@ -644,7 +645,7 @@
       },
       "ts7_ready_release": {
         "tag": "latest",
-        "version": "0.23.11",
+        "version": "0.23.12",
         "evidence": "peer range includes 7; TypeScript 7 support was added in 0.22.5",
         "evidence_url": "https://github.com/rolldown/tsdown/releases/tag/v0.22.5"
       },
@@ -835,9 +836,9 @@
         "title": "feat: content mapper (v4 alpha)",
         "kind": "pull request",
         "state": "open",
-        "reactions": 208,
-        "comments": 32,
-        "updated": "2026-12-23",
+        "reactions": 211,
+        "comments": 33,
+        "updated": "2026-12-24",
         "draft": true
       },
       "other_issues": [
@@ -892,7 +893,7 @@
         "package": "@vue/content-mapper",
         "tag": "alpha",
         "why": "the replacement for vue-tsc on TypeScript 7.1",
-        "version": "4.0.0-alpha.17",
+        "version": "4.0.0-alpha.18",
         "peer_typescript": "*"
       }
     },
@@ -1008,7 +1009,7 @@
           "title": "feat(vscode): hand .astro to the TypeScript 7 content mapper when available",
           "kind": "pull request",
           "state": "open",
-          "reactions": 16,
+          "reactions": 17,
           "comments": 7,
           "updated": "2026-12-19"
         }
@@ -1405,7 +1406,7 @@
             "peer_open_ended": null
           },
           "canary": {
-            "version": "16.6.0-canary.32",
+            "version": "16.6.0-canary.34",
             "published": "2026-12-23",
             "peer_typescript": null,
             "dep_typescript": null,
@@ -1604,7 +1605,7 @@
           "title": "feat(BREAKING): TypeScript 7.1",
           "kind": "pull request",
           "state": "open",
-          "reactions": 6,
+          "reactions": 9,
           "comments": 2,
           "updated": "2026-12-23",
           "draft": true
@@ -2059,8 +2060,8 @@
         "summary": "Knip 6 replaced the TypeScript compiler with oxc for parsing and module resolution."
       },
       "npm": {
-        "latest": "6.57.0",
-        "published": "2026-12-19",
+        "latest": "6.58.0",
+        "published": "2026-12-23",
         "peer_typescript": null,
         "dep_typescript": null,
         "peer_admits_ts7": null,
@@ -2987,29 +2988,33 @@
         "url": "https://github.com/vuejs/core/issues/15997",
         "title": "compiler-sfc: imported prop types can't be resolved when `typescript` is 7.x",
         "kind": "issue",
-        "state": "open",
+        "state": "closed",
         "reactions": 0,
         "comments": 1,
-        "updated": "2026-12-18"
+        "updated": "2026-12-24",
+        "closed": "2026-12-24",
+        "closed_as": "completed"
       },
       "other_issues": [
         {
           "url": "https://github.com/vuejs/core/pull/16756",
           "title": "fix(compiler-sfc): resolve type imports with TypeScript 7.1",
           "kind": "pull request",
-          "state": "open",
-          "reactions": 4,
-          "comments": 3,
-          "updated": "2026-12-20"
+          "state": "merged",
+          "reactions": 6,
+          "comments": 6,
+          "updated": "2026-12-24",
+          "closed": "2026-12-24"
         },
         {
           "url": "https://github.com/vuejs/core/pull/15999",
           "title": "fix(compiler-sfc): support resolving type imports with TypeScript 7",
           "kind": "pull request",
-          "state": "open",
+          "state": "closed",
           "reactions": 0,
           "comments": 3,
-          "updated": "2026-10-28"
+          "updated": "2026-12-24",
+          "closed": "2026-12-24"
         },
         {
           "url": "https://github.com/vuejs/core/pull/15085",
@@ -3071,7 +3076,7 @@
         ]
       },
       "ts7_ready_release": null,
-      "notes": "The code that reads imported prop types is in @vue/compiler-sfc, so the issues are in vuejs/core. They concern defineProps with a type imported from another file; the reporter notes that props declared inline compile. Pull request #16756 (open), from 20 Dec 2026, uses the TypeScript 7.1 API."
+      "notes": "The code that reads imported prop types is in @vue/compiler-sfc, so the issues are in vuejs/core. They concern defineProps with a type imported from another file; the reporter notes that props declared inline compile. Pull request #16756 (merged 24 Dec 2026), from 20 Dec 2026, uses the TypeScript 7.1 API."
     },
     "sveltejs-package": {
       "repo": "sveltejs/kit",
@@ -3234,16 +3239,16 @@
         "summary": "Install the TypeScript 6 compatibility package under the name typescript and TypeScript 7 as @typescript/native: Nx uses the first, your tsc tasks use the second."
       },
       "npm": {
-        "latest": "24.1.1",
-        "published": "2026-12-03",
-        "peer_typescript": "^5.8.0 || ^6.0.0",
+        "latest": "24.2.1",
+        "published": "2026-12-23",
+        "peer_typescript": "^5.9.0 || ^6.0.0",
         "dep_typescript": null,
         "peer_admits_ts7": false,
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "24.2.0-canary.20261222-651444c",
-            "published": "2026-12-22",
+            "version": "24.2.0-canary.20261223-e04e8bd",
+            "published": "2026-12-23",
             "peer_typescript": "^5.9.0 || ^6.0.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
