@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T09:23:47Z",
+  "checked_at": "2026-12-24T15:42:19Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -3021,7 +3021,7 @@
           "title": "fix(compiler-sfc): support TypeScript 7",
           "kind": "pull request",
           "state": "open",
-          "reactions": 6,
+          "reactions": 7,
           "comments": 7,
           "updated": "2026-07-15"
         }
@@ -3921,10 +3921,12 @@
           "url": "https://github.com/mikro-orm/mikro-orm/issues/8965",
           "title": "TS2719 when forwarding `Loaded<Entity, Hint>` through a generic wrapper with TypeScript 7 since 7.2.15",
           "kind": "issue",
-          "state": "open",
+          "state": "closed",
           "reactions": 0,
-          "comments": 1,
-          "updated": "2026-12-21"
+          "comments": 2,
+          "updated": "2026-12-24",
+          "closed": "2026-12-24",
+          "closed_as": "completed"
         }
       ],
       "official_guidance": {
@@ -3948,8 +3950,8 @@
             "peer_open_ended": null
           },
           "next": {
-            "version": "7.2.16-dev.8",
-            "published": "2026-12-18",
+            "version": "7.2.17-dev.1",
+            "published": "2026-12-24",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -4017,7 +4019,7 @@
         ]
       },
       "ts7_ready_release": null,
-      "notes": "The package reads entities with ts-morph 28, which carries its own TypeScript 6. Two pull requests add a provider on the TypeScript 7.1 API: #8684 (open draft) and #8668 (open). A separate report, #8965 (open), is about MikroORM's types on TypeScript 7 since 7.2.15."
+      "notes": "The package reads entities with ts-morph 28, which carries its own TypeScript 6. Two pull requests add a provider on the TypeScript 7.1 API: #8684 (open draft) and #8668 (open). A separate report, #8965 (closed 24 Dec 2026), is about MikroORM's types on TypeScript 7 since 7.2.15."
     },
     "zod": {
       "repo": "colinhacks/zod",
