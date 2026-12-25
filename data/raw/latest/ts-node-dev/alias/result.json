@@ -1,7 +1,7 @@
 {
   "slug": "ts-node-dev",
   "mode": "alias",
-  "at": "2026-12-25T08:33:29Z",
+  "at": "2026-12-25T15:13:25Z",
   "package": "ts-node-dev",
   "tool_version": "2.0.0",
   "peer_typescript": "*",
@@ -23,18 +23,18 @@
   "command": "npx ts-node-dev src/index.ts",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 68 packages in 1s"
+    "log_tail": "npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 68 packages in 849ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "[INFO] 08:33:28 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 6.0.3)\nfixture-ok 42"
+    "log_tail": "[INFO] 15:13:24 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 6.0.3)\nfixture-ok 42"
   },
   "pass": true
 }

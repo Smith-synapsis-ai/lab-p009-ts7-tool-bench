@@ -1,7 +1,7 @@
 {
   "slug": "api-extractor",
   "mode": "alias",
-  "at": "2026-12-25T08:32:45Z",
+  "at": "2026-12-25T15:12:40Z",
   "package": "@microsoft/api-extractor",
   "tool_version": "7.61.2",
   "peer_typescript": "",
@@ -28,7 +28,7 @@
   "command": "npx tsc -p . && npx api-extractor run --local",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,

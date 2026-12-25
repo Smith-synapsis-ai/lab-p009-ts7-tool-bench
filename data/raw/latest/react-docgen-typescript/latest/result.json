@@ -1,7 +1,7 @@
 {
   "slug": "react-docgen-typescript",
   "mode": "latest",
-  "at": "2026-12-25T08:33:05Z",
+  "at": "2026-12-25T15:12:51Z",
   "package": "react-docgen-typescript",
   "tool_version": "2.4.0",
   "peer_typescript": ">= 4.3.x",
@@ -23,11 +23,11 @@
   "command": "node check.cjs",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 6 packages in 3s"
+    "log_tail": "\nadded 6 packages in 2s"
   },
   "run": {
     "ran": true,
@@ -36,7 +36,7 @@
     "missing": [
       "output:/fixture-ok Button label:string size:/"
     ],
-    "log_tail": "/tmp/tmp.VridZ9phJP/node_modules/react-docgen-typescript/lib/parser.js:27\n    jsx: ts.JsxEmit.React,\n                    ^\n\nTypeError: Cannot read properties of undefined (reading 'React')\n    at Object.<anonymous> (/tmp/tmp.VridZ9phJP/node_modules/react-docgen-typescript/lib/parser.js:27:21)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (/tmp/tmp.VridZ9phJP/node_modules/react-docgen-typescript/lib/index.js:4:16)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1"
+    "log_tail": "/tmp/tmp.X3CrQkwzUF/node_modules/react-docgen-typescript/lib/parser.js:27\n    jsx: ts.JsxEmit.React,\n                    ^\n\nTypeError: Cannot read properties of undefined (reading 'React')\n    at Object.<anonymous> (/tmp/tmp.X3CrQkwzUF/node_modules/react-docgen-typescript/lib/parser.js:27:21)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (/tmp/tmp.X3CrQkwzUF/node_modules/react-docgen-typescript/lib/index.js:4:16)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

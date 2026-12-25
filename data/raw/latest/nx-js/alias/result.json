@@ -1,7 +1,7 @@
 {
   "slug": "nx-js",
   "mode": "alias",
-  "at": "2026-12-25T08:33:16Z",
+  "at": "2026-12-25T15:13:11Z",
   "package": "@nx/js",
   "tool_version": "24.2.1",
   "peer_typescript": "^5.9.0 || ^6.0.0",
@@ -23,7 +23,7 @@
   "command": "NX_DAEMON=false NX_NO_CLOUD=true npx nx build answer --skip-nx-cache --outputStyle=static",
   "install": {
     "exit": 0,
-    "seconds": 5,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,

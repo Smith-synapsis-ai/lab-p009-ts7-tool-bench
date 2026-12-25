@@ -1,7 +1,7 @@
 {
   "slug": "ts-json-schema-generator",
   "mode": "alias",
-  "at": "2026-12-25T08:33:29Z",
+  "at": "2026-12-25T15:13:16Z",
   "package": "ts-json-schema-generator",
   "tool_version": "3.0.0",
   "peer_typescript": "",
@@ -28,7 +28,7 @@
   "command": "npx ts-json-schema-generator --path src/types.ts --tsconfig tsconfig.json --type User -o schema.json && node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -37,7 +37,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "fixture-ok"
   },

@@ -1,7 +1,7 @@
 {
   "slug": "tsd",
   "mode": "latest",
-  "at": "2026-12-25T08:33:36Z",
+  "at": "2026-12-25T15:13:37Z",
   "package": "tsd",
   "tool_version": "0.33.0",
   "peer_typescript": "",
@@ -45,7 +45,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "missing": [],
     "log_tail": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx tsd --files wrong.test-d.ts\n\n  wrong.test-d.ts:4:19\n  ✖  4:19  Argument of type number is not assignable to parameter of type string.  \n\n  1 error\n\n--- exit 1"
   },

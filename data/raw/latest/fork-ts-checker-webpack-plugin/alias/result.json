@@ -1,7 +1,7 @@
 {
   "slug": "fork-ts-checker-webpack-plugin",
   "mode": "alias",
-  "at": "2026-12-25T08:32:41Z",
+  "at": "2026-12-25T15:12:45Z",
   "package": "fork-ts-checker-webpack-plugin",
   "tool_version": "9.2.4",
   "peer_typescript": ">3.6.0",
@@ -23,7 +23,7 @@
   "command": "npx webpack",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -34,7 +34,7 @@
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "asset \u001b[1m\u001b[32mmain.js\u001b[39m\u001b[22m 21 bytes \u001b[1m\u001b[32m[emitted]\u001b[39m\u001b[22m \u001b[1m\u001b[32m[minimized]\u001b[39m\u001b[22m (name: main)\n\u001b[1m./src/entry.js\u001b[39m\u001b[22m 22 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\nwebpack 5.114.4 compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 647 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx webpack\nassets by status 21 bytes \u001b[1m\u001b[32m[cached]\u001b[39m\u001b[22m 1 asset\n\u001b[1m./src/entry.js\u001b[39m\u001b[22m 22 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1m./src/bad.ts:1:14\u001b[39m\u001b[22m\nTS2322: Type 'string' is not assignable to type 'number'.\n  \u001b[0m\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1 |\u001b[39m \u001b[36mexport\u001b[39m \u001b[36mconst\u001b[39m wrong\u001b[33m:\u001b[39m number \u001b[33m=\u001b[39m \u001b[32m\"not a number\"\u001b[39m\u001b[33m;\u001b[39m\n   \u001b[90m   |\u001b[39m              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n   \u001b[90m 2 |\u001b[39m\u001b[0m\n\nwebpack 5.114.4 compiled with \u001b[1m\u001b[31m1 error\u001b[39m\u001b[22m in 534 ms\n--- exit 1"
+    "log_tail": "asset \u001b[1m\u001b[32mmain.js\u001b[39m\u001b[22m 21 bytes \u001b[1m\u001b[32m[emitted]\u001b[39m\u001b[22m \u001b[1m\u001b[32m[minimized]\u001b[39m\u001b[22m (name: main)\n\u001b[1m./src/entry.js\u001b[39m\u001b[22m 22 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\nwebpack 5.114.4 compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 597 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx webpack\nassets by status 21 bytes \u001b[1m\u001b[32m[cached]\u001b[39m\u001b[22m 1 asset\n\u001b[1m./src/entry.js\u001b[39m\u001b[22m 22 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1m./src/bad.ts:1:14\u001b[39m\u001b[22m\nTS2322: Type 'string' is not assignable to type 'number'.\n  \u001b[0m\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 1 |\u001b[39m \u001b[36mexport\u001b[39m \u001b[36mconst\u001b[39m wrong\u001b[33m:\u001b[39m number \u001b[33m=\u001b[39m \u001b[32m\"not a number\"\u001b[39m\u001b[33m;\u001b[39m\n   \u001b[90m   |\u001b[39m              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n   \u001b[90m 2 |\u001b[39m\u001b[0m\n\nwebpack 5.114.4 compiled with \u001b[1m\u001b[31m1 error\u001b[39m\u001b[22m in 510 ms\n--- exit 1"
   },
   "pass": true
 }

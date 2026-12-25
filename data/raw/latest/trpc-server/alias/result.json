@@ -1,7 +1,7 @@
 {
   "slug": "trpc-server",
   "mode": "alias",
-  "at": "2026-12-25T08:33:22Z",
+  "at": "2026-12-25T15:13:19Z",
   "package": "@trpc/server",
   "tool_version": "11.37.2",
   "peer_typescript": ">=5.7.2",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 962ms"
+    "log_tail": "\nadded 3 packages in 717ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "missing": [],
     "log_tail": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(7,62): error TS2322: Type 'number' is not assignable to type 'string'.\n--- exit 2"
   },

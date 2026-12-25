@@ -153,7 +153,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [typia](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typia/) | 15.7.0 | ✅ Passed | Nothing to fix |
 | [unbuild](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/unbuild/) | 3.6.1 | ❌ Install refused | TypeScript 6 alias with `--legacy-peer-deps` or adding `@typescript/typescript6` with `--legacy-peer-deps` |
 | [@vercel/ncc](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vercel-ncc/) | 0.45.1 | ❌ Installs, then fails | TypeScript 6 alias |
-| [vite-plugin-checker](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vite-plugin-checker/) | 1.1.0 | ✅ Passed | Nothing to fix |
+| [vite-plugin-checker](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vite-plugin-checker/) | 1.2.0 | ✅ Passed | Nothing to fix |
 | [vite-plugin-dts](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vite-plugin-dts/) | 5.1.2 | ❌ Installs, then fails | TypeScript 6 alias or adding `@typescript/typescript6` |
 | [@vitejs/plugin-vue](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vitejs-plugin-vue/) | 6.1.2 | ❌ Installs, then fails | TypeScript 6 alias |
 | [Vitest typecheck](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vitest-typecheck/) | 5.1.2 | ✅ Passed | Nothing to fix |

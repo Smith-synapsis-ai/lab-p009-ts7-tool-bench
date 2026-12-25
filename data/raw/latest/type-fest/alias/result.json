@@ -1,7 +1,7 @@
 {
   "slug": "type-fest",
   "mode": "alias",
-  "at": "2026-12-25T08:33:57Z",
+  "at": "2026-12-25T15:13:56Z",
   "package": "type-fest",
   "tool_version": "6.0.3",
   "peer_typescript": "",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 4 packages in 621ms"
+    "log_tail": "\nadded 4 packages in 498ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 5,
+    "seconds": 4,
     "missing": [],
     "log_tail": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(3,70): error TS2561: Object literal may only specify known properties, but 'user_id' does not exist in type '{ userId: number; }'. Did you mean to write 'userId'?\n--- exit 2"
   },

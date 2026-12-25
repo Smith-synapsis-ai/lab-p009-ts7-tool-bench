@@ -1,7 +1,7 @@
 {
   "slug": "tsup",
   "mode": "latest",
-  "at": "2026-12-25T08:33:40Z",
+  "at": "2026-12-25T15:13:31Z",
   "package": "tsup",
   "tool_version": "9.0.0",
   "peer_typescript": ">=4.5.0",
@@ -23,7 +23,7 @@
   "command": "npx tsup src/index.ts --format esm --dts",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -32,11 +32,11 @@
   "run": {
     "ran": true,
     "exit": 1,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [
       "dist/index.d.mts:/doubled: number/"
     ],
-    "log_tail": "\u001b[34mCLI\u001b[39m Building entry: src/index.ts\n\u001b[34mCLI\u001b[39m Using tsconfig: tsconfig.json\n\u001b[34mCLI\u001b[39m tsup v9.0.0\n\u001b[34mCLI\u001b[39m Target: es2022\n\u001b[34mESM\u001b[39m Build start\n\u001b[32mESM\u001b[39m \u001b[1mdist/index.mjs \u001b[22m\u001b[32m148.00 B\u001b[39m\n\u001b[32mESM\u001b[39m ⚡️ Build success in 14ms\n\nnode:internal/event_target:1152\n  process.nextTick(() => { throw err; });\n                           ^\nError: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.\nTypeScript 7 does not ship a compiler API, so please additionally install the compatibility package:\n  npm install -D @typescript/typescript6\n    at loadTypeScript (/tmp/tmp.UNnxxLosKw/node_modules/tsup/dist/rollup.js:6975:17)\n    at node_modules/.pnpm/rollup-plugin-dts@6.5.1_rollup@4.64.6_typescript@6.0.3/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.cjs (/tmp/tmp.UNnxxLosKw/node_modules/tsup/dist/rollup.js:6986:15)\n    at __require2 (/tmp/tmp.UNnxxLosKw/node_modules/tsup/dist/chunk-YQNCOY6V.js:23:52)\n    at Object.<anonymous> (/tmp/tmp.UNnxxLosKw/node_modules/tsup/dist/rollup.js:9985:17)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n\nNode.js v26.13.1\n\n--- dist/index.d.mts\ncat: dist/index.d.mts: No such file or directory"
+    "log_tail": "\u001b[34mCLI\u001b[39m Building entry: src/index.ts\n\u001b[34mCLI\u001b[39m Using tsconfig: tsconfig.json\n\u001b[34mCLI\u001b[39m tsup v9.0.0\n\u001b[34mCLI\u001b[39m Target: es2022\n\u001b[34mESM\u001b[39m Build start\n\u001b[32mESM\u001b[39m \u001b[1mdist/index.mjs \u001b[22m\u001b[32m148.00 B\u001b[39m\n\u001b[32mESM\u001b[39m ⚡️ Build success in 17ms\n\nnode:internal/event_target:1152\n  process.nextTick(() => { throw err; });\n                           ^\nError: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.\nTypeScript 7 does not ship a compiler API, so please additionally install the compatibility package:\n  npm install -D @typescript/typescript6\n    at loadTypeScript (/tmp/tmp.U31ew3aF9N/node_modules/tsup/dist/rollup.js:6975:17)\n    at node_modules/.pnpm/rollup-plugin-dts@6.5.1_rollup@4.64.6_typescript@6.0.3/node_modules/rollup-plugin-dts/dist/rollup-plugin-dts.cjs (/tmp/tmp.U31ew3aF9N/node_modules/tsup/dist/rollup.js:6986:15)\n    at __require2 (/tmp/tmp.U31ew3aF9N/node_modules/tsup/dist/chunk-YQNCOY6V.js:23:52)\n    at Object.<anonymous> (/tmp/tmp.U31ew3aF9N/node_modules/tsup/dist/rollup.js:9985:17)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)\n\nNode.js v26.13.1\n\n--- dist/index.d.mts\ncat: dist/index.d.mts: No such file or directory"
   },
   "pass": false
 }

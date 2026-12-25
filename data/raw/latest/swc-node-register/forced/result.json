@@ -1,7 +1,7 @@
 {
   "slug": "swc-node-register",
   "mode": "forced",
-  "at": "2026-12-25T08:33:13Z",
+  "at": "2026-12-25T15:13:13Z",
   "package": "@swc-node/register",
   "tool_version": "1.12.1",
   "peer_typescript": ">= 4.3 < 7",
@@ -23,11 +23,11 @@
   "command": "node -r @swc-node/register src/index.ts",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": true,
-    "log_tail": "\nadded 24 packages in 2s"
+    "log_tail": "\nadded 24 packages in 3s"
   },
   "run": {
     "ran": true,
@@ -36,7 +36,7 @@
     "missing": [
       "output:/fixture-ok 42/"
     ],
-    "log_tail": "/tmp/tmp.mC6qotMGJJ/node_modules/@swc-node/register/lib/transform-cache.js:60\nconst JS_RUNTIME_EXTENSIONS = new Set([ts.Extension.Js, ts.Extension.Mjs, ts.Extension.Cjs, '.es6', '.es']);\n                                                    ^\n\nTypeError: Cannot read properties of undefined (reading 'Js')\n    at Object.<anonymous> (/tmp/tmp.mC6qotMGJJ/node_modules/@swc-node/register/lib/transform-cache.js:60:53)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (/tmp/tmp.mC6qotMGJJ/node_modules/@swc-node/register/lib/register.js:44:27)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1"
+    "log_tail": "/tmp/tmp.5WHoxhCF6Q/node_modules/@swc-node/register/lib/transform-cache.js:60\nconst JS_RUNTIME_EXTENSIONS = new Set([ts.Extension.Js, ts.Extension.Mjs, ts.Extension.Cjs, '.es6', '.es']);\n                                                    ^\n\nTypeError: Cannot read properties of undefined (reading 'Js')\n    at Object.<anonymous> (/tmp/tmp.5WHoxhCF6Q/node_modules/@swc-node/register/lib/transform-cache.js:60:53)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (/tmp/tmp.5WHoxhCF6Q/node_modules/@swc-node/register/lib/register.js:44:27)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

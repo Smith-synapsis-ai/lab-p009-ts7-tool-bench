@@ -1,7 +1,7 @@
 {
   "slug": "zod",
   "mode": "alias",
-  "at": "2026-12-25T08:34:11Z",
+  "at": "2026-12-25T15:14:01Z",
   "package": "zod",
   "tool_version": "4.6.7",
   "peer_typescript": "",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 1s"
+    "log_tail": "\nadded 3 packages in 771ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 3,
+    "seconds": 2,
     "missing": [],
     "log_tail": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(4,14): error TS2322: Type 'number' is not assignable to type 'string'.\n--- exit 2"
   },

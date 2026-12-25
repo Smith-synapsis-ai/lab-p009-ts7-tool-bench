@@ -1,7 +1,7 @@
 {
   "slug": "astro-check",
   "mode": "latest",
-  "at": "2026-12-25T08:32:40Z",
+  "at": "2026-12-25T15:12:40Z",
   "package": "@astrojs/check",
   "tool_version": "",
   "peer_typescript": "",
@@ -15,11 +15,11 @@
   "command": "npx astro check --root good",
   "install": {
     "exit": 1,
-    "seconds": 3,
+    "seconds": 2,
     "eresolve": true,
     "peer_warning": true,
     "legacy_peer_deps": false,
-    "log_tail": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\"^5.0.0 || ^6.0.0\" from @astrojs/check@0.9.12\nnpm error node_modules/@astrojs/check\nnpm error   @astrojs/check@\"0.9.12\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-25T08_32_37_791Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-25T08_32_37_791Z-debug-0.log"
+    "log_tail": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\"^5.0.0 || ^6.0.0\" from @astrojs/check@0.9.12\nnpm error node_modules/@astrojs/check\nnpm error   @astrojs/check@\"0.9.12\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-25T15_12_37_403Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-25T15_12_37_403Z-debug-0.log"
   },
   "run": {
     "ran": false,

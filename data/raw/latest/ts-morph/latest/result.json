@@ -1,7 +1,7 @@
 {
   "slug": "ts-morph",
   "mode": "latest",
-  "at": "2026-12-25T08:33:25Z",
+  "at": "2026-12-25T15:13:18Z",
   "package": "ts-morph",
   "tool_version": "29.1.0",
   "peer_typescript": "",
@@ -32,12 +32,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 13 packages in 3s"
+    "log_tail": "\nadded 13 packages in 2s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
     "log_tail": "ts-morph bundled TypeScript 6.0.3\nfixture-ok type=number[]"
   },

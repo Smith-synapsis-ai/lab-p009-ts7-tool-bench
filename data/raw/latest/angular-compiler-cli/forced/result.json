@@ -1,7 +1,7 @@
 {
   "slug": "angular-compiler-cli",
   "mode": "forced",
-  "at": "2026-12-25T08:32:39Z",
+  "at": "2026-12-25T15:12:36Z",
   "package": "@angular/compiler-cli",
   "tool_version": "22.3.4",
   "peer_typescript": ">=6.0 <6.1",
@@ -37,7 +37,7 @@
       "dist/app.component.js",
       "output:/fixture-ok/"
     ],
-    "log_tail": "TypeError: ts2.parseCommandLine is not a function\n    at readCommandLineAndConfiguration (file:///tmp/tmp.UjayMTII9Q/node_modules/@angular/compiler-cli/bundles/chunk-CRVRYXJR.js:303:23)\n    at readNgcCommandLineAndConfiguration (file:///tmp/tmp.UjayMTII9Q/node_modules/@angular/compiler-cli/bundles/chunk-CRVRYXJR.js:293:18)\n    at main (file:///tmp/tmp.UjayMTII9Q/node_modules/@angular/compiler-cli/bundles/chunk-CRVRYXJR.js:252:99)\n    at runNgcComamnd (file:///tmp/tmp.UjayMTII9Q/node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js:29:22)\n    at file:///tmp/tmp.UjayMTII9Q/node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js:31:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)"
+    "log_tail": "TypeError: ts2.parseCommandLine is not a function\n    at readCommandLineAndConfiguration (file:///tmp/tmp.7oavUOrRsC/node_modules/@angular/compiler-cli/bundles/chunk-CRVRYXJR.js:303:23)\n    at readNgcCommandLineAndConfiguration (file:///tmp/tmp.7oavUOrRsC/node_modules/@angular/compiler-cli/bundles/chunk-CRVRYXJR.js:293:18)\n    at main (file:///tmp/tmp.7oavUOrRsC/node_modules/@angular/compiler-cli/bundles/chunk-CRVRYXJR.js:252:99)\n    at runNgcComamnd (file:///tmp/tmp.7oavUOrRsC/node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js:29:22)\n    at file:///tmp/tmp.7oavUOrRsC/node_modules/@angular/compiler-cli/bundles/src/bin/ngc.js:31:1\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)"
   },
   "pass": false
 }

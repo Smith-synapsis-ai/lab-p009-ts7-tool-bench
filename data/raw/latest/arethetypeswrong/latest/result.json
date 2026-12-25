@@ -1,7 +1,7 @@
 {
   "slug": "arethetypeswrong",
   "mode": "latest",
-  "at": "2026-12-25T08:32:37Z",
+  "at": "2026-12-25T15:12:37Z",
   "package": "@arethetypeswrong/cli",
   "tool_version": "0.18.6",
   "peer_typescript": "",
@@ -28,11 +28,11 @@
   "command": "npx attw --pack good --format ascii && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 57 packages in 3s"
+    "log_tail": "\nadded 57 packages in 4s"
   },
   "run": {
     "ran": true,

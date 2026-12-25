@@ -1,7 +1,7 @@
 {
   "slug": "openapi-typescript",
   "mode": "alias",
-  "at": "2026-12-25T08:32:57Z",
+  "at": "2026-12-25T15:12:56Z",
   "package": "openapi-typescript",
   "tool_version": "7.13.0",
   "peer_typescript": "^5.x",
@@ -32,9 +32,9 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
-    "log_tail": "✨ openapi-typescript 7.13.0\n🚀 openapi.yaml → schema.d.ts [23.5ms]\nfixture-ok"
+    "log_tail": "✨ openapi-typescript 7.13.0\n🚀 openapi.yaml → schema.d.ts [20.7ms]\nfixture-ok"
   },
   "pass": true
 }
