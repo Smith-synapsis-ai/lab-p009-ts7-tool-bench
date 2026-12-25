@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-24T15:42:19Z",
+  "checked_at": "2026-12-25T09:02:25Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -57,7 +57,7 @@
         "state": "open",
         "reactions": 70,
         "comments": 30,
-        "updated": "2026-12-22"
+        "updated": "2026-12-24"
       },
       "other_issues": [
         {
@@ -102,10 +102,12 @@
         "url": "https://github.com/typescript-eslint/typescript-eslint/issues/10940",
         "title": "Enhancement: Use TS 7 (tsgo / typescript-go) for type information",
         "kind": "issue",
-        "state": "open",
+        "state": "closed",
         "reactions": 135,
-        "comments": 23,
-        "updated": "2026-09-29"
+        "comments": 24,
+        "updated": "2026-12-24",
+        "closed": "2026-12-24",
+        "closed_as": "completed"
       },
       "other_issues": [
         {
@@ -125,7 +127,7 @@
           "state": "open",
           "reactions": 0,
           "comments": 1,
-          "updated": "2026-12-20"
+          "updated": "2026-12-24"
         },
         {
           "url": "https://github.com/typescript-eslint/typescript-eslint/pull/13393",
@@ -173,8 +175,8 @@
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "8.77.1-alpha.6",
-            "published": "2026-12-23",
+            "version": "8.77.1-alpha.14",
+            "published": "2026-12-24",
             "peer_typescript": ">=4.8.4 <6.1.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
@@ -442,10 +444,12 @@
         "url": "https://github.com/Swatinem/rollup-plugin-dts/issues/426",
         "title": "TypeScript 7.1 compiler API support",
         "kind": "issue",
-        "state": "open",
+        "state": "closed",
         "reactions": 0,
-        "comments": 0,
-        "updated": "2026-12-18"
+        "comments": 1,
+        "updated": "2026-12-24",
+        "closed": "2026-12-24",
+        "closed_as": "completed"
       },
       "other_issues": [
         {
@@ -454,7 +458,7 @@
           "kind": "pull request",
           "state": "closed",
           "reactions": 0,
-          "comments": 1,
+          "comments": 4,
           "updated": "2026-12-24",
           "closed": "2026-12-24"
         },
@@ -836,9 +840,9 @@
         "title": "feat: content mapper (v4 alpha)",
         "kind": "pull request",
         "state": "open",
-        "reactions": 211,
-        "comments": 33,
-        "updated": "2026-12-24",
+        "reactions": 212,
+        "comments": 34,
+        "updated": "2026-12-25",
         "draft": true
       },
       "other_issues": [
@@ -893,7 +897,7 @@
         "package": "@vue/content-mapper",
         "tag": "alpha",
         "why": "the replacement for vue-tsc on TypeScript 7.1",
-        "version": "4.0.0-alpha.18",
+        "version": "4.0.0-alpha.19",
         "peer_typescript": "*"
       }
     },
@@ -1258,7 +1262,7 @@
         "state": "open",
         "reactions": 0,
         "comments": 6,
-        "updated": "2026-12-22",
+        "updated": "2026-12-24",
         "draft": true
       },
       "other_issues": [
@@ -1406,8 +1410,8 @@
             "peer_open_ended": null
           },
           "canary": {
-            "version": "16.6.0-canary.34",
-            "published": "2026-12-23",
+            "version": "16.6.0-canary.35",
+            "published": "2026-12-25",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -3247,8 +3251,8 @@
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "24.2.0-canary.20261223-e04e8bd",
-            "published": "2026-12-23",
+            "version": "24.2.0-canary.20261224-89aa2d6",
+            "published": "2026-12-24",
             "peer_typescript": "^5.9.0 || ^6.0.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
@@ -3950,7 +3954,7 @@
             "peer_open_ended": null
           },
           "next": {
-            "version": "7.2.17-dev.1",
+            "version": "7.2.17-dev.3",
             "published": "2026-12-24",
             "peer_typescript": null,
             "dep_typescript": null,
