@@ -1,7 +1,7 @@
 {
   "slug": "ts-prune",
   "mode": "alias",
-  "at": "2026-12-24T15:08:18Z",
+  "at": "2026-12-25T08:33:31Z",
   "package": "ts-prune",
   "tool_version": "0.10.3",
   "peer_typescript": "",
@@ -28,16 +28,16 @@
   "command": "npx ts-prune -p tsconfig.json | tee out.txt && grep -q 'lib.ts:2 - neverUsed' out.txt && ! grep -q 'lib.ts:1' out.txt && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 51 packages in 1s"
+    "log_tail": "\nadded 51 packages in 766ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
     "log_tail": "src/lib.ts:2 - neverUsed\nfixture-ok"
   },

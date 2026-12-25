@@ -85,7 +85,7 @@ It needs Node 20 or newer and has no dependencies. It installs nothing in your p
 Each tool links to its page with the exact error text, the commands and the logs. Every full run rewrites this table.
 
 <!-- matrix:start -->
-**70 tools, last full run 24 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 23 · ✅ Passed, own TypeScript: 12 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 24 · ❌ Install refused: 10
+**70 tools, last full run 25 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 23 · ✅ Passed, own TypeScript: 12 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 24 · ❌ Install refused: 10
 
 | Tool | Version | Result | Fix that worked |
 |---|---|---|---|

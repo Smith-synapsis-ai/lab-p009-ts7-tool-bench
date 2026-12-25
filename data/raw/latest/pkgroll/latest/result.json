@@ -1,7 +1,7 @@
 {
   "slug": "pkgroll",
   "mode": "latest",
-  "at": "2026-12-24T15:07:41Z",
+  "at": "2026-12-25T08:33:01Z",
   "package": "pkgroll",
   "tool_version": "2.29.1",
   "peer_typescript": "^4.1 || ^5.0 || ^6.0 || ^7.0",
@@ -23,16 +23,16 @@
   "command": "npx pkgroll",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 8,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 58 packages in 4s"
+    "log_tail": "\nadded 58 packages in 8s"
   },
   "run": {
     "ran": true,
     "exit": 1,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [
       "dist/index.js",
       "dist/index.d.ts:/doubled: number/"

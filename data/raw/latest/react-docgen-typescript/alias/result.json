@@ -1,7 +1,7 @@
 {
   "slug": "react-docgen-typescript",
   "mode": "alias",
-  "at": "2026-12-24T15:07:50Z",
+  "at": "2026-12-25T08:33:06Z",
   "package": "react-docgen-typescript",
   "tool_version": "2.4.0",
   "peer_typescript": ">= 4.3.x",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 6 packages in 832ms"
+    "log_tail": "\nadded 6 packages in 623ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
     "log_tail": "fixture-ok Button label:string size:\"small\" | \"large\" | undefined"
   },

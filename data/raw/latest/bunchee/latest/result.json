@@ -1,7 +1,7 @@
 {
   "slug": "bunchee",
   "mode": "latest",
-  "at": "2026-12-24T15:07:21Z",
+  "at": "2026-12-25T08:32:36Z",
   "package": "bunchee",
   "tool_version": "7.2.1",
   "peer_typescript": "^5.0 || ^6.0 || ^7.0",
@@ -23,16 +23,16 @@
   "command": "npx bunchee && grep -rq 'doubled: number' dist --include='*.d.ts' && echo 'fixture-ok types'",
   "install": {
     "exit": 0,
-    "seconds": 5,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 56 packages in 4s"
+    "log_tail": "\nadded 56 packages in 3s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "\u001b[4mExports\u001b[24m  \u001b[4mFile\u001b[24m             \u001b[4mSize\u001b[24m\n.        \u001b[1mdist/index.js\u001b[22m    174 B\n         \u001b[2mdist/index.d.ts\u001b[22m  207 B\nfixture-ok types"
   },

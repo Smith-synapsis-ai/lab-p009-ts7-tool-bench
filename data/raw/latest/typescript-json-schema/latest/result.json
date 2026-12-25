@@ -1,7 +1,7 @@
 {
   "slug": "typescript-json-schema",
   "mode": "latest",
-  "at": "2026-12-24T15:08:27Z",
+  "at": "2026-12-25T08:33:50Z",
   "package": "typescript-json-schema",
   "tool_version": "0.68.0",
   "peer_typescript": "",
@@ -28,11 +28,11 @@
   "command": "npx typescript-json-schema tsconfig.json User --required --out schema.json && node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 48 packages in 2s"
+    "log_tail": "npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 48 packages in 3s"
   },
   "run": {
     "ran": true,

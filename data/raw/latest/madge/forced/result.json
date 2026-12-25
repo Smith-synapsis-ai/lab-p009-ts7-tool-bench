@@ -1,7 +1,7 @@
 {
   "slug": "madge",
   "mode": "forced",
-  "at": "2026-12-24T15:07:34Z",
+  "at": "2026-12-25T08:32:42Z",
   "package": "madge",
   "tool_version": "8.0.0",
   "peer_typescript": "^5.4.4",
@@ -40,7 +40,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": true,
-    "log_tail": "\nadded 145 packages in 3s"
+    "log_tail": "\nadded 145 packages in 4s"
   },
   "run": {
     "ran": true,
@@ -49,7 +49,7 @@
     "missing": [
       "output:/fixture-ok/"
     ],
-    "log_tail": "/tmp/tmp.Cn12SE50iP/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:66\n    ts.Extension.Cjs,\n                 ^\n\nTypeError: Cannot read properties of undefined (reading 'Cjs')\n    at Object.<anonymous> (/tmp/tmp.Cn12SE50iP/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:66:18)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (/tmp/tmp.Cn12SE50iP/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1"
+    "log_tail": "/tmp/tmp.BH0v2wZh53/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:66\n    ts.Extension.Cjs,\n                 ^\n\nTypeError: Cannot read properties of undefined (reading 'Cjs')\n    at Object.<anonymous> (/tmp/tmp.BH0v2wZh53/node_modules/@typescript-eslint/typescript-estree/dist/create-program/shared.js:66:18)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (/tmp/tmp.BH0v2wZh53/node_modules/@typescript-eslint/typescript-estree/dist/create-program/getWatchProgramsForProjects.js:45:18)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

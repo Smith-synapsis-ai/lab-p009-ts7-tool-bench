@@ -1,7 +1,7 @@
 {
   "slug": "tsx",
   "mode": "latest",
-  "at": "2026-12-24T15:08:31Z",
+  "at": "2026-12-25T08:33:39Z",
   "package": "tsx",
   "tool_version": "4.23.16",
   "peer_typescript": "",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 5 packages in 3s"
+    "log_tail": "\nadded 5 packages in 2s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
     "log_tail": "fixture-ok 42 points"
   },

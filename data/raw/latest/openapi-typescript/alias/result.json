@@ -1,7 +1,7 @@
 {
   "slug": "openapi-typescript",
   "mode": "alias",
-  "at": "2026-12-24T15:07:46Z",
+  "at": "2026-12-25T08:32:57Z",
   "package": "openapi-typescript",
   "tool_version": "7.13.0",
   "peer_typescript": "^5.x",
@@ -23,7 +23,7 @@
   "command": "npx openapi-typescript openapi.yaml -o schema.d.ts && grep -q 'export interface paths' schema.d.ts && grep -q 'email?: string' schema.d.ts && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": true,
     "legacy_peer_deps": false,
@@ -32,9 +32,9 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
-    "log_tail": "✨ openapi-typescript 7.13.0\n🚀 openapi.yaml → schema.d.ts [28.2ms]\nfixture-ok"
+    "log_tail": "✨ openapi-typescript 7.13.0\n🚀 openapi.yaml → schema.d.ts [23.5ms]\nfixture-ok"
   },
   "pass": true
 }

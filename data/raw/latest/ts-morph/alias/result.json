@@ -1,7 +1,7 @@
 {
   "slug": "ts-morph",
   "mode": "alias",
-  "at": "2026-12-24T15:08:15Z",
+  "at": "2026-12-25T08:33:26Z",
   "package": "ts-morph",
   "tool_version": "29.1.0",
   "peer_typescript": "",
@@ -32,7 +32,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 13 packages in 775ms"
+    "log_tail": "\nadded 13 packages in 595ms"
   },
   "run": {
     "ran": true,

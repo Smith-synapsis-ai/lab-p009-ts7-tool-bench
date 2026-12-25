@@ -1,7 +1,7 @@
 {
   "slug": "arethetypeswrong",
   "mode": "latest",
-  "at": "2026-12-24T15:07:26Z",
+  "at": "2026-12-25T08:32:37Z",
   "package": "@arethetypeswrong/cli",
   "tool_version": "0.18.6",
   "peer_typescript": "",
@@ -28,16 +28,16 @@
   "command": "npx attw --pack good --format ascii && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 57 packages in 4s"
+    "log_tail": "\nadded 57 packages in 3s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "missing": [],
     "log_tail": "\nattw-good v1.0.0\n\n No problems found 🌟\n\n\n\"attw-good\"\n\nnode10: 🟢 \nnode16 (from CJS): 🟢 (CJS)\nnode16 (from ESM): 🟢 (CJS)\nbundler: 🟢 \n\n***********************************\nfixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx attw --pack bad --format ascii\n\nattw-bad v1.0.0\n\n🎭 Import resolved to a CommonJS type declaration file, but an ESM JavaScript file. https://github.com/arethetypeswrong/arethetypeswrong.github.io/blob/main/docs/problems/FalseCJS.md\n\n\n\"attw-bad\"\n\nnode10: 🟢 \nnode16 (from CJS): 🟢 (CJS)\nnode16 (from ESM): 🎭 Masquerading as CJS\nbundler: 🟢 \n\n***********************************\n--- exit 1"
   },

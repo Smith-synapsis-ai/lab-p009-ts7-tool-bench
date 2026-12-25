@@ -1,7 +1,7 @@
 {
   "slug": "typescript-vfs",
   "mode": "latest",
-  "at": "2026-12-24T15:08:39Z",
+  "at": "2026-12-25T08:33:47Z",
   "package": "@typescript/vfs",
   "tool_version": "1.6.6",
   "peer_typescript": "*",
@@ -36,7 +36,7 @@
     "missing": [
       "output:/fixture-ok TS2322/"
     ],
-    "log_tail": "typescript 7.1.2, 0 lib files\n/tmp/tmp.ee2cxDAF9C/node_modules/@typescript/vfs/dist/vfs.cjs.development.js:291\n  return _extends({}, ts.getDefaultCompilerOptions(), {\n                         ^\n\nTypeError: ts.getDefaultCompilerOptions is not a function\n    at defaultCompilerOptions (/tmp/tmp.ee2cxDAF9C/node_modules/@typescript/vfs/dist/vfs.cjs.development.js:291:26)\n    at createVirtualTypeScriptEnvironment (/tmp/tmp.ee2cxDAF9C/node_modules/@typescript/vfs/dist/vfs.cjs.development.js:48:41)\n    at file:///tmp/tmp.ee2cxDAF9C/check.mjs:18:13\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1"
+    "log_tail": "typescript 7.1.2, 0 lib files\n/tmp/tmp.kiEousShcM/node_modules/@typescript/vfs/dist/vfs.cjs.development.js:291\n  return _extends({}, ts.getDefaultCompilerOptions(), {\n                         ^\n\nTypeError: ts.getDefaultCompilerOptions is not a function\n    at defaultCompilerOptions (/tmp/tmp.kiEousShcM/node_modules/@typescript/vfs/dist/vfs.cjs.development.js:291:26)\n    at createVirtualTypeScriptEnvironment (/tmp/tmp.kiEousShcM/node_modules/@typescript/vfs/dist/vfs.cjs.development.js:48:41)\n    at file:///tmp/tmp.kiEousShcM/check.mjs:18:13\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

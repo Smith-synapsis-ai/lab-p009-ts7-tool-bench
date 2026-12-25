@@ -1,7 +1,7 @@
 {
   "slug": "ts-node-dev",
   "mode": "alias",
-  "at": "2026-12-24T15:08:18Z",
+  "at": "2026-12-25T08:33:29Z",
   "package": "ts-node-dev",
   "tool_version": "2.0.0",
   "peer_typescript": "*",
@@ -23,7 +23,7 @@
   "command": "npx ts-node-dev src/index.ts",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -34,7 +34,7 @@
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "[INFO] 15:08:17 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 6.0.3)\nfixture-ok 42"
+    "log_tail": "[INFO] 08:33:28 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 6.0.3)\nfixture-ok 42"
   },
   "pass": true
 }

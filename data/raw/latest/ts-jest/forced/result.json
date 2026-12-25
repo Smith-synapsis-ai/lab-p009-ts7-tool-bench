@@ -1,7 +1,7 @@
 {
   "slug": "ts-jest",
   "mode": "forced",
-  "at": "2026-12-24T15:08:10Z",
+  "at": "2026-12-25T08:33:27Z",
   "package": "ts-jest",
   "tool_version": "29.4.15",
   "peer_typescript": ">=4.3 <7",
@@ -36,7 +36,7 @@
     "missing": [
       "output:/Tests: +1 passed/"
     ],
-    "log_tail": "FAIL src/answer.test.ts\n  ● Test suite failed to run\n\n    The TypeScript compiler \"typescript\" (version 7.1.2) does not expose the JavaScript compiler API required by ts-jest. To use TypeScript 7 for project type-checking, install it as \"@typescript/native\" and alias \"@typescript/typescript6\" as \"typescript\" for ts-jest.\n\n      at Importer.typescript (node_modules/ts-jest/dist/utils/importer.js:35:19)\n      at new ConfigSet (node_modules/ts-jest/dist/legacy/config/config-set.js:203:51)\n      at TsJestTransformer._createConfigSet (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:119:16)\n      at TsJestTransformer._configsFor (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:98:34)\n      at TsJestTransformer.getCacheKey (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:252:30)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        0.097 s\nRan all test suites."
+    "log_tail": "FAIL src/answer.test.ts\n  ● Test suite failed to run\n\n    The TypeScript compiler \"typescript\" (version 7.1.2) does not expose the JavaScript compiler API required by ts-jest. To use TypeScript 7 for project type-checking, install it as \"@typescript/native\" and alias \"@typescript/typescript6\" as \"typescript\" for ts-jest.\n\n      at Importer.typescript (node_modules/ts-jest/dist/utils/importer.js:35:19)\n      at new ConfigSet (node_modules/ts-jest/dist/legacy/config/config-set.js:203:51)\n      at TsJestTransformer._createConfigSet (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:119:16)\n      at TsJestTransformer._configsFor (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:98:34)\n      at TsJestTransformer.getCacheKey (node_modules/ts-jest/dist/legacy/ts-jest-transformer.js:252:30)\n\nTest Suites: 1 failed, 1 total\nTests:       0 total\nSnapshots:   0 total\nTime:        0.285 s\nRan all test suites."
   },
   "pass": false
 }

@@ -1,7 +1,7 @@
 {
   "slug": "ng-packagr",
   "mode": "latest",
-  "at": "2026-12-24T15:07:38Z",
+  "at": "2026-12-25T08:32:55Z",
   "package": "ng-packagr",
   "tool_version": "",
   "peer_typescript": "",
@@ -19,7 +19,7 @@
     "eresolve": true,
     "peer_warning": true,
     "legacy_peer_deps": false,
-    "log_tail": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=6.0 <6.1\" from ng-packagr@22.3.0\nnpm error node_modules/ng-packagr\nnpm error   ng-packagr@\"22.3.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-24T15_07_35_986Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-24T15_07_35_986Z-debug-0.log"
+    "log_tail": "npm error code ERESOLVE\nnpm error ERESOLVE unable to resolve dependency tree\nnpm error\nnpm error While resolving: fixture@0.0.0\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error\nnpm error Could not resolve dependency:\nnpm error peer typescript@\">=6.0 <6.1\" from ng-packagr@22.3.0\nnpm error node_modules/ng-packagr\nnpm error   ng-packagr@\"22.3.0\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-25T08_32_52_996Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-25T08_32_52_996Z-debug-0.log"
   },
   "run": {
     "ran": false,

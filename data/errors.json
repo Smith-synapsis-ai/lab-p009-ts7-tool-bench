@@ -7,7 +7,7 @@
   "typescript": "7.1.2",
   "verdict": "refuses-install",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "astro-check-does-not-currently-support-typescript-7-0-to": {
   "text": "[ERROR] [check] astro check does not currently support TypeScript 7.0. To continue using astro check, install TypeScript 6 instead.",
@@ -17,7 +17,7 @@
   "typescript": "7.1.2",
   "verdict": "refuses-install",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "fork-ts-checker-webpack-plugin-typescript-1-typescript-readconfigfile-is-not-a-function": {
   "text": "TypeError: typescript_1.typescript.readConfigFile is not a function",
@@ -27,7 +27,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "hey-api-openapi-ts-cannot-read-properties-of-undefined-reading-anykeyword": {
   "text": "TypeError: Cannot read properties of undefined (reading 'AnyKeyword')",
@@ -37,7 +37,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "madge-cannot-read-properties-of-undefined-reading-cjs": {
   "text": "TypeError: Cannot read properties of undefined (reading 'Cjs')",
@@ -47,7 +47,7 @@
   "typescript": "7.1.2",
   "verdict": "refuses-install",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "microbundle-cannot-read-properties-of-undefined-reading-fileexists": {
   "text": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
@@ -57,7 +57,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "nestjs-cli-the-installed-typescript-version-does-not-expose-the": {
   "text": "Error The installed TypeScript version (7.1.2) does not expose the programmatic compiler API that the Nest CLI requires. TypeScript 7 moved that API to new entry points, which the CLI doesn't support yet. Please install TypeScript 6 (e.g. \"npm i -D typescript@^6\").",
@@ -67,7 +67,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "ng-packagr-typescript-1-default-createmoduleresolutioncache-is-not-a-function": {
   "text": "TypeError: typescript_1.default.createModuleResolutionCache is not a function",
@@ -77,7 +77,7 @@
   "typescript": "7.1.2",
   "verdict": "refuses-install",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "nx-js-nx-cannot-read-properties-of-undefined-reading-readfile": {
   "text": "NX Cannot read properties of undefined (reading 'readFile')",
@@ -97,7 +97,7 @@
   "typescript": "7.1.2",
   "verdict": "refuses-install",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "pkgroll-rollup-plugin-dts-requires-the-typescript-compiler-api": {
   "text": "Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.",
@@ -107,7 +107,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "react-docgen-typescript-cannot-read-properties-of-undefined-reading-react": {
   "text": "TypeError: Cannot read properties of undefined (reading 'React')",
@@ -117,7 +117,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "rollup-plugin-dts-requires-the-typescript-compiler-api-the-installed-typescript": {
   "text": "[!] Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.",
@@ -127,7 +127,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "rollup-plugin-typescript-cannot-read-properties-of-undefined-reading-es2015": {
   "text": "[!] TypeError: Cannot read properties of undefined (reading 'ES2015')",
@@ -137,7 +137,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "rollup-plugin-typescript2-tsmodule-createdocumentregistry-is-not-a-function": {
   "text": "[!] TypeError: tsModule.createDocumentRegistry is not a function",
@@ -147,7 +147,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "stryker-typescript-checker-error-an-error-occurred-during-initialization-of-the": {
   "text": "StrykerError: Error: An error occurred during initialization of the \"typescript\" checker. Inner error: TypeError: Cannot read properties of undefined (reading 'fileExists')",
@@ -157,7 +157,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "svelte-check-no-svelte-file-is-part-of-the-typescript": {
   "text": "SvelteCheckTs7Error: No Svelte file is part of the TypeScript program of ./tsconfig.json, and it doesn't have a \"contentMappers\" entry, so TypeScript 7 doesn't check Svelte files.",
@@ -167,7 +167,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "swc-node-register-cannot-read-properties-of-undefined-reading-js": {
   "text": "TypeError: Cannot read properties of undefined (reading 'Js')",
@@ -177,7 +177,7 @@
   "typescript": "7.1.2",
   "verdict": "refuses-install",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "ts-api-utils-cannot-read-properties-of-undefined-reading-intrinsic": {
   "text": "TypeError: Cannot read properties of undefined (reading 'Intrinsic')",
@@ -187,7 +187,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "ts-jest-the-typescript-compiler-typescript-does-not-expose-the": {
   "text": "The TypeScript compiler \"typescript\" (version 7.1.2) does not expose the JavaScript compiler API required by ts-jest. To use TypeScript 7 for project type-checking, install it as \"@typescript/native\" and alias \"@typescript/typescript6\" as \"typescript\" for ts-jest.",
@@ -197,7 +197,7 @@
   "typescript": "7.1.2",
   "verdict": "refuses-install",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "ts-node-cannot-read-properties-of-undefined-reading-fileexists": {
   "text": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
@@ -207,7 +207,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "ts-node-dev-cannot-read-properties-of-undefined-reading-fileexists": {
   "text": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
@@ -217,7 +217,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "ts-patch-cannot-read-properties-of-undefined-reading-linefeed": {
   "text": "TypeError: Cannot read properties of undefined (reading 'LineFeed')",
@@ -227,7 +227,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "ts-unused-exports-cannot-read-properties-of-undefined-reading-unknown": {
   "text": "TypeError: Cannot read properties of undefined (reading 'Unknown')",
@@ -237,7 +237,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "tsup-rollup-plugin-dts-requires-the-typescript-compiler-api": {
   "text": "Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.",
@@ -247,7 +247,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "typedoc-cannot-read-properties-of-undefined-reading-propertydeclaration": {
   "text": "TypeError: Cannot read properties of undefined (reading 'PropertyDeclaration')",
@@ -257,7 +257,7 @@
   "typescript": "7.1.2",
   "verdict": "refuses-install",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "typescript-eslint-does-not-support-ts-7-0": {
   "text": "typescript-eslint does not support TS 7.0.",
@@ -267,7 +267,7 @@
   "typescript": "7.1.2",
   "verdict": "refuses-install",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "typescript-language-server-request-initialize-failed-with-message-the-typescript-of": {
   "text": "Error: Request initialize failed with message: The TypeScript of the workspace (TypeScript 7.1.2 at \"./node_modules/typescript/lib\") provides no tsserver.js. No other valid TypeScript installation was found. Exiting.",
@@ -277,7 +277,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "typescript-transform-paths-cannot-read-properties-of-undefined-reading-linefeed": {
   "text": "TypeError: Cannot read properties of undefined (reading 'LineFeed')",
@@ -287,7 +287,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "typescript-vfs-ts-getdefaultcompileroptions-is-not-a-function": {
   "text": "TypeError: ts.getDefaultCompilerOptions is not a function",
@@ -297,7 +297,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "unbuild-rollup-plugin-dts-requires-the-typescript-compiler-api": {
   "text": "Error: rollup-plugin-dts requires the TypeScript compiler API. The installed typescript@7.1.2 does not provide it, and the `@typescript/typescript6` fallback is not installed.",
@@ -307,7 +307,7 @@
   "typescript": "7.1.2",
   "verdict": "refuses-install",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "vercel-ncc-cannot-read-properties-of-undefined-reading-fileexists": {
   "text": "TypeError: Cannot read properties of undefined (reading 'fileExists')",
@@ -317,7 +317,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "vite-plugin-dts-unplugin-dts-the-installed-typescript-package-does-not": {
   "text": "Error: [unplugin-dts] The installed \"typescript\" package does not provide the JavaScript Compiler API (this happens with TypeScript 7+), and the fallback \"@typescript/typescript6\" was not found.",
@@ -327,7 +327,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "vitejs-plugin-vue-no-fs-option-provided-to-compilescript-in-non": {
   "text": "Error: [@vue/compiler-sfc] No fs option provided to `compileScript` in non-Node environment. File system access is required for resolving imported types.",
@@ -337,7 +337,7 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  },
  "vue-tsc-package-subpath-is-not-defined-by-exports-in": {
   "text": "Error [ERR_PACKAGE_PATH_NOT_EXPORTED]: Package subpath './lib/tsc' is not defined by \"exports\" in ./node_modules/typescript/package.json",
@@ -347,6 +347,6 @@
   "typescript": "7.1.2",
   "verdict": "crashes",
   "first_seen": "2026-12-22",
-  "last_seen": "2026-12-24"
+  "last_seen": "2026-12-25"
  }
 }

@@ -1,7 +1,7 @@
 {
   "slug": "stryker-typescript-checker",
   "mode": "alias",
-  "at": "2026-12-24T15:08:09Z",
+  "at": "2026-12-25T08:33:23Z",
   "package": "@stryker-mutator/typescript-checker",
   "tool_version": "10.2.0",
   "peer_typescript": ">=3.6",

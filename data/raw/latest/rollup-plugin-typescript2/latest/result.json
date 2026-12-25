@@ -1,7 +1,7 @@
 {
   "slug": "rollup-plugin-typescript2",
   "mode": "latest",
-  "at": "2026-12-24T15:07:58Z",
+  "at": "2026-12-25T08:33:04Z",
   "package": "rollup-plugin-typescript2",
   "tool_version": "0.37.0",
   "peer_typescript": ">=2.4.0",
@@ -32,13 +32,13 @@
   "run": {
     "ran": true,
     "exit": 1,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [
       "dist/index.js",
       "dist/index.d.ts",
       "dist/answer.d.ts:/doubled: number/"
     ],
-    "log_tail": "\u001b[1m\u001b[31m[!] \u001b[1mTypeError: tsModule.createDocumentRegistry is not a function\u001b[22m\u001b[1m\u001b[39m\u001b[22m\n\u001b[2m    at typescript (/tmp/tmp.rCRfluTrcV/node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:28019:33)\n    at file:///tmp/tmp.rCRfluTrcV/rollup.config.mjs?6697189a-e771-4a1c-a702-da9c817f2bd1:3:90\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async getConfigFileExport (/tmp/tmp.rCRfluTrcV/node_modules/rollup/dist/shared/setEnvironment.js:481:17)\n    at async Object.loadConfigFile (/tmp/tmp.rCRfluTrcV/node_modules/rollup/dist/shared/setEnvironment.js:435:59)\n    at async getConfigs (/tmp/tmp.rCRfluTrcV/node_modules/rollup/dist/bin/rollup:2047:39)\n    at async runRollup (/tmp/tmp.rCRfluTrcV/node_modules/rollup/dist/bin/rollup:1956:43)\u001b[22m\n\n\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory"
+    "log_tail": "\u001b[1m\u001b[31m[!] \u001b[1mTypeError: tsModule.createDocumentRegistry is not a function\u001b[22m\u001b[1m\u001b[39m\u001b[22m\n\u001b[2m    at typescript (/tmp/tmp.ci2PW1DxXm/node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:28019:33)\n    at file:///tmp/tmp.ci2PW1DxXm/rollup.config.mjs?af3c8375-c83c-4a05-8e56-a3808827e0fb:3:90\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async getConfigFileExport (/tmp/tmp.ci2PW1DxXm/node_modules/rollup/dist/shared/setEnvironment.js:481:17)\n    at async Object.loadConfigFile (/tmp/tmp.ci2PW1DxXm/node_modules/rollup/dist/shared/setEnvironment.js:435:59)\n    at async getConfigs (/tmp/tmp.ci2PW1DxXm/node_modules/rollup/dist/bin/rollup:2047:39)\n    at async runRollup (/tmp/tmp.ci2PW1DxXm/node_modules/rollup/dist/bin/rollup:1956:43)\u001b[22m\n\n\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory"
   },
   "pass": false
 }
