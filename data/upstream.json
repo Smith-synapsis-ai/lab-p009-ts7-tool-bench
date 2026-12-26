@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T08:58:37Z",
+  "checked_at": "2026-12-26T14:53:31Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -76,8 +76,8 @@
         "summary": "Install the TypeScript 6 compatibility package under the name typescript and TypeScript 7 as @typescript/native; do not force the install with --legacy-peer-deps."
       },
       "npm": {
-        "latest": "29.4.15",
-        "published": "2026-10-15",
+        "latest": "29.4.16",
+        "published": "2026-12-26",
         "peer_typescript": ">=4.3 <7",
         "dep_typescript": null,
         "peer_admits_ts7": false,
@@ -568,7 +568,7 @@
         "package": "tsdown",
         "tag": "latest",
         "why": "the replacement suggested by tsup's maintainers",
-        "version": "0.23.12",
+        "version": "0.23.13",
         "peer_typescript": "^5.0.0 || ^6.0.0 || ^7.0.0"
       }
     },
@@ -611,8 +611,8 @@
         "summary": "For declaration files made with TypeScript 7, install 7.1 or later; the 7.0 backend is deprecated and the tsgo generator is experimental."
       },
       "npm": {
-        "latest": "0.23.12",
-        "published": "2026-12-23",
+        "latest": "0.23.13",
+        "published": "2026-12-26",
         "peer_typescript": "^5.0.0 || ^6.0.0 || ^7.0.0",
         "dep_typescript": null,
         "peer_admits_ts7": true,
@@ -649,7 +649,7 @@
       },
       "ts7_ready_release": {
         "tag": "latest",
-        "version": "0.23.12",
+        "version": "0.23.13",
         "evidence": "peer range includes 7; TypeScript 7 support was added in 0.22.5",
         "evidence_url": "https://github.com/rolldown/tsdown/releases/tag/v0.22.5"
       },
@@ -874,8 +874,8 @@
         "summary": "With TypeScript 7.1, the alpha of Vue Language Tools 4 lets tsc check .vue files through @vue/content-mapper instead of vue-tsc; on TypeScript 5 or 6, stay on version 3."
       },
       "npm": {
-        "latest": "3.4.4",
-        "published": "2026-12-20",
+        "latest": "3.4.5",
+        "published": "2026-12-26",
         "peer_typescript": ">=5.0.0",
         "dep_typescript": null,
         "peer_admits_ts7": true,
@@ -1268,7 +1268,7 @@
         "title": "feat(compiler): support TypeScript 7.1 with watch mode, paths and plugins",
         "kind": "pull request",
         "state": "open",
-        "reactions": 0,
+        "reactions": 2,
         "comments": 6,
         "updated": "2026-12-24",
         "draft": true
