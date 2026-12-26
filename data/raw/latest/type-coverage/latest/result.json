@@ -1,7 +1,7 @@
 {
   "slug": "type-coverage",
   "mode": "latest",
-  "at": "2026-12-26T08:59:37Z",
+  "at": "2026-12-26T14:28:42Z",
   "package": "type-coverage",
   "tool_version": "2.31.3",
   "peer_typescript": "",
@@ -32,9 +32,9 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
-    "log_tail": "/tmp/tmp.0yLeF3WPvG/src/index.ts:3:14: loose\n(2 / 3) 66.66%\ntype-coverage success."
+    "log_tail": "/tmp/tmp.Kf8uGLlypo/src/index.ts:3:14: loose\n(2 / 3) 66.66%\ntype-coverage success."
   },
   "pass": true
 }

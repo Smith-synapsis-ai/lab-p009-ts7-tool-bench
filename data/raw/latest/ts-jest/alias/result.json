@@ -1,9 +1,9 @@
 {
   "slug": "ts-jest",
   "mode": "alias",
-  "at": "2026-12-26T08:59:33Z",
+  "at": "2026-12-26T14:28:27Z",
   "package": "ts-jest",
-  "tool_version": "29.4.15",
+  "tool_version": "29.4.16",
   "peer_typescript": ">=4.3 <7",
   "typescript": {
     "name": "@typescript/typescript6",
@@ -23,7 +23,7 @@
   "command": "npx jest --ci",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -32,9 +32,9 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "missing": [],
-    "log_tail": "PASS src/answer.test.ts\n  ✓ answer is typed and doubled (2 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        1.196 s\nRan all test suites."
+    "log_tail": "PASS src/answer.test.ts\n  ✓ answer is typed and doubled (1 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        1.296 s\nRan all test suites."
   },
   "pass": true
 }

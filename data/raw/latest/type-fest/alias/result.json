@@ -1,7 +1,7 @@
 {
   "slug": "type-fest",
   "mode": "alias",
-  "at": "2026-12-26T08:59:50Z",
+  "at": "2026-12-26T14:28:52Z",
   "package": "type-fest",
   "tool_version": "6.0.3",
   "peer_typescript": "",
@@ -23,11 +23,11 @@
   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.json && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 4 packages in 526ms"
+    "log_tail": "\nadded 4 packages in 484ms"
   },
   "run": {
     "ran": true,

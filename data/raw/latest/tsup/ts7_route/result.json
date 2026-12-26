@@ -1,7 +1,7 @@
 {
   "slug": "tsup",
   "mode": "ts7_route",
-  "at": "2026-12-26T08:59:40Z",
+  "at": "2026-12-26T14:28:44Z",
   "package": "tsup",
   "tool_version": "9.0.0",
   "peer_typescript": ">=4.5.0",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 50 packages in 966ms"
+    "log_tail": "\nadded 50 packages in 1s"
   },
   "run": {
     "ran": true,
@@ -36,7 +36,7 @@
     "missing": [
       "dist/index.d.mts:/doubled: number/"
     ],
-    "log_tail": "\u001b[34mCLI\u001b[39m Building entry: src/index.ts\n\u001b[34mCLI\u001b[39m Using tsconfig: tsconfig.json\n\u001b[34mCLI\u001b[39m tsup v9.0.0\n\u001b[34mCLI\u001b[39m Target: es2022\n\u001b[34mESM\u001b[39m Build start\n\u001b[32mESM\u001b[39m \u001b[1mdist/index.mjs \u001b[22m\u001b[32m148.00 B\u001b[39m\n\u001b[32mESM\u001b[39m ⚡️ Build success in 11ms\n\nnode:internal/event_target:1152\n  process.nextTick(() => { throw err; });\n                           ^\nTypeError [Error]: _typescript2.default.parseJsonConfigFileContent is not a function\n    at parseCompilerOptions (/tmp/tmp.QG6giTNygy/node_modules/tsup/dist/rollup.js:9978:44)\n    at getRollupConfig (/tmp/tmp.QG6giTNygy/node_modules/tsup/dist/rollup.js:9988:27)\n    at startRollup (/tmp/tmp.QG6giTNygy/node_modules/tsup/dist/rollup.js:10135:24)\n    at MessagePort.<anonymous> (/tmp/tmp.QG6giTNygy/node_modules/tsup/dist/rollup.js:10155:3)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:872:20)\n    at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)\n\nNode.js v26.13.1\n\n--- dist/index.d.mts\ncat: dist/index.d.mts: No such file or directory"
+    "log_tail": "\u001b[34mCLI\u001b[39m Building entry: src/index.ts\n\u001b[34mCLI\u001b[39m Using tsconfig: tsconfig.json\n\u001b[34mCLI\u001b[39m tsup v9.0.0\n\u001b[34mCLI\u001b[39m Target: es2022\n\u001b[34mESM\u001b[39m Build start\n\u001b[32mESM\u001b[39m \u001b[1mdist/index.mjs \u001b[22m\u001b[32m148.00 B\u001b[39m\n\u001b[32mESM\u001b[39m ⚡️ Build success in 12ms\n\nnode:internal/event_target:1152\n  process.nextTick(() => { throw err; });\n                           ^\nTypeError [Error]: _typescript2.default.parseJsonConfigFileContent is not a function\n    at parseCompilerOptions (/tmp/tmp.GvM2yUBzPl/node_modules/tsup/dist/rollup.js:9978:44)\n    at getRollupConfig (/tmp/tmp.GvM2yUBzPl/node_modules/tsup/dist/rollup.js:9988:27)\n    at startRollup (/tmp/tmp.GvM2yUBzPl/node_modules/tsup/dist/rollup.js:10135:24)\n    at MessagePort.<anonymous> (/tmp/tmp.GvM2yUBzPl/node_modules/tsup/dist/rollup.js:10155:3)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:872:20)\n    at MessagePort.<anonymous> (node:internal/per_context/messageport:23:28)\n\nNode.js v26.13.1\n\n--- dist/index.d.mts\ncat: dist/index.d.mts: No such file or directory"
   },
   "pass": false
 }

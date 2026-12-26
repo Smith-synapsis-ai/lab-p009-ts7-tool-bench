@@ -1,7 +1,7 @@
 {
   "slug": "tsx",
   "mode": "alias",
-  "at": "2026-12-26T08:59:41Z",
+  "at": "2026-12-26T14:28:37Z",
   "package": "tsx",
   "tool_version": "4.23.16",
   "peer_typescript": "",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 5 packages in 703ms"
+    "log_tail": "\nadded 5 packages in 780ms"
   },
   "run": {
     "ran": true,

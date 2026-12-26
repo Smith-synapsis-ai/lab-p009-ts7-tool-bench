@@ -1,7 +1,7 @@
 {
   "slug": "protobuf-ts",
   "mode": "alias",
-  "at": "2026-12-26T08:59:03Z",
+  "at": "2026-12-26T14:27:59Z",
   "package": "@protobuf-ts/plugin",
   "tool_version": "2.11.1",
   "peer_typescript": "",

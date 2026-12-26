@@ -1,7 +1,7 @@
 {
   "slug": "vitejs-plugin-vue",
   "mode": "alias",
-  "at": "2026-12-26T09:00:02Z",
+  "at": "2026-12-26T14:29:02Z",
   "package": "@vitejs/plugin-vue",
   "tool_version": "6.1.2",
   "peer_typescript": "",
@@ -27,14 +27,14 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 37 packages in 1s"
+    "log_tail": "\nadded 37 packages in 2s"
   },
   "run": {
     "ran": true,
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "\u001b[36mvite v8.4.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 4 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.mjs  0.48 kB │ gzip: 0.31 kB\n\n\u001b[32m✓ built in 199ms\u001b[39m\n\n--- dist/index.mjs\nimport { createElementBlock, defineComponent, normalizeClass, openBlock, toDisplayString } from \"vue\";\n// src/App.vue\nvar App_default = /*@__PURE__*/ defineComponent({\n\t__name: \"App\",\n\tprops: {\n\t\tlabel: {},\n\t\tstrong: { type: Boolean }\n\t},\n\tsetup(__props) {\n\t\tconst props = __props;\n\t\treturn (_ctx, _cache) => {\n\t\t\treturn openBlock(), createElementBlock(\"p\", { class: normalizeClass({ strong: props.strong }) }, toDisplayString(props.label), 3);\n\t\t};\n\t}\n});\nexport { App_default as App };"
+    "log_tail": "\u001b[36mvite v8.4.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 4 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.mjs  0.48 kB │ gzip: 0.31 kB\n\n\u001b[32m✓ built in 273ms\u001b[39m\n\n--- dist/index.mjs\nimport { createElementBlock, defineComponent, normalizeClass, openBlock, toDisplayString } from \"vue\";\n// src/App.vue\nvar App_default = /*@__PURE__*/ defineComponent({\n\t__name: \"App\",\n\tprops: {\n\t\tlabel: {},\n\t\tstrong: { type: Boolean }\n\t},\n\tsetup(__props) {\n\t\tconst props = __props;\n\t\treturn (_ctx, _cache) => {\n\t\t\treturn openBlock(), createElementBlock(\"p\", { class: normalizeClass({ strong: props.strong }) }, toDisplayString(props.label), 3);\n\t\t};\n\t}\n});\nexport { App_default as App };"
   },
   "pass": true
 }

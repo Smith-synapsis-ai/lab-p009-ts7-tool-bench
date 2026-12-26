@@ -1,7 +1,7 @@
 {
   "slug": "tsd",
   "mode": "alias",
-  "at": "2026-12-26T08:59:42Z",
+  "at": "2026-12-26T14:28:48Z",
   "package": "tsd",
   "tool_version": "0.33.0",
   "peer_typescript": "",
@@ -40,12 +40,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 120 packages in 925ms"
+    "log_tail": "\nadded 120 packages in 2s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 3,
     "missing": [],
     "log_tail": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx tsd --files wrong.test-d.ts\n\n  wrong.test-d.ts:4:19\n  ✖  4:19  Argument of type number is not assignable to parameter of type string.  \n\n  1 error\n\n--- exit 1"
   },

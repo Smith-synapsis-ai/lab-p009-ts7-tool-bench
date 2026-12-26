@@ -1,7 +1,7 @@
 {
   "slug": "typescript-transform-paths",
   "mode": "alias",
-  "at": "2026-12-26T08:59:48Z",
+  "at": "2026-12-26T14:28:48Z",
   "package": "typescript-transform-paths",
   "tool_version": "4.0.0",
   "peer_typescript": ">=5",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 29 packages in 566ms"
+    "log_tail": "\nadded 29 packages in 754ms"
   },
   "run": {
     "ran": true,
@@ -38,7 +38,7 @@
       "dist/index.d.ts",
       "output:/fixture-ok 42/"
     ],
-    "log_tail": "[!] [PackageError]: Could not find typescript package from /tmp/tmp.oAnsthtx8c\n/tmp/tmp.oAnsthtx8c/node_modules/ts-patch/ts-package.js:70\n    throw new system_1.PackageError(`Could not find typescript package from ${dir}`);\n    ^\n\nPackageError: Could not find typescript package from /tmp/tmp.oAnsthtx8c/node_modules/typescript/lib/typescript.js\n    at getTsPackage (/tmp/tmp.oAnsthtx8c/node_modules/ts-patch/ts-package.js:70:11)\n    at getLiveTypeScriptPackage (/tmp/tmp.oAnsthtx8c/node_modules/ts-patch/module/get-live-module.js:24:42)\n    at Object.runLiveShim (/tmp/tmp.oAnsthtx8c/node_modules/ts-patch/module/run-live-shim.js:17:70)\n    at Object.<anonymous> (/tmp/tmp.oAnsthtx8c/node_modules/ts-patch/compiler/tsc.js:1:22)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n\nNode.js v26.13.1"
+    "log_tail": "[!] [PackageError]: Could not find typescript package from /tmp/tmp.E7FNuRGu1d\n/tmp/tmp.E7FNuRGu1d/node_modules/ts-patch/ts-package.js:70\n    throw new system_1.PackageError(`Could not find typescript package from ${dir}`);\n    ^\n\nPackageError: Could not find typescript package from /tmp/tmp.E7FNuRGu1d/node_modules/typescript/lib/typescript.js\n    at getTsPackage (/tmp/tmp.E7FNuRGu1d/node_modules/ts-patch/ts-package.js:70:11)\n    at getLiveTypeScriptPackage (/tmp/tmp.E7FNuRGu1d/node_modules/ts-patch/module/get-live-module.js:24:42)\n    at Object.runLiveShim (/tmp/tmp.E7FNuRGu1d/node_modules/ts-patch/module/run-live-shim.js:17:70)\n    at Object.<anonymous> (/tmp/tmp.E7FNuRGu1d/node_modules/ts-patch/compiler/tsc.js:1:22)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

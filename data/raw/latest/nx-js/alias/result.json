@@ -1,7 +1,7 @@
 {
   "slug": "nx-js",
   "mode": "alias",
-  "at": "2026-12-26T08:59:09Z",
+  "at": "2026-12-26T14:28:10Z",
   "package": "@nx/js",
   "tool_version": "24.2.1",
   "peer_typescript": "^5.9.0 || ^6.0.0",
@@ -23,18 +23,18 @@
   "command": "NX_DAEMON=false NX_NO_CLOUD=true npx nx build answer --skip-nx-cache --outputStyle=static",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 265 packages in 3s"
+    "log_tail": "\nadded 265 packages in 4s"
   },
   "run": {
     "ran": true,
     "exit": 0,
     "seconds": 3,
     "missing": [],
-    "log_tail": "\n::group::✅ \u001b[2m> \u001b[22m\u001b[2mnx run\u001b[22m answer:build\n\nCompiling TypeScript files for project \"answer\"...\nDone compiling TypeScript files for project \"answer\".\n::endgroup::\n\n\u001b[2m\u001b[32m\u001b[39m\u001b[22m\n\n\u001b[7m\u001b[1m\u001b[32m NX \u001b[39m\u001b[22m\u001b[27m  \u001b[32mSuccessfully ran target \u001b[1mbuild\u001b[22m for project answer\u001b[39m\n\n\n  Run duration:      1.3s\n  Cache:             Skipped (--skip-nx-cache)\n  Critical path:     1.3s (1 task)\n  Recoverable time:  <1ms\n\n--- dist/libs/answer/src/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\n--- second step, a deliberate mistake that must be reported: NX_DAEMON=false NX_NO_CLOUD=true npx nx run answer:build-bad --skip-nx-cache --outputStyle=static\n\n::group::❌ \u001b[2m> \u001b[22m\u001b[2mnx run\u001b[22m answer:build-bad\n\nCompiling TypeScript files for project \"answer\"...\n\u001b[1m\u001b[31m\u001b[96mlibs/answer/bad/index.ts\u001b[0m:\u001b[93m1\u001b[0m:\u001b[93m14\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2322: \u001b[0mType 'string' is not assignable to type 'number'.\n\n\u001b[7m1\u001b[0m export const wrong: number = \"not a number\";\n\u001b[7m \u001b[0m \u001b[91m             ~~~~~\u001b[0m\n\u001b[39m\u001b[22m\n::endgroup::\n\n\u001b[2m\u001b[31m\u001b[39m\u001b[22m\n\n\u001b[7m\u001b[1m\u001b[31m NX \u001b[39m\u001b[22m\u001b[27m  \u001b[31mRunning target \u001b[1mbuild-bad\u001b[22m for project answer failed\u001b[39m\n\n\u001b[2mFailed tasks:\u001b[22m\n\n\u001b[2m-\u001b[22m answer:build-bad\n\n\u001b[2mHint: run the command with\u001b[22m --verbose \u001b[2mfor more details.\u001b[22m\n\n  Run duration:      1.1s\n  Cache:             Skipped (--skip-nx-cache)\n  Critical path:     1.1s (1 task)\n  Recoverable time:  <1ms\n--- exit 1"
+    "log_tail": "\n::group::✅ \u001b[2m> \u001b[22m\u001b[2mnx run\u001b[22m answer:build\n\nCompiling TypeScript files for project \"answer\"...\nDone compiling TypeScript files for project \"answer\".\n::endgroup::\n\n\u001b[2m\u001b[32m\u001b[39m\u001b[22m\n\n\u001b[7m\u001b[1m\u001b[32m NX \u001b[39m\u001b[22m\u001b[27m  \u001b[32mSuccessfully ran target \u001b[1mbuild\u001b[22m for project answer\u001b[39m\n\n\n  Run duration:      1.6s\n  Cache:             Skipped (--skip-nx-cache)\n  Critical path:     1.6s (1 task)\n  Recoverable time:  <1ms\n\n--- dist/libs/answer/src/answer.d.ts\nexport interface Answer {\n    label: string;\n    value: number;\n}\nexport declare function answer(value: number): {\n    doubled: number;\n    label: string;\n    value: number;\n};\n\n--- second step, a deliberate mistake that must be reported: NX_DAEMON=false NX_NO_CLOUD=true npx nx run answer:build-bad --skip-nx-cache --outputStyle=static\n\n::group::❌ \u001b[2m> \u001b[22m\u001b[2mnx run\u001b[22m answer:build-bad\n\nCompiling TypeScript files for project \"answer\"...\n\u001b[1m\u001b[31m\u001b[96mlibs/answer/bad/index.ts\u001b[0m:\u001b[93m1\u001b[0m:\u001b[93m14\u001b[0m - \u001b[91merror\u001b[0m\u001b[90m TS2322: \u001b[0mType 'string' is not assignable to type 'number'.\n\n\u001b[7m1\u001b[0m export const wrong: number = \"not a number\";\n\u001b[7m \u001b[0m \u001b[91m             ~~~~~\u001b[0m\n\u001b[39m\u001b[22m\n::endgroup::\n\n\u001b[2m\u001b[31m\u001b[39m\u001b[22m\n\n\u001b[7m\u001b[1m\u001b[31m NX \u001b[39m\u001b[22m\u001b[27m  \u001b[31mRunning target \u001b[1mbuild-bad\u001b[22m for project answer failed\u001b[39m\n\n\u001b[2mFailed tasks:\u001b[22m\n\n\u001b[2m-\u001b[22m answer:build-bad\n\n\u001b[2mHint: run the command with\u001b[22m --verbose \u001b[2mfor more details.\u001b[22m\n\n  Run duration:      1.6s\n  Cache:             Skipped (--skip-nx-cache)\n  Critical path:     1.6s (1 task)\n  Recoverable time:  <1ms\n--- exit 1"
   },
   "pass": true
 }

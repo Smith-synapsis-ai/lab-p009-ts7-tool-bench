@@ -1,7 +1,7 @@
 {
   "slug": "ts-node-dev",
   "mode": "latest",
-  "at": "2026-12-26T08:59:30Z",
+  "at": "2026-12-26T14:28:23Z",
   "package": "ts-node-dev",
   "tool_version": "2.0.0",
   "peer_typescript": "*",
@@ -23,11 +23,11 @@
   "command": "npx ts-node-dev src/index.ts",
   "install": {
     "exit": 0,
-    "seconds": 6,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\nnpm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 68 packages in 5s"
+    "log_tail": "npm warn deprecated glob@7.2.3: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\nnpm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.\nnpm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported\n\nadded 68 packages in 4s"
   },
   "run": {
     "ran": true,
@@ -36,7 +36,7 @@
     "missing": [
       "output:/fixture-ok 42/"
     ],
-    "log_tail": "[INFO] 08:59:30 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 7.1.2)\n/tmp/tmp.mD9Q1wMzxL/node_modules/ts-node/dist/configuration.js:91\n    const { fileExists = ts.sys.fileExists, readFile = ts.sys.readFile, skipProject = index_1.DEFAULTS.skipProject, project = index_1.DEFAULTS.project, tsTrace = index_1.DEFAULTS.tsTrace, } = rawApiOptions;\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at readConfig (/tmp/tmp.mD9Q1wMzxL/node_modules/ts-node/dist/configuration.js:91:33)\n    at findAndReadConfig (/tmp/tmp.mD9Q1wMzxL/node_modules/ts-node/dist/configuration.js:50:84)\n    at create (/tmp/tmp.mD9Q1wMzxL/node_modules/ts-node/dist/index.js:146:69)\n    at Object.register (/tmp/tmp.mD9Q1wMzxL/node_modules/ts-node/dist/index.js:127:19)\n    at registerTsNode (/tmp/tmp.mD9Q1wMzxL/node_modules/ts-node-dev/lib/compiler.js:174:16)\n    at Object.init (/tmp/tmp.mD9Q1wMzxL/node_modules/ts-node-dev/lib/compiler.js:121:9)\n    at exports.runDev (/tmp/tmp.mD9Q1wMzxL/node_modules/ts-node-dev/lib/index.js:256:14)\n    at Object.<anonymous> (/tmp/tmp.mD9Q1wMzxL/node_modules/ts-node-dev/lib/bin.js:136:4)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object.<anonymous> (node:internal/modules/cjs/loader:2108:10)\n\nNode.js v26.13.1"
+    "log_tail": "[INFO] 14:28:22 ts-node-dev ver. 2.0.0 (using ts-node ver. 10.9.2, typescript ver. 7.1.2)\n/tmp/tmp.IoxClJ5MDS/node_modules/ts-node/dist/configuration.js:91\n    const { fileExists = ts.sys.fileExists, readFile = ts.sys.readFile, skipProject = index_1.DEFAULTS.skipProject, project = index_1.DEFAULTS.project, tsTrace = index_1.DEFAULTS.tsTrace, } = rawApiOptions;\n                                ^\n\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at readConfig (/tmp/tmp.IoxClJ5MDS/node_modules/ts-node/dist/configuration.js:91:33)\n    at findAndReadConfig (/tmp/tmp.IoxClJ5MDS/node_modules/ts-node/dist/configuration.js:50:84)\n    at create (/tmp/tmp.IoxClJ5MDS/node_modules/ts-node/dist/index.js:146:69)\n    at Object.register (/tmp/tmp.IoxClJ5MDS/node_modules/ts-node/dist/index.js:127:19)\n    at registerTsNode (/tmp/tmp.IoxClJ5MDS/node_modules/ts-node-dev/lib/compiler.js:174:16)\n    at Object.init (/tmp/tmp.IoxClJ5MDS/node_modules/ts-node-dev/lib/compiler.js:121:9)\n    at exports.runDev (/tmp/tmp.IoxClJ5MDS/node_modules/ts-node-dev/lib/index.js:256:14)\n    at Object.<anonymous> (/tmp/tmp.IoxClJ5MDS/node_modules/ts-node-dev/lib/bin.js:136:4)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object.<anonymous> (node:internal/modules/cjs/loader:2108:10)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

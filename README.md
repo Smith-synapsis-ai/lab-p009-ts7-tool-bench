@@ -126,7 +126,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [tRPC server (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/trpc-server/) | 11.37.2 | ✅ Passed | Nothing to fix |
 | [ts-api-utils](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-api-utils/) | 2.5.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [ts-checker-rspack-plugin](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-checker-rspack-plugin/) | 2.0.1 | ✅ Passed | Nothing to fix |
-| [ts-jest](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-jest/) | 29.4.15 | ❌ Install refused | TypeScript 6 alias |
+| [ts-jest](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-jest/) | 29.4.16 | ❌ Install refused | TypeScript 6 alias |
 | [ts-json-schema-generator](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-json-schema-generator/) | 3.0.0 | ✅ Passed | Nothing to fix |
 | [ts-loader](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-loader/) | 10.0.0 | ✅ Passed | Nothing to fix |
 | [ts-morph](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-morph/) | 29.1.1 | ✅ Passed, own TypeScript | Nothing to fix |
@@ -138,7 +138,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [tsc-alias](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsc-alias/) | 1.9.12 | ✅ Passed | Nothing to fix |
 | [tsc-watch](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsc-watch/) | 7.2.1 | ✅ Passed | Nothing to fix |
 | [tsd](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsd/) | 0.33.0 | ✅ Passed, own TypeScript | Nothing to fix |
-| [tsdown](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsdown/) | 0.23.12 | ✅ Passed | Nothing to fix |
+| [tsdown](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsdown/) | 0.23.13 | ✅ Passed | Nothing to fix |
 | [tsoa](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsoa/) | 7.0.0-rc.0 | ✅ Passed, own TypeScript | Nothing to fix |
 | [tsup](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsup/) | 9.0.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [tsx](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsx/) | 4.23.16 | ✅ Passed | Nothing to fix |
@@ -157,7 +157,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [vite-plugin-dts](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vite-plugin-dts/) | 5.1.2 | ❌ Installs, then fails | TypeScript 6 alias or adding `@typescript/typescript6` |
 | [@vitejs/plugin-vue](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vitejs-plugin-vue/) | 6.1.2 | ❌ Installs, then fails | TypeScript 6 alias |
 | [Vitest typecheck](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vitest-typecheck/) | 5.1.2 | ✅ Passed | Nothing to fix |
-| [vue-tsc](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vue-tsc/) | 3.4.4 | ❌ Installs, then fails | TypeScript 6 alias |
+| [vue-tsc](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vue-tsc/) | 3.4.5 | ❌ Installs, then fails | TypeScript 6 alias |
 | [Zod (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/zod/) | 4.6.7 | ✅ Passed | Nothing to fix |
 <!-- matrix:end -->
 

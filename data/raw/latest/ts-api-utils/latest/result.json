@@ -1,7 +1,7 @@
 {
   "slug": "ts-api-utils",
   "mode": "latest",
-  "at": "2026-12-26T08:59:23Z",
+  "at": "2026-12-26T14:28:17Z",
   "package": "ts-api-utils",
   "tool_version": "2.5.0",
   "peer_typescript": ">=4.8.4",
@@ -36,7 +36,7 @@
     "missing": [
       "output:/fixture-ok comments=1 union=2 thenable=true/"
     ],
-    "log_tail": "file:///tmp/tmp.xnWfdJxwNu/node_modules/ts-api-utils/lib/index.js:781\nvar IntrinsicTypeFlags = ts9.TypeFlags.Intrinsic ?? ts9.TypeFlags.Any | ts9.TypeFlags.Unknown | ts9.TypeFlags.String | ts9.TypeFlags.Number | ts9.TypeFlags.BigInt | ts9.TypeFlags.Boolean | ts9.TypeFlags.BooleanLiteral | ts9.TypeFlags.ESSymbol | ts9.TypeFlags.Void | ts9.TypeFlags.Undefined | ts9.TypeFlags.Null | ts9.TypeFlags.Never | ts9.TypeFlags.NonPrimitive;\n                                       ^\n\nTypeError: Cannot read properties of undefined (reading 'Intrinsic')\n    at file:///tmp/tmp.xnWfdJxwNu/node_modules/ts-api-utils/lib/index.js:781:40\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1"
+    "log_tail": "file:///tmp/tmp.59wJMSxOb2/node_modules/ts-api-utils/lib/index.js:781\nvar IntrinsicTypeFlags = ts9.TypeFlags.Intrinsic ?? ts9.TypeFlags.Any | ts9.TypeFlags.Unknown | ts9.TypeFlags.String | ts9.TypeFlags.Number | ts9.TypeFlags.BigInt | ts9.TypeFlags.Boolean | ts9.TypeFlags.BooleanLiteral | ts9.TypeFlags.ESSymbol | ts9.TypeFlags.Void | ts9.TypeFlags.Undefined | ts9.TypeFlags.Null | ts9.TypeFlags.Never | ts9.TypeFlags.NonPrimitive;\n                                       ^\n\nTypeError: Cannot read properties of undefined (reading 'Intrinsic')\n    at file:///tmp/tmp.59wJMSxOb2/node_modules/ts-api-utils/lib/index.js:781:40\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

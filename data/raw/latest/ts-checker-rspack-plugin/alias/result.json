@@ -1,7 +1,7 @@
 {
   "slug": "ts-checker-rspack-plugin",
   "mode": "alias",
-  "at": "2026-12-26T08:59:29Z",
+  "at": "2026-12-26T14:28:23Z",
   "package": "ts-checker-rspack-plugin",
   "tool_version": "2.0.1",
   "peer_typescript": ">=5.8.0",
@@ -27,14 +27,14 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 37 packages in 1s"
+    "log_tail": "\nadded 37 packages in 2s"
   },
   "run": {
     "ran": true,
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "Rspack compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 476 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx rspack build\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1m./src/bad.ts:1:14\u001b[39m\u001b[22m\n  \u001b[31m×\u001b[0m TS2322: Type 'string' is not assignable to type 'number'.\n  \u001b[2m│\u001b[0m   > 1 | export const wrong: number = \"not a number\";\n  \u001b[2m│\u001b[0m       |              ^^^^^\n  \u001b[2m│\u001b[0m     2 |\n\u001b[0m\n\nRspack compiled with \u001b[1m\u001b[31m1 error\u001b[39m\u001b[22m in 466 ms\n--- exit 1"
+    "log_tail": "Rspack compiled \u001b[1m\u001b[32msuccessfully\u001b[39m\u001b[22m in 536 ms\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx rspack build\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1m./src/bad.ts:1:14\u001b[39m\u001b[22m\n  \u001b[31m×\u001b[0m TS2322: Type 'string' is not assignable to type 'number'.\n  \u001b[2m│\u001b[0m   > 1 | export const wrong: number = \"not a number\";\n  \u001b[2m│\u001b[0m       |              ^^^^^\n  \u001b[2m│\u001b[0m     2 |\n\u001b[0m\n\nRspack compiled with \u001b[1m\u001b[31m1 error\u001b[39m\u001b[22m in 529 ms\n--- exit 1"
   },
   "pass": true
 }

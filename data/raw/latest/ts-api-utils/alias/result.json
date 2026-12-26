@@ -1,7 +1,7 @@
 {
   "slug": "ts-api-utils",
   "mode": "alias",
-  "at": "2026-12-26T08:59:24Z",
+  "at": "2026-12-26T14:28:19Z",
   "package": "ts-api-utils",
   "tool_version": "2.5.0",
   "peer_typescript": ">=4.8.4",
@@ -23,11 +23,11 @@
   "command": "node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 666ms"
+    "log_tail": "\nadded 3 packages in 549ms"
   },
   "run": {
     "ran": true,

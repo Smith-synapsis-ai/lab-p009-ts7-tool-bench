@@ -1,7 +1,7 @@
 {
   "slug": "typescript-transform-paths",
   "mode": "latest",
-  "at": "2026-12-26T08:59:47Z",
+  "at": "2026-12-26T14:28:46Z",
   "package": "typescript-transform-paths",
   "tool_version": "4.0.0",
   "peer_typescript": ">=5",
@@ -23,11 +23,11 @@
   "command": "npx ts-patch install && npx tspc -p tsconfig.json && ! grep -q '@lib' dist/index.js dist/index.d.ts && node dist/index.js",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 29 packages in 2s"
+    "log_tail": "\nadded 29 packages in 3s"
   },
   "run": {
     "ran": true,
@@ -38,7 +38,7 @@
       "dist/index.d.ts",
       "output:/fixture-ok 42/"
     ],
-    "log_tail": "/tmp/tmp.FDIcOZXvSg/node_modules/ts-patch/config.js:31\n    newLine: typescript_1.default.NewLineKind.LineFeed,\n                                              ^\n\nTypeError: Cannot read properties of undefined (reading 'LineFeed')\n    at Object.<anonymous> (/tmp/tmp.FDIcOZXvSg/node_modules/ts-patch/config.js:31:47)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (/tmp/tmp.FDIcOZXvSg/node_modules/ts-patch/patch/patch-detail.js:7:18)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1"
+    "log_tail": "/tmp/tmp.P7rpoiMDYo/node_modules/ts-patch/config.js:31\n    newLine: typescript_1.default.NewLineKind.LineFeed,\n                                              ^\n\nTypeError: Cannot read properties of undefined (reading 'LineFeed')\n    at Object.<anonymous> (/tmp/tmp.P7rpoiMDYo/node_modules/ts-patch/config.js:31:47)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n    at Object..js (node:internal/modules/cjs/loader:2108:10)\n    at Module.load (node:internal/modules/cjs/loader:1690:32)\n    at Module._load (node:internal/modules/cjs/loader:1480:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.require (node:internal/modules/cjs/loader:1713:12)\n    at require (node:internal/modules/helpers:318:16)\n    at Object.<anonymous> (/tmp/tmp.P7rpoiMDYo/node_modules/ts-patch/patch/patch-detail.js:7:18)\n    at Module._compile (node:internal/modules/cjs/loader:1968:14)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

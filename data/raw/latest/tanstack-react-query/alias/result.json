@@ -1,7 +1,7 @@
 {
   "slug": "tanstack-react-query",
   "mode": "alias",
-  "at": "2026-12-26T08:59:24Z",
+  "at": "2026-12-26T14:28:20Z",
   "package": "@tanstack/react-query",
   "tool_version": "5.108.10",
   "peer_typescript": "",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 7 packages in 871ms"
+    "log_tail": "\nadded 7 packages in 762ms"
   },
   "run": {
     "ran": true,

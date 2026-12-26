@@ -1,7 +1,7 @@
 {
   "slug": "drizzle-orm",
   "mode": "latest",
-  "at": "2026-12-26T08:58:40Z",
+  "at": "2026-12-26T14:27:41Z",
   "package": "drizzle-orm",
   "tool_version": "0.45.4",
   "peer_typescript": "",
@@ -23,11 +23,11 @@
   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.json && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 7,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 5s"
+    "log_tail": "\nadded 3 packages in 7s"
   },
   "run": {
     "ran": true,

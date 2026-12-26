@@ -1,7 +1,7 @@
 {
   "slug": "vite-plugin-checker",
   "mode": "latest",
-  "at": "2026-12-26T08:59:55Z",
+  "at": "2026-12-26T14:29:01Z",
   "package": "vite-plugin-checker",
   "tool_version": "1.2.0",
   "peer_typescript": "*",
@@ -23,18 +23,18 @@
   "command": "npx vite build && node dev-check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 5,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 23 packages in 4s"
+    "log_tail": "\nadded 23 packages in 5s"
   },
   "run": {
     "ran": true,
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "\u001b[36mvite v8.4.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 3 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.mjs  0.12 kB │ gzip: 0.12 kB\n\n\u001b[32m✓ built in 181ms\u001b[39m\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.6\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m130\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5199\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\n[TypeScript] No errors\nfixture-ok dev server checked\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx vite build\n\u001b[36mvite v8.4.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\nsrc/bad.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.\n--- exit 2"
+    "log_tail": "\u001b[36mvite v8.4.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 3 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.mjs  0.12 kB │ gzip: 0.12 kB\n\n\u001b[32m✓ built in 259ms\u001b[39m\n\n  \u001b[32m\u001b[1mVITE\u001b[22m v8.4.6\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m198\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\n\n  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5199\u001b[22m/\u001b[39m\n\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\n\n[TypeScript] No errors\nfixture-ok dev server checked\n\n--- second step, a deliberate mistake that must be reported: FIXTURE_CASE=bad npx vite build\n\u001b[36mvite v8.4.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\nsrc/bad.ts(1,14): error TS2322: Type 'string' is not assignable to type 'number'.\n--- exit 2"
   },
   "pass": true
 }

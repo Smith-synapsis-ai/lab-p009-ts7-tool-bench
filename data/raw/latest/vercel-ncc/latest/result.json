@@ -1,7 +1,7 @@
 {
   "slug": "vercel-ncc",
   "mode": "latest",
-  "at": "2026-12-26T08:59:51Z",
+  "at": "2026-12-26T14:28:53Z",
   "package": "@vercel/ncc",
   "tool_version": "0.45.1",
   "peer_typescript": "",
@@ -23,7 +23,7 @@
   "command": "npx ncc build src/index.ts -o dist && node dist/index.js",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -36,7 +36,7 @@
     "missing": [
       "output:/fixture-ok 42/"
     ],
-    "log_tail": "ncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@7.1.2 (local user-provided)\nError: Module build failed (from ./node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js):\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at findConfigFile (/tmp/tmp.WAYTxXy9RR/node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:11147)\n    at getConfigFile (/tmp/tmp.WAYTxXy9RR/node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:10386)\n    at successfulTypeScriptInstance (/tmp/tmp.WAYTxXy9RR/node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:24564)\n    at getTypeScriptInstance (/tmp/tmp.WAYTxXy9RR/node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:23974)\n    at Object.loader (/tmp/tmp.WAYTxXy9RR/node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:13217)\n    at /tmp/tmp.WAYTxXy9RR/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:2437205\n    at /tmp/tmp.WAYTxXy9RR/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:1227991\n    at _done (eval at create (/tmp/tmp.WAYTxXy9RR/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:9:1)\n    at eval (eval at create (/tmp/tmp.WAYTxXy9RR/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:34:22)"
+    "log_tail": "ncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@7.1.2 (local user-provided)\nError: Module build failed (from ./node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js):\nTypeError: Cannot read properties of undefined (reading 'fileExists')\n    at findConfigFile (/tmp/tmp.AU9vj47fUw/node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:11147)\n    at getConfigFile (/tmp/tmp.AU9vj47fUw/node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:10386)\n    at successfulTypeScriptInstance (/tmp/tmp.AU9vj47fUw/node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:24564)\n    at getTypeScriptInstance (/tmp/tmp.AU9vj47fUw/node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:23974)\n    at Object.loader (/tmp/tmp.AU9vj47fUw/node_modules/@vercel/ncc/dist/ncc/loaders/ts-loader.js.cache.js:32:13217)\n    at /tmp/tmp.AU9vj47fUw/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:2437205\n    at /tmp/tmp.AU9vj47fUw/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:1227991\n    at _done (eval at create (/tmp/tmp.AU9vj47fUw/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:9:1)\n    at eval (eval at create (/tmp/tmp.AU9vj47fUw/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:34:22)"
   },
   "pass": false
 }
