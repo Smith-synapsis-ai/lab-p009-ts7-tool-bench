@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-25T15:43:13Z",
+  "checked_at": "2026-12-26T08:58:37Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -175,8 +175,8 @@
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "8.77.1-alpha.14",
-            "published": "2026-12-24",
+            "version": "8.77.1-alpha.25",
+            "published": "2026-12-25",
             "peer_typescript": ">=4.8.4 <6.1.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
@@ -603,7 +603,7 @@
           "state": "open",
           "reactions": 4,
           "comments": 1,
-          "updated": "2026-12-25"
+          "updated": "2026-12-26"
         }
       ],
       "official_guidance": {
@@ -778,7 +778,7 @@
         "title": "[api-extractor] Plans for Typescript v7 support",
         "kind": "issue",
         "state": "open",
-        "reactions": 4,
+        "reactions": 7,
         "comments": 1,
         "updated": "2026-09-27"
       },
@@ -841,8 +841,8 @@
         "kind": "pull request",
         "state": "open",
         "reactions": 212,
-        "comments": 34,
-        "updated": "2026-12-25",
+        "comments": 35,
+        "updated": "2026-12-26",
         "draft": true
       },
       "other_issues": [
@@ -881,6 +881,14 @@
         "peer_admits_ts7": true,
         "peer_open_ended": true,
         "dist_tags": {
+          "next": {
+            "version": "3.4.5-alpha.0",
+            "published": "2026-12-26",
+            "peer_typescript": ">=5.0.0",
+            "dep_typescript": null,
+            "peer_admits_ts7": true,
+            "peer_open_ended": true
+          },
           "v3.0": {
             "version": "3.0.11",
             "published": "2026-06-08",
@@ -1410,7 +1418,7 @@
             "peer_open_ended": null
           },
           "canary": {
-            "version": "16.6.0-canary.35",
+            "version": "16.6.0-canary.36",
             "published": "2026-12-25",
             "peer_typescript": null,
             "dep_typescript": null,
@@ -1542,7 +1550,7 @@
           "state": "open",
           "reactions": 8,
           "comments": 1,
-          "updated": "2026-12-21"
+          "updated": "2026-12-25"
         },
         {
           "url": "https://github.com/TypeStrong/typedoc/issues/3128",
@@ -1611,7 +1619,7 @@
           "state": "open",
           "reactions": 9,
           "comments": 2,
-          "updated": "2026-12-23",
+          "updated": "2026-12-25",
           "draft": true
         },
         {
@@ -1631,8 +1639,8 @@
         "summary": "On 18 Dec 2026 the maintainer opened a pull request for TypeScript 7.1 and planned an alpha release in the days after; no alpha was on npm on 22 Dec."
       },
       "npm": {
-        "latest": "29.1.0",
-        "published": "2026-12-22",
+        "latest": "29.1.1",
+        "published": "2026-12-25",
         "peer_typescript": null,
         "dep_typescript": null,
         "peer_admits_ts7": null,
@@ -3305,8 +3313,8 @@
           "kind": "pull request",
           "state": "open",
           "reactions": 0,
-          "comments": 3,
-          "updated": "2026-12-21"
+          "comments": 4,
+          "updated": "2026-12-26"
         },
         {
           "url": "https://github.com/stryker-mutator/stryker-js/issues/6112",
@@ -3513,8 +3521,8 @@
         "via": [
           {
             "package": "ts-morph",
-            "version": "29.1.0",
-            "published": "2026-12-22",
+            "version": "29.1.1",
+            "published": "2026-12-25",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -3532,7 +3540,7 @@
         "title": "TypeScript 7 support (solution)",
         "kind": "issue",
         "state": "open",
-        "reactions": 57,
+        "reactions": 59,
         "comments": 24,
         "updated": "2026-12-13"
       },
@@ -3690,8 +3698,8 @@
         "summary": "A maintainer wrote that the exact TypeScript version for reading TypeScript input is intentional and that version 7 is not wanted there."
       },
       "npm": {
-        "latest": "26.1.0",
-        "published": "2026-12-23",
+        "latest": "27.0.0",
+        "published": "2026-12-26",
         "peer_typescript": null,
         "dep_typescript": null,
         "peer_admits_ts7": null,
@@ -3709,10 +3717,10 @@
         "via": [
           {
             "package": "quicktype-typescript-input",
-            "version": "26.1.0",
-            "published": "2026-12-23",
+            "version": "27.0.0",
+            "published": "2026-12-26",
             "peer_typescript": null,
-            "dep_typescript": "5.9.3",
+            "dep_typescript": null,
             "peer_admits_ts7": null,
             "peer_open_ended": null
           }
@@ -3954,8 +3962,8 @@
             "peer_open_ended": null
           },
           "next": {
-            "version": "7.2.17-dev.3",
-            "published": "2026-12-24",
+            "version": "7.2.17-dev.4",
+            "published": "2026-12-25",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -4013,8 +4021,8 @@
         "via": [
           {
             "package": "ts-morph",
-            "version": "29.1.0",
-            "published": "2026-12-22",
+            "version": "29.1.1",
+            "published": "2026-12-25",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -4356,8 +4364,8 @@
         "summary": "TypeScript versions from the last two years are covered; at the moment the documentation names 5.7 and newer."
       },
       "npm": {
-        "latest": "5.108.9",
-        "published": "2026-12-18",
+        "latest": "5.108.10",
+        "published": "2026-12-25",
         "peer_typescript": null,
         "dep_typescript": null,
         "peer_admits_ts7": null,
@@ -4399,7 +4407,7 @@
       },
       "ts7_ready_release": {
         "tag": "latest",
-        "version": "5.108.9",
+        "version": "5.108.10",
         "evidence": "the package's own type tests include TypeScript 7.1",
         "evidence_url": "https://github.com/TanStack/query/pull/11947"
       },
