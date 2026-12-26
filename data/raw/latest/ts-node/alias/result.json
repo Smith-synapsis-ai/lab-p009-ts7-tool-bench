@@ -1,7 +1,7 @@
 {
   "slug": "ts-node",
   "mode": "alias",
-  "at": "2026-12-25T15:13:23Z",
+  "at": "2026-12-26T08:59:27Z",
   "package": "ts-node",
   "tool_version": "10.9.2",
   "peer_typescript": ">=2.7",

@@ -1,7 +1,7 @@
 {
   "slug": "prettier",
   "mode": "latest",
-  "at": "2026-12-25T15:13:00Z",
+  "at": "2026-12-26T08:58:56Z",
   "package": "prettier",
   "tool_version": "3.10.3",
   "peer_typescript": "",
@@ -23,18 +23,18 @@
   "command": "npx prettier --write src/index.ts && diff src/index.ts expected.txt && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 3s"
+    "log_tail": "\nadded 3 packages in 2s"
   },
   "run": {
     "ran": true,
     "exit": 0,
     "seconds": 0,
     "missing": [],
-    "log_tail": "src/index.ts 49ms\nfixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx prettier --check broken.ts\nChecking formatting...\n[\u001b[31merror\u001b[39m] broken.ts: SyntaxError: Expression expected. (1:21)\n[\u001b[31merror\u001b[39m] > 1 | enum Size { Small = }\n[\u001b[31merror\u001b[39m]     |                     ^\n[\u001b[31merror\u001b[39m]   2 |\nError occurred when checking code style in the above file.\n--- exit 2"
+    "log_tail": "src/index.ts 57ms\nfixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx prettier --check broken.ts\nChecking formatting...\n[\u001b[31merror\u001b[39m] broken.ts: SyntaxError: Expression expected. (1:21)\n[\u001b[31merror\u001b[39m] > 1 | enum Size { Small = }\n[\u001b[31merror\u001b[39m]     |                     ^\n[\u001b[31merror\u001b[39m]   2 |\nError occurred when checking code style in the above file.\n--- exit 2"
   },
   "pass": true
 }

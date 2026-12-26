@@ -1,9 +1,9 @@
 {
   "slug": "quicktype",
   "mode": "latest",
-  "at": "2026-12-25T15:12:58Z",
+  "at": "2026-12-26T08:59:02Z",
   "package": "quicktype",
-  "tool_version": "26.1.0",
+  "tool_version": "27.0.0",
   "peer_typescript": "",
   "typescript": {
     "name": "typescript",
@@ -15,16 +15,7 @@
       "name": "typescript",
       "version": "7.1.2"
     },
-    "nested": [
-      {
-        "path": "quicktype-typescript-input/node_modules/typescript",
-        "version": "5.9.3"
-      },
-      {
-        "path": "typescript-json-schema/node_modules/typescript",
-        "version": "5.9.3"
-      }
-    ],
+    "nested": [],
     "bundled": []
   },
   "node": "v26.13.1",
@@ -32,16 +23,16 @@
   "command": "npx quicktype --src-lang typescript --lang schema --out schema.json src/types.ts && node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 5,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me\n\nadded 110 packages in 5s"
+    "log_tail": "\nadded 59 packages in 4s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 2,
+    "seconds": 0,
     "missing": [],
     "log_tail": "fixture-ok"
   },

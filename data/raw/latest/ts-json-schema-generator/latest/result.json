@@ -1,7 +1,7 @@
 {
   "slug": "ts-json-schema-generator",
   "mode": "latest",
-  "at": "2026-12-25T15:13:14Z",
+  "at": "2026-12-26T08:59:19Z",
   "package": "ts-json-schema-generator",
   "tool_version": "3.0.0",
   "peer_typescript": "",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 8 packages in 3s"
+    "log_tail": "\nadded 8 packages in 2s"
   },
   "run": {
     "ran": true,

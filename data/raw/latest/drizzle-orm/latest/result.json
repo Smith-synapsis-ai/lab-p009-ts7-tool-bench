@@ -1,7 +1,7 @@
 {
   "slug": "drizzle-orm",
   "mode": "latest",
-  "at": "2026-12-25T15:12:43Z",
+  "at": "2026-12-26T08:58:40Z",
   "package": "drizzle-orm",
   "tool_version": "0.45.4",
   "peer_typescript": "",
@@ -23,16 +23,16 @@
   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.json && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 5,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 6s"
+    "log_tail": "\nadded 3 packages in 5s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
     "log_tail": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.ts(5,82): error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Object literal may only specify known properties, and 'id' does not exist in type '{ id?: number | Placeholder<string, any> | SQL<unknown> | undefined; name: string | Placeholder<string, any> | SQL<unknown>; }[]'.\n--- exit 2"
   },

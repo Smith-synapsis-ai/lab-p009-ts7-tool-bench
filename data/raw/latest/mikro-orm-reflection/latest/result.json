@@ -1,7 +1,7 @@
 {
   "slug": "mikro-orm-reflection",
   "mode": "latest",
-  "at": "2026-12-25T15:12:37Z",
+  "at": "2026-12-26T08:58:44Z",
   "package": "@mikro-orm/reflection",
   "tool_version": "7.2.16",
   "peer_typescript": "",
@@ -28,11 +28,11 @@
   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T -p tsconfig.json && node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 6,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 38 packages in 5s"
+    "log_tail": "\nadded 38 packages in 4s"
   },
   "run": {
     "ran": true,

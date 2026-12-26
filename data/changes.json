@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-26",
+  "slug": "quicktype",
+  "to": "works",
+  "tool_version": "27.0.0",
+  "from": "own-typescript",
+  "text": "quicktype 27.0.0: changed from own-typescript to works. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-26",
+  "slug": "tanstack-react-query",
+  "to": "works",
+  "tool_version": "5.108.10",
+  "from": "works",
+  "text": "TanStack Query for React (types) 5.108.9 -> 5.108.10: result unchanged (works)."
+ },
+ {
+  "date": "2026-12-26",
+  "slug": "ts-morph",
+  "to": "own-typescript",
+  "tool_version": "29.1.1",
+  "from": "own-typescript",
+  "text": "ts-morph 29.1.0 -> 29.1.1: result unchanged (own-typescript)."
+ },
+ {
   "date": "2026-12-25",
   "slug": "vite-plugin-checker",
   "to": "works",

@@ -1,7 +1,7 @@
 {
   "slug": "unbuild",
   "mode": "latest",
-  "at": "2026-12-25T15:13:49Z",
+  "at": "2026-12-26T08:59:49Z",
   "package": "unbuild",
   "tool_version": "",
   "peer_typescript": "",
@@ -15,11 +15,11 @@
   "command": "npx unbuild",
   "install": {
     "exit": 1,
-    "seconds": 4,
+    "seconds": 1,
     "eresolve": true,
     "peer_warning": true,
     "legacy_peer_deps": false,
-    "log_tail": "npm error code ERESOLVE\nnpm error ERESOLVE could not resolve\nnpm error\nnpm error While resolving: unbuild@3.6.1\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error   peerOptional typescript@\">=5.9.2\" from mkdist@2.4.1\nnpm error   node_modules/mkdist\nnpm error     mkdist@\"^2.3.0\" from unbuild@3.6.1\nnpm error     node_modules/unbuild\nnpm error       unbuild@\"3.6.1\" from the root project\nnpm error   1 more (rollup-plugin-dts)\nnpm error\nnpm error Could not resolve dependency:\nnpm error peerOptional typescript@\"^5.9.2\" from unbuild@3.6.1\nnpm error node_modules/unbuild\nnpm error   unbuild@\"3.6.1\" from the root project\nnpm error\nnpm error Conflicting peer dependency: typescript@5.9.3\nnpm error node_modules/typescript\nnpm error   peerOptional typescript@\"^5.9.2\" from unbuild@3.6.1\nnpm error   node_modules/unbuild\nnpm error     unbuild@\"3.6.1\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-25T15_13_45_976Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-25T15_13_45_976Z-debug-0.log"
+    "log_tail": "npm error code ERESOLVE\nnpm error ERESOLVE could not resolve\nnpm error\nnpm error While resolving: unbuild@3.6.1\nnpm error Found: typescript@7.1.2\nnpm error node_modules/typescript\nnpm error   typescript@\"7.1.2\" from the root project\nnpm error   peerOptional typescript@\">=5.9.2\" from mkdist@2.4.1\nnpm error   node_modules/mkdist\nnpm error     mkdist@\"^2.3.0\" from unbuild@3.6.1\nnpm error     node_modules/unbuild\nnpm error       unbuild@\"3.6.1\" from the root project\nnpm error   1 more (rollup-plugin-dts)\nnpm error\nnpm error Could not resolve dependency:\nnpm error peerOptional typescript@\"^5.9.2\" from unbuild@3.6.1\nnpm error node_modules/unbuild\nnpm error   unbuild@\"3.6.1\" from the root project\nnpm error\nnpm error Conflicting peer dependency: typescript@5.9.3\nnpm error node_modules/typescript\nnpm error   peerOptional typescript@\"^5.9.2\" from unbuild@3.6.1\nnpm error   node_modules/unbuild\nnpm error     unbuild@\"3.6.1\" from the root project\nnpm error\nnpm error Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-26T08_59_47_055Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-26T08_59_47_055Z-debug-0.log"
   },
   "run": {
     "ran": false,

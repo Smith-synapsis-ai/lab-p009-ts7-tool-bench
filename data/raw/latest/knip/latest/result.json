@@ -1,7 +1,7 @@
 {
   "slug": "knip",
   "mode": "latest",
-  "at": "2026-12-25T15:12:31Z",
+  "at": "2026-12-26T08:58:41Z",
   "package": "knip",
   "tool_version": "6.58.0",
   "peer_typescript": "",
@@ -23,7 +23,7 @@
   "command": "npx knip --include exports --no-exit-code",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -32,7 +32,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
     "log_tail": "Unused exports (1)\nunusedHelper  src/util.ts:3:14"
   },

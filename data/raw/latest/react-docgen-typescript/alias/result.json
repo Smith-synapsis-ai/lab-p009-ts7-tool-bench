@@ -1,7 +1,7 @@
 {
   "slug": "react-docgen-typescript",
   "mode": "alias",
-  "at": "2026-12-25T15:12:53Z",
+  "at": "2026-12-26T08:59:04Z",
   "package": "react-docgen-typescript",
   "tool_version": "2.4.0",
   "peer_typescript": ">= 4.3.x",
@@ -23,16 +23,16 @@
   "command": "node check.cjs",
   "install": {
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 6 packages in 757ms"
+    "log_tail": "\nadded 6 packages in 935ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
     "log_tail": "fixture-ok Button label:string size:\"small\" | \"large\" | undefined"
   },

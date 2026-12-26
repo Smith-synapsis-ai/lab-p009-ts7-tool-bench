@@ -1,7 +1,7 @@
 {
   "slug": "dependency-cruiser",
   "mode": "alias",
-  "at": "2026-12-25T15:12:35Z",
+  "at": "2026-12-26T08:58:48Z",
   "package": "dependency-cruiser",
   "tool_version": "18.9.1",
   "peer_typescript": "",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 45 packages in 721ms"
+    "log_tail": "\nadded 45 packages in 762ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "src/index.ts → src/types.ts"
   },

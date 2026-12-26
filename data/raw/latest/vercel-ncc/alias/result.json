@@ -1,7 +1,7 @@
 {
   "slug": "vercel-ncc",
   "mode": "alias",
-  "at": "2026-12-25T15:13:51Z",
+  "at": "2026-12-26T08:59:54Z",
   "package": "@vercel/ncc",
   "tool_version": "0.45.1",
   "peer_typescript": "",
@@ -27,14 +27,14 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 539ms"
+    "log_tail": "\nadded 3 packages in 605ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
     "seconds": 1,
     "missing": [],
-    "log_tail": "ncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@6.0.3 (local user-provided)\n2kB  dist/index.js\n2kB  [901ms] - ncc 0.45.1\nfixture-ok 42\n\n--- second step, a deliberate mistake that must be reported: cd bad && npx ncc build index.ts -o dist\nncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@6.0.3 (local user-provided)\nError: [tsl] ERROR in /tmp/tmp.Q1lzgEC9an/bad/index.ts(1,14)\n      TS2322: Type 'string' is not assignable to type 'number'.\n    at /tmp/tmp.Q1lzgEC9an/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:2437205\n    at /tmp/tmp.Q1lzgEC9an/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:1227991\n    at _done (eval at create (/tmp/tmp.Q1lzgEC9an/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:9:1)\n    at eval (eval at create (/tmp/tmp.Q1lzgEC9an/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:34:22)\n--- exit 1"
+    "log_tail": "ncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@6.0.3 (local user-provided)\n2kB  dist/index.js\n2kB  [870ms] - ncc 0.45.1\nfixture-ok 42\n\n--- second step, a deliberate mistake that must be reported: cd bad && npx ncc build index.ts -o dist\nncc: Version 0.45.1\nncc: Compiling file index.js into CJS\nncc: Using typescript@6.0.3 (local user-provided)\nError: [tsl] ERROR in /tmp/tmp.JC9x2WVzXd/bad/index.ts(1,14)\n      TS2322: Type 'string' is not assignable to type 'number'.\n    at /tmp/tmp.JC9x2WVzXd/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:2437205\n    at /tmp/tmp.JC9x2WVzXd/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:1227991\n    at _done (eval at create (/tmp/tmp.JC9x2WVzXd/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:9:1)\n    at eval (eval at create (/tmp/tmp.JC9x2WVzXd/node_modules/@vercel/ncc/dist/ncc/index.js.cache.js:21:116642), <anonymous>:34:22)\n--- exit 1"
   },
   "pass": true
 }

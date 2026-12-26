@@ -1,7 +1,7 @@
 {
   "slug": "astro-check",
   "mode": "forced",
-  "at": "2026-12-25T15:12:51Z",
+  "at": "2026-12-26T08:58:51Z",
   "package": "@astrojs/check",
   "tool_version": "0.9.12",
   "peer_typescript": "^5.0.0 || ^6.0.0",
@@ -34,7 +34,7 @@
     "exit": 1,
     "seconds": 1,
     "missing": [],
-    "log_tail": "\u001b[31m\u001b[1m15:12:51\u001b[22m [ERROR] [check]\u001b[39m astro check does not currently support TypeScript 7.0. To continue using astro check, install TypeScript 6 instead.\n\nastro check will be deprecated in a future Astro release. Experimental support for type-checking Astro files with TypeScript 7.1+ is available through @astrojs/ts-content-mapper. See its README for setup instructions:\nhttps://github.com/withastro/astro/tree/main/packages/language-tools/ts-content-mapper#usage"
+    "log_tail": "\u001b[31m\u001b[1m08:58:51\u001b[22m [ERROR] [check]\u001b[39m astro check does not currently support TypeScript 7.0. To continue using astro check, install TypeScript 6 instead.\n\nastro check will be deprecated in a future Astro release. Experimental support for type-checking Astro files with TypeScript 7.1+ is available through @astrojs/ts-content-mapper. See its README for setup instructions:\nhttps://github.com/withastro/astro/tree/main/packages/language-tools/ts-content-mapper#usage"
   },
   "pass": false
 }

@@ -1,7 +1,7 @@
 {
   "slug": "typia",
   "mode": "latest",
-  "at": "2026-12-25T15:16:47Z",
+  "at": "2026-12-26T09:03:22Z",
   "package": "typia",
   "tool_version": "15.7.0",
   "peer_typescript": "",
@@ -32,9 +32,9 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 178,
+    "seconds": 210,
     "missing": [],
-    "log_tail": "ttsc: building source plugin \"typia\" from /tmp/tmp.8DaA7qmjMo/node_modules/typia/native/cmd/ttsc-typia (a cold Go cache can take several minutes) See https://ttsc.dev/docs/ttsc/compile#plugin-cache to persist it across builds.\nfixture-ok true false"
+    "log_tail": "ttsc: building source plugin \"typia\" from /tmp/tmp.KEK2626p06/node_modules/typia/native/cmd/ttsc-typia (a cold Go cache can take several minutes) See https://ttsc.dev/docs/ttsc/compile#plugin-cache to persist it across builds.\nfixture-ok true false"
   },
   "pass": true
 }

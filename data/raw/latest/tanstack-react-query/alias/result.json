@@ -1,9 +1,9 @@
 {
   "slug": "tanstack-react-query",
   "mode": "alias",
-  "at": "2026-12-25T15:13:17Z",
+  "at": "2026-12-26T08:59:24Z",
   "package": "@tanstack/react-query",
-  "tool_version": "5.108.9",
+  "tool_version": "5.108.10",
   "peer_typescript": "",
   "typescript": {
     "name": "@typescript/typescript6",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 7 packages in 891ms"
+    "log_tail": "\nadded 7 packages in 871ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 3,
+    "seconds": 2,
     "missing": [],
     "log_tail": "fixture-ok\n\n--- second step, a deliberate mistake that must be reported: T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T --noEmit -p tsconfig.bad.json\nbad/index.tsx(5,14): error TS18048: 'age.data' is possibly 'undefined'.\n--- exit 2"
   },

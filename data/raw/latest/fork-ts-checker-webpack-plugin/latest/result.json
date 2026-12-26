@@ -1,7 +1,7 @@
 {
   "slug": "fork-ts-checker-webpack-plugin",
   "mode": "latest",
-  "at": "2026-12-25T15:12:41Z",
+  "at": "2026-12-26T08:58:42Z",
   "package": "fork-ts-checker-webpack-plugin",
   "tool_version": "9.2.4",
   "peer_typescript": ">3.6.0",
@@ -23,7 +23,7 @@
   "command": "npx webpack",
   "install": {
     "exit": 0,
-    "seconds": 5,
+    "seconds": 6,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -34,7 +34,7 @@
     "exit": 1,
     "seconds": 1,
     "missing": [],
-    "log_tail": "TypeError: typescript_1.typescript.readConfigFile is not a function\nTypeError: typescript_1.typescript.readConfigFile is not a function\nassets by status 21 bytes \u001b[1m\u001b[32m[cached]\u001b[39m\u001b[22m 1 asset\n\u001b[1m./src/entry.js\u001b[39m\u001b[22m 22 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1mTypeError: typescript_1.typescript.readConfigFile is not a function\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1mTypeError: typescript_1.typescript.readConfigFile is not a function\u001b[39m\u001b[22m\n\nwebpack 5.114.4 compiled with \u001b[1m\u001b[31m2 errors\u001b[39m\u001b[22m in 275 ms"
+    "log_tail": "TypeError: typescript_1.typescript.readConfigFile is not a function\nTypeError: typescript_1.typescript.readConfigFile is not a function\nassets by status 21 bytes \u001b[1m\u001b[32m[cached]\u001b[39m\u001b[22m 1 asset\n\u001b[1m./src/entry.js\u001b[39m\u001b[22m 22 bytes \u001b[1m\u001b[33m[built]\u001b[39m\u001b[22m \u001b[1m\u001b[33m[code generated]\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1mTypeError: typescript_1.typescript.readConfigFile is not a function\u001b[39m\u001b[22m\n\n\u001b[1m\u001b[31mERROR\u001b[39m\u001b[22m in \u001b[1mTypeError: typescript_1.typescript.readConfigFile is not a function\u001b[39m\u001b[22m\n\nwebpack 5.114.4 compiled with \u001b[1m\u001b[31m2 errors\u001b[39m\u001b[22m in 288 ms"
   },
   "pass": false
 }

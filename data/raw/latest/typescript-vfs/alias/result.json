@@ -1,7 +1,7 @@
 {
   "slug": "typescript-vfs",
   "mode": "alias",
-  "at": "2026-12-25T15:13:45Z",
+  "at": "2026-12-26T08:59:51Z",
   "package": "@typescript/vfs",
   "tool_version": "1.6.6",
   "peer_typescript": "*",
@@ -23,16 +23,16 @@
   "command": "node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 5 packages in 912ms"
+    "log_tail": "\nadded 5 packages in 559ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "typescript 6.0.3, 108 lib files\nfixture-ok TS2322"
   },
