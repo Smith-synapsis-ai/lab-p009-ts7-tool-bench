@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T09:01:25Z",
+  "checked_at": "2026-12-27T15:19:31Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -302,10 +302,11 @@
           "url": "https://github.com/TypeStrong/fork-ts-checker-webpack-plugin/pull/924",
           "title": "feat: require TypeScript 7.1.2, the stable release",
           "kind": "pull request",
-          "state": "open",
+          "state": "merged",
           "reactions": 0,
-          "comments": 1,
-          "updated": "2026-12-19"
+          "comments": 2,
+          "updated": "2026-12-27",
+          "closed": "2026-12-27"
         },
         {
           "url": "https://github.com/TypeStrong/fork-ts-checker-webpack-plugin/issues/919",
@@ -330,9 +331,9 @@
         "peer_open_ended": true,
         "dist_tags": {
           "alpha": {
-            "version": "10.0.0-alpha.1",
-            "published": "2026-11-25",
-            "peer_typescript": ">=7.1.0-beta",
+            "version": "10.0.0-alpha.2",
+            "published": "2026-12-27",
+            "peer_typescript": ">=7.1.2 || >=7.2.0-0",
             "dep_typescript": null,
             "peer_admits_ts7": true,
             "peer_open_ended": false
@@ -365,7 +366,7 @@
       },
       "ts7_ready_release": {
         "tag": "alpha",
-        "version": "10.0.0-alpha.1",
+        "version": "10.0.0-alpha.2",
         "evidence": "peer range and README: version 10 runs on the TypeScript 7.1 API",
         "evidence_url": "https://github.com/TypeStrong/fork-ts-checker-webpack-plugin/pull/899"
       },
@@ -2072,8 +2073,8 @@
         "summary": "Knip 6 replaced the TypeScript compiler with oxc for parsing and module resolution."
       },
       "npm": {
-        "latest": "6.58.0",
-        "published": "2026-12-23",
+        "latest": "6.59.0",
+        "published": "2026-12-27",
         "peer_typescript": null,
         "dep_typescript": null,
         "peer_admits_ts7": null,
@@ -2713,8 +2714,8 @@
         "kind": "issue",
         "state": "open",
         "reactions": 0,
-        "comments": 0,
-        "updated": "2026-10-23"
+        "comments": 1,
+        "updated": "2026-12-27"
       },
       "other_issues": [],
       "official_guidance": null,
@@ -3302,7 +3303,7 @@
         "title": "TypeScript 7 migration strategy",
         "kind": "issue",
         "state": "open",
-        "reactions": 12,
+        "reactions": 13,
         "comments": 5,
         "updated": "2026-12-26"
       },
@@ -3313,7 +3314,7 @@
           "kind": "pull request",
           "state": "open",
           "reactions": 0,
-          "comments": 9,
+          "comments": 11,
           "updated": "2026-12-27"
         },
         {
@@ -3541,8 +3542,8 @@
         "kind": "issue",
         "state": "open",
         "reactions": 60,
-        "comments": 24,
-        "updated": "2026-12-13"
+        "comments": 25,
+        "updated": "2026-12-27"
       },
       "other_issues": [
         {
