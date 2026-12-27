@@ -1,7 +1,7 @@
 {
   "slug": "typescript-json-schema",
   "mode": "alias",
-  "at": "2026-12-26T14:28:59Z",
+  "at": "2026-12-27T09:02:31Z",
   "package": "typescript-json-schema",
   "tool_version": "0.68.0",
   "peer_typescript": "",
@@ -37,7 +37,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "missing": [],
     "log_tail": "fixture-ok"
   },

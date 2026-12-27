@@ -1,9 +1,9 @@
 {
   "slug": "tanstack-react-query",
   "mode": "latest",
-  "at": "2026-12-26T14:28:15Z",
+  "at": "2026-12-27T09:02:08Z",
   "package": "@tanstack/react-query",
-  "tool_version": "5.108.10",
+  "tool_version": "5.108.11",
   "peer_typescript": "",
   "typescript": {
     "name": "typescript",

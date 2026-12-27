@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-27",
+  "slug": "tanstack-react-query",
+  "to": "works",
+  "tool_version": "5.108.11",
+  "from": "works",
+  "text": "TanStack Query for React (types) 5.108.10 -> 5.108.11: result unchanged (works)."
+ },
+ {
   "date": "2026-12-26",
   "slug": "ts-jest",
   "to": "refuses-install",
