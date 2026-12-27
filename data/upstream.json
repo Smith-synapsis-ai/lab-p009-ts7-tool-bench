@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T14:53:31Z",
+  "checked_at": "2026-12-27T09:01:25Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -841,7 +841,7 @@
         "kind": "pull request",
         "state": "open",
         "reactions": 212,
-        "comments": 35,
+        "comments": 36,
         "updated": "2026-12-26",
         "draft": true
       },
@@ -905,7 +905,7 @@
         "package": "@vue/content-mapper",
         "tag": "alpha",
         "why": "the replacement for vue-tsc on TypeScript 7.1",
-        "version": "4.0.0-alpha.19",
+        "version": "4.0.0-alpha.20",
         "peer_typescript": "*"
       }
     },
@@ -1021,7 +1021,7 @@
           "title": "feat(vscode): hand .astro to the TypeScript 7 content mapper when available",
           "kind": "pull request",
           "state": "open",
-          "reactions": 17,
+          "reactions": 18,
           "comments": 7,
           "updated": "2026-12-19"
         }
@@ -1418,8 +1418,8 @@
             "peer_open_ended": null
           },
           "canary": {
-            "version": "16.6.0-canary.36",
-            "published": "2026-12-25",
+            "version": "16.6.0-canary.37",
+            "published": "2026-12-26",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -1549,8 +1549,8 @@
           "kind": "pull request",
           "state": "open",
           "reactions": 8,
-          "comments": 1,
-          "updated": "2026-12-25"
+          "comments": 2,
+          "updated": "2026-12-26"
         },
         {
           "url": "https://github.com/TypeStrong/typedoc/issues/3128",
@@ -3304,7 +3304,7 @@
         "state": "open",
         "reactions": 12,
         "comments": 5,
-        "updated": "2026-12-21"
+        "updated": "2026-12-26"
       },
       "other_issues": [
         {
@@ -3313,8 +3313,8 @@
           "kind": "pull request",
           "state": "open",
           "reactions": 0,
-          "comments": 4,
-          "updated": "2026-12-26"
+          "comments": 9,
+          "updated": "2026-12-27"
         },
         {
           "url": "https://github.com/stryker-mutator/stryker-js/issues/6112",
@@ -3540,7 +3540,7 @@
         "title": "TypeScript 7 support (solution)",
         "kind": "issue",
         "state": "open",
-        "reactions": 59,
+        "reactions": 60,
         "comments": 24,
         "updated": "2026-12-13"
       },
@@ -4364,8 +4364,8 @@
         "summary": "TypeScript versions from the last two years are covered; at the moment the documentation names 5.7 and newer."
       },
       "npm": {
-        "latest": "5.108.10",
-        "published": "2026-12-25",
+        "latest": "5.108.11",
+        "published": "2026-12-27",
         "peer_typescript": null,
         "dep_typescript": null,
         "peer_admits_ts7": null,
@@ -4407,7 +4407,7 @@
       },
       "ts7_ready_release": {
         "tag": "latest",
-        "version": "5.108.10",
+        "version": "5.108.11",
         "evidence": "the package's own type tests include TypeScript 7.1",
         "evidence_url": "https://github.com/TanStack/query/pull/11947"
       },
