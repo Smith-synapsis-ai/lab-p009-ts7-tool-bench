@@ -99,7 +99,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [Effect (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/effect/) | 4.2.2 | ✅ Passed | Nothing to fix |
 | [fork-ts-checker-webpack-plugin](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/fork-ts-checker-webpack-plugin/) | 9.2.4 | ❌ Installs, then fails | TypeScript 6 alias or pre-release `10.0.0-alpha.1` |
 | [Hey API openapi-ts](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/hey-api-openapi-ts/) | 0.99.0 | ❌ Installs, then fails | TypeScript 6 alias or pre-release `0.0.0-next-20260930190945` |
-| [Knip](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/knip/) | 6.58.0 | ✅ Passed | Nothing to fix |
+| [Knip](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/knip/) | 6.59.0 | ✅ Passed | Nothing to fix |
 | [Madge](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/madge/) | 8.0.0 | ❌ Install refused | TypeScript 6 alias with `--legacy-peer-deps` |
 | [microbundle](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/microbundle/) | 0.15.1 | ❌ Installs, then fails | TypeScript 6 alias |
 | [@microsoft/api-extractor](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/api-extractor/) | 7.61.2 | ✅ Passed, own TypeScript | Nothing to fix |

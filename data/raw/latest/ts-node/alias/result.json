@@ -1,7 +1,7 @@
 {
   "slug": "ts-node",
   "mode": "alias",
-  "at": "2026-12-27T09:02:10Z",
+  "at": "2026-12-27T14:49:13Z",
   "package": "ts-node",
   "tool_version": "10.9.2",
   "peer_typescript": ">=2.7",
@@ -23,16 +23,16 @@
   "command": "npx ts-node src/index.ts",
   "install": {
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 21 packages in 684ms"
+    "log_tail": "\nadded 21 packages in 878ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "fixture-ok 42"
   },

@@ -1,7 +1,7 @@
 {
   "slug": "ts-unused-exports",
   "mode": "alias",
-  "at": "2026-12-27T09:02:15Z",
+  "at": "2026-12-27T14:49:20Z",
   "package": "ts-unused-exports",
   "tool_version": "11.0.1",
   "peer_typescript": ">=3.8.3",
@@ -23,18 +23,18 @@
   "command": "npx ts-unused-exports good/tsconfig.json && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 14 packages in 729ms"
+    "log_tail": "\nadded 14 packages in 678ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
-    "log_tail": "0 modules with unused exports\nfixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx ts-unused-exports bad/tsconfig.json\n1 module with unused exports\n/tmp/tmp.X78KJbhsQ8/bad/src/lib.ts: neverUsed\n--- exit 1"
+    "log_tail": "0 modules with unused exports\nfixture-ok\n\n--- second step, a deliberate mistake that must be reported: npx ts-unused-exports bad/tsconfig.json\n1 module with unused exports\n/tmp/tmp.d6WNMPQ8dB/bad/src/lib.ts: neverUsed\n--- exit 1"
   },
   "pass": true
 }

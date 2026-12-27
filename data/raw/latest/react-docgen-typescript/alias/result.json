@@ -1,7 +1,7 @@
 {
   "slug": "react-docgen-typescript",
   "mode": "alias",
-  "at": "2026-12-27T09:01:49Z",
+  "at": "2026-12-27T14:48:51Z",
   "package": "react-docgen-typescript",
   "tool_version": "2.4.0",
   "peer_typescript": ">= 4.3.x",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 6 packages in 635ms"
+    "log_tail": "\nadded 6 packages in 736ms"
   },
   "run": {
     "ran": true,
