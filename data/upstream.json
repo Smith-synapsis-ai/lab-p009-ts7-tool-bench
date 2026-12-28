@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T15:19:31Z",
+  "checked_at": "2026-12-28T09:51:32Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -1271,7 +1271,7 @@
         "state": "open",
         "reactions": 2,
         "comments": 6,
-        "updated": "2026-12-24",
+        "updated": "2026-12-27",
         "draft": true
       },
       "other_issues": [
@@ -1419,8 +1419,8 @@
             "peer_open_ended": null
           },
           "canary": {
-            "version": "16.6.0-canary.37",
-            "published": "2026-12-26",
+            "version": "16.6.0-canary.38",
+            "published": "2026-12-28",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -3312,10 +3312,11 @@
           "url": "https://github.com/stryker-mutator/stryker-js/pull/6393",
           "title": "feat(typescript-checker): support the TypeScript 7.1 compiler API",
           "kind": "pull request",
-          "state": "open",
+          "state": "merged",
           "reactions": 0,
           "comments": 11,
-          "updated": "2026-12-27"
+          "updated": "2026-12-27",
+          "closed": "2026-12-27"
         },
         {
           "url": "https://github.com/stryker-mutator/stryker-js/issues/6112",
@@ -3330,10 +3331,11 @@
           "url": "https://github.com/stryker-mutator/stryker-js/pull/6341",
           "title": "fix(typescript-checker): fix loading the TypeScript 7.0 native preview",
           "kind": "pull request",
-          "state": "open",
+          "state": "closed",
           "reactions": 0,
-          "comments": 1,
-          "updated": "2026-12-18"
+          "comments": 2,
+          "updated": "2026-12-28",
+          "closed": "2026-12-28"
         },
         {
           "url": "https://github.com/stryker-mutator/stryker-js/pull/6231",
@@ -3351,9 +3353,9 @@
         "summary": "On 21 Dec 2026 a maintainer called TypeScript 7.1 a priority for the team and agreed to drop the 7.0 preview API in favour of the 7.1 one."
       },
       "npm": {
-        "latest": "10.2.0",
-        "published": "2026-12-18",
-        "peer_typescript": ">=3.6",
+        "latest": "10.3.0",
+        "published": "2026-12-27",
+        "peer_typescript": ">=3.6.0 <7.0.0 || >=7.1.0",
         "dep_typescript": null,
         "peer_admits_ts7": true,
         "peer_open_ended": true,
@@ -3369,7 +3371,7 @@
         }
       },
       "ts7_ready_release": null,
-      "notes": "Pull request #6393 (open), from 18 Dec 2026, is for the TypeScript 7.1 API. The peer range (>=3.6) is open-ended, so its own range does not stop the install."
+      "notes": "Pull request #6393 (merged 27 Dec 2026), from 18 Dec 2026, is for the TypeScript 7.1 API. The peer range (>=3.6) is open-ended, so its own range does not stop the install."
     },
     "typescript-language-server": {
       "repo": "typescript-language-server/typescript-language-server",
@@ -3542,7 +3544,7 @@
         "kind": "issue",
         "state": "open",
         "reactions": 60,
-        "comments": 25,
+        "comments": 28,
         "updated": "2026-12-27"
       },
       "other_issues": [
@@ -3963,8 +3965,8 @@
             "peer_open_ended": null
           },
           "next": {
-            "version": "7.2.17-dev.4",
-            "published": "2026-12-25",
+            "version": "7.2.17-dev.5",
+            "published": "2026-12-28",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -4365,7 +4367,7 @@
         "summary": "TypeScript versions from the last two years are covered; at the moment the documentation names 5.7 and newer."
       },
       "npm": {
-        "latest": "5.108.11",
+        "latest": "5.109.0",
         "published": "2026-12-27",
         "peer_typescript": null,
         "dep_typescript": null,
@@ -4408,7 +4410,7 @@
       },
       "ts7_ready_release": {
         "tag": "latest",
-        "version": "5.108.11",
+        "version": "5.109.0",
         "evidence": "the package's own type tests include TypeScript 7.1",
         "evidence_url": "https://github.com/TanStack/query/pull/11947"
       },
