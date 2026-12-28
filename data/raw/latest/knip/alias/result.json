@@ -1,7 +1,7 @@
 {
   "slug": "knip",
   "mode": "alias",
-  "at": "2026-12-27T14:48:31Z",
+  "at": "2026-12-28T08:29:20Z",
   "package": "knip",
   "tool_version": "6.59.0",
   "peer_typescript": "",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 25 packages in 949ms"
+    "log_tail": "\nadded 25 packages in 970ms"
   },
   "run": {
     "ran": true,

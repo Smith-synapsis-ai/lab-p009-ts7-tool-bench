@@ -1,10 +1,10 @@
 {
   "slug": "stryker-typescript-checker",
   "mode": "alias",
-  "at": "2026-12-27T14:49:12Z",
+  "at": "2026-12-28T08:30:00Z",
   "package": "@stryker-mutator/typescript-checker",
-  "tool_version": "10.2.0",
-  "peer_typescript": ">=3.6",
+  "tool_version": "10.3.0",
+  "peer_typescript": ">=3.6.0 <7.0.0 || >=7.1.0",
   "typescript": {
     "name": "@typescript/typescript6",
     "version": "6.0.2"
@@ -23,11 +23,11 @@
   "command": "npx stryker run && node count.mjs",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 195 packages in 2s"
+    "log_tail": "\nadded 195 packages in 4s"
   },
   "run": {
     "ran": true,

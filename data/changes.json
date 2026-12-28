@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-28",
+  "slug": "stryker-typescript-checker",
+  "to": "works",
+  "tool_version": "10.3.0",
+  "from": "crashes",
+  "text": "Stryker TypeScript checker 10.3.0: changed from crashes to works. It passed our fixture with TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-28",
+  "slug": "tanstack-react-query",
+  "to": "works",
+  "tool_version": "5.109.0",
+  "from": "works",
+  "text": "TanStack Query for React (types) 5.108.11 -> 5.109.0: result unchanged (works)."
+ },
+ {
   "date": "2026-12-27",
   "slug": "knip",
   "to": "works",

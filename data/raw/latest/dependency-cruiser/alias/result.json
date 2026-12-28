@@ -1,7 +1,7 @@
 {
   "slug": "dependency-cruiser",
   "mode": "alias",
-  "at": "2026-12-27T14:48:28Z",
+  "at": "2026-12-28T08:29:21Z",
   "package": "dependency-cruiser",
   "tool_version": "18.9.1",
   "peer_typescript": "",
@@ -23,11 +23,11 @@
   "command": "npx depcruise src --config .dependency-cruiser.cjs --output-type text",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 45 packages in 735ms"
+    "log_tail": "\nadded 45 packages in 1s"
   },
   "run": {
     "ran": true,

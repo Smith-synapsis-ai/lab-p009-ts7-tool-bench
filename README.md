@@ -85,7 +85,7 @@ It needs Node 20 or newer and has no dependencies. It installs nothing in your p
 Each tool links to its page with the exact error text, the commands and the logs. Every full run rewrites this table.
 
 <!-- matrix:start -->
-**70 tools, last full run 27 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 24 · ✅ Passed, own TypeScript: 11 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 24 · ❌ Install refused: 10
+**70 tools, last full run 28 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 25 · ✅ Passed, own TypeScript: 11 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 23 · ❌ Install refused: 10
 
 | Tool | Version | Result | Fix that worked |
 |---|---|---|---|
@@ -118,11 +118,11 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [rollup-plugin-dts](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/rollup-plugin-dts/) | 6.5.1 | ❌ Installs, then fails | TypeScript 6 alias or adding `@typescript/typescript6` |
 | [rollup-plugin-typescript2](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/rollup-plugin-typescript2/) | 0.37.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [@rollup/plugin-typescript](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/rollup-plugin-typescript/) | 12.4.0 | ❌ Installs, then fails | TypeScript 6 alias |
-| [Stryker TypeScript checker](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/stryker-typescript-checker/) | 10.2.0 | ❌ Installs, then fails | TypeScript 6 alias |
+| [Stryker TypeScript checker](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/stryker-typescript-checker/) | 10.3.0 | ✅ Passed | Nothing to fix |
 | [svelte-check](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/svelte-check/) | 4.8.2 | ❌ Installs, then fails | TypeScript 6 alias or adding `@sveltejs/ts-content-mapper` and a `tsconfig.json` entry |
 | [@sveltejs/package](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/sveltejs-package/) | 4.0.1 | ✅ Passed | Nothing to fix |
 | [@swc-node/register](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/swc-node-register/) | 1.12.1 | ❌ Install refused | TypeScript 6 alias |
-| [TanStack Query for React (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tanstack-react-query/) | 5.108.11 | ✅ Passed | Nothing to fix |
+| [TanStack Query for React (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tanstack-react-query/) | 5.109.0 | ✅ Passed | Nothing to fix |
 | [tRPC server (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/trpc-server/) | 11.37.2 | ✅ Passed | Nothing to fix |
 | [ts-api-utils](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-api-utils/) | 2.5.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [ts-checker-rspack-plugin](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-checker-rspack-plugin/) | 2.0.1 | ✅ Passed | Nothing to fix |

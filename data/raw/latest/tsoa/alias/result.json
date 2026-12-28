@@ -1,7 +1,7 @@
 {
   "slug": "tsoa",
   "mode": "alias",
-  "at": "2026-12-27T14:49:31Z",
+  "at": "2026-12-28T08:30:30Z",
   "package": "tsoa",
   "tool_version": "7.0.0-rc.0",
   "peer_typescript": "",
@@ -32,7 +32,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 46 packages in 1s"
+    "log_tail": "\nadded 46 packages in 865ms"
   },
   "run": {
     "ran": true,
