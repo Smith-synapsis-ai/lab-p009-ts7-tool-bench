@@ -1,6 +1,22 @@
 [
  {
   "date": "2026-12-28",
+  "slug": "ts-api-utils",
+  "to": "crashes",
+  "tool_version": "2.5.1",
+  "from": "crashes",
+  "text": "ts-api-utils 2.5.0 -> 2.5.1: result unchanged (crashes)."
+ },
+ {
+  "date": "2026-12-28",
+  "slug": "typescript-eslint",
+  "to": "refuses-install",
+  "tool_version": "8.78.0",
+  "from": "refuses-install",
+  "text": "typescript-eslint 8.77.0 -> 8.78.0: result unchanged (refuses-install)."
+ },
+ {
+  "date": "2026-12-28",
   "slug": "stryker-typescript-checker",
   "to": "works",
   "tool_version": "10.3.0",

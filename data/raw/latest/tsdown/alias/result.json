@@ -1,7 +1,7 @@
 {
   "slug": "tsdown",
   "mode": "alias",
-  "at": "2026-12-28T08:30:21Z",
+  "at": "2026-12-28T18:12:47Z",
   "package": "tsdown",
   "tool_version": "0.23.13",
   "peer_typescript": "^5.0.0 || ^6.0.0 || ^7.0.0",
@@ -27,14 +27,14 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 27 packages in 1s"
+    "log_tail": "\nadded 27 packages in 873ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
-    "log_tail": "ℹ tsdown v0.23.13 powered by rolldown v1.6.0\nℹ config file: /tmp/tmp.gpyrVyO3Ey/package.json \nℹ entry: src/index.ts\nℹ tsconfig: tsconfig.json\nℹ Build start\nℹ dist/index.mjs    0.13 kB │ gzip: 0.12 kB\nℹ dist/index.d.mts  0.18 kB │ gzip: 0.13 kB\nℹ 2 files, total: 0.31 kB\n✔ Build complete in 774ms\n\n--- dist/index.d.mts\ninterface Answer {\n  label: string;\n  value: number;\n}\nexport declare function answer(value: number): {\n  doubled: number;\n  label: string;\n  value: number;\n};\nexport type { Answer };"
+    "log_tail": "ℹ tsdown v0.23.13 powered by rolldown v1.6.0\nℹ config file: /tmp/tmp.qQopEiYoAf/package.json \nℹ entry: src/index.ts\nℹ tsconfig: tsconfig.json\nℹ Build start\nℹ dist/index.mjs    0.13 kB │ gzip: 0.12 kB\nℹ dist/index.d.mts  0.18 kB │ gzip: 0.13 kB\nℹ 2 files, total: 0.31 kB\n✔ Build complete in 461ms\n\n--- dist/index.d.mts\ninterface Answer {\n  label: string;\n  value: number;\n}\nexport declare function answer(value: number): {\n  doubled: number;\n  label: string;\n  value: number;\n};\nexport type { Answer };"
   },
   "pass": true
 }

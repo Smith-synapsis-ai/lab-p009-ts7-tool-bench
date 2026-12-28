@@ -1,7 +1,7 @@
 {
   "slug": "typescript-vfs",
   "mode": "latest",
-  "at": "2026-12-28T08:30:32Z",
+  "at": "2026-12-28T18:13:07Z",
   "package": "@typescript/vfs",
   "tool_version": "1.6.6",
   "peer_typescript": "*",
@@ -23,20 +23,20 @@
   "command": "node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 5 packages in 2s"
+    "log_tail": "\nadded 5 packages in 3s"
   },
   "run": {
     "ran": true,
     "exit": 1,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [
       "output:/fixture-ok TS2322/"
     ],
-    "log_tail": "typescript 7.1.2, 0 lib files\n/tmp/tmp.a9gWXczcke/node_modules/@typescript/vfs/dist/vfs.cjs.development.js:291\n  return _extends({}, ts.getDefaultCompilerOptions(), {\n                         ^\n\nTypeError: ts.getDefaultCompilerOptions is not a function\n    at defaultCompilerOptions (/tmp/tmp.a9gWXczcke/node_modules/@typescript/vfs/dist/vfs.cjs.development.js:291:26)\n    at createVirtualTypeScriptEnvironment (/tmp/tmp.a9gWXczcke/node_modules/@typescript/vfs/dist/vfs.cjs.development.js:48:41)\n    at file:///tmp/tmp.a9gWXczcke/check.mjs:18:13\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1"
+    "log_tail": "typescript 7.1.2, 0 lib files\n/tmp/tmp.jE1hV6Pq1I/node_modules/@typescript/vfs/dist/vfs.cjs.development.js:291\n  return _extends({}, ts.getDefaultCompilerOptions(), {\n                         ^\n\nTypeError: ts.getDefaultCompilerOptions is not a function\n    at defaultCompilerOptions (/tmp/tmp.jE1hV6Pq1I/node_modules/@typescript/vfs/dist/vfs.cjs.development.js:291:26)\n    at createVirtualTypeScriptEnvironment (/tmp/tmp.jE1hV6Pq1I/node_modules/@typescript/vfs/dist/vfs.cjs.development.js:48:41)\n    at file:///tmp/tmp.jE1hV6Pq1I/check.mjs:18:13\n    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)\n    at async node:internal/modules/esm/loader:650:26\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)\n\nNode.js v26.13.1"
   },
   "pass": false
 }

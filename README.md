@@ -124,7 +124,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [@swc-node/register](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/swc-node-register/) | 1.12.1 | ❌ Install refused | TypeScript 6 alias |
 | [TanStack Query for React (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tanstack-react-query/) | 5.109.0 | ✅ Passed | Nothing to fix |
 | [tRPC server (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/trpc-server/) | 11.37.2 | ✅ Passed | Nothing to fix |
-| [ts-api-utils](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-api-utils/) | 2.5.0 | ❌ Installs, then fails | TypeScript 6 alias |
+| [ts-api-utils](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-api-utils/) | 2.5.1 | ❌ Installs, then fails | TypeScript 6 alias |
 | [ts-checker-rspack-plugin](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-checker-rspack-plugin/) | 2.0.1 | ✅ Passed | Nothing to fix |
 | [ts-jest](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-jest/) | 29.4.16 | ❌ Install refused | TypeScript 6 alias |
 | [ts-json-schema-generator](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ts-json-schema-generator/) | 3.0.0 | ✅ Passed | Nothing to fix |
@@ -145,7 +145,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [type-coverage](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/type-coverage/) | 2.31.3 | ✅ Passed | Nothing to fix |
 | [type-fest](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/type-fest/) | 6.0.3 | ✅ Passed | Nothing to fix |
 | [TypeDoc](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typedoc/) | 0.28.20 | ❌ Install refused | TypeScript 6 alias |
-| [typescript-eslint](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-eslint/) | 8.77.0 | ❌ Install refused | TypeScript 6 alias |
+| [typescript-eslint](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-eslint/) | 8.78.0 | ❌ Install refused | TypeScript 6 alias |
 | [typescript-json-schema](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-json-schema/) | 0.68.0 | ✅ Passed, own TypeScript | Nothing to fix |
 | [typescript-language-server](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-language-server/) | 6.1.0 | ❌ Installs, then fails | `typescript@6` |
 | [typescript-transform-paths](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-transform-paths/) | 4.0.0 | ❌ Installs, then fails | `typescript@6` |
