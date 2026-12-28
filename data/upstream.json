@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T09:51:32Z",
+  "checked_at": "2026-12-28T18:59:19Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -122,12 +122,14 @@
         },
         {
           "url": "https://github.com/typescript-eslint/typescript-eslint/issues/13407",
-          "title": "Bug: [typescript-estree] native backends: checker methods that was added with TypeScript 7.1 still throw \"is not available\"",
+          "title": "Bug: [typescript-estree] native backends: some checker methods added with TypeScript 7.1 still throw \"is not available\"",
           "kind": "issue",
-          "state": "open",
+          "state": "closed",
           "reactions": 0,
           "comments": 1,
-          "updated": "2026-12-24"
+          "updated": "2026-12-28",
+          "closed": "2026-12-28",
+          "closed_as": "completed"
         },
         {
           "url": "https://github.com/typescript-eslint/typescript-eslint/pull/13393",
@@ -167,16 +169,16 @@
         "summary": "The documented TypeScript range is >=4.8.4 <6.1.0."
       },
       "npm": {
-        "latest": "8.77.0",
-        "published": "2026-12-21",
+        "latest": "8.78.0",
+        "published": "2026-12-28",
         "peer_typescript": ">=4.8.4 <6.1.0",
         "dep_typescript": null,
         "peer_admits_ts7": false,
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "8.77.1-alpha.25",
-            "published": "2026-12-25",
+            "version": "8.78.1-alpha.2",
+            "published": "2026-12-28",
             "peer_typescript": ">=4.8.4 <6.1.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
@@ -194,8 +196,8 @@
         "via": [
           {
             "package": "@typescript-eslint/typescript-estree",
-            "version": "8.77.0",
-            "published": "2026-12-21",
+            "version": "8.78.0",
+            "published": "2026-12-28",
             "peer_typescript": ">=4.8.4 <6.1.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
@@ -229,10 +231,12 @@
         "url": "https://github.com/TypeStrong/ts-loader/issues/1671",
         "title": "typescript-native compiler",
         "kind": "issue",
-        "state": "open",
+        "state": "closed",
         "reactions": 11,
-        "comments": 12,
-        "updated": "2026-10-26"
+        "comments": 13,
+        "updated": "2026-12-28",
+        "closed": "2026-12-28",
+        "closed_as": "completed"
       },
       "other_issues": [
         {
@@ -274,7 +278,7 @@
         "evidence": "release notes: version 10 runs on the TypeScript 7.1 API",
         "evidence_url": "https://github.com/TypeStrong/ts-loader/releases/tag/v10.0.0"
       },
-      "notes": "ts-loader 10.0.0 (18 Dec 2026) requires TypeScript 7.1.2 or later, so with TypeScript 6 or the TypeScript 6 alias you need ts-loader 9. The older tracking issue is #1671 (open)."
+      "notes": "ts-loader 10.0.0 (18 Dec 2026) requires TypeScript 7.1.2 or later, so with TypeScript 6 or the TypeScript 6 alias you need ts-loader 9. The older tracking issue is #1671 (closed 28 Dec 2026)."
     },
     "fork-ts-checker-webpack-plugin": {
       "repo": "TypeStrong/fork-ts-checker-webpack-plugin",
@@ -1551,7 +1555,7 @@
           "state": "open",
           "reactions": 8,
           "comments": 2,
-          "updated": "2026-12-26"
+          "updated": "2026-12-28"
         },
         {
           "url": "https://github.com/TypeStrong/typedoc/issues/3128",
@@ -1618,7 +1622,7 @@
           "title": "feat(BREAKING): TypeScript 7.1",
           "kind": "pull request",
           "state": "open",
-          "reactions": 9,
+          "reactions": 10,
           "comments": 2,
           "updated": "2026-12-25",
           "draft": true
@@ -3260,16 +3264,16 @@
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "24.2.0-canary.20261224-89aa2d6",
-            "published": "2026-12-24",
+            "version": "24.2.0-canary.20261228-1678f26",
+            "published": "2026-12-28",
             "peer_typescript": "^5.9.0 || ^6.0.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
             "peer_open_ended": false
           },
           "next": {
-            "version": "24.2.0-beta.8",
-            "published": "2026-12-22",
+            "version": "24.3.0-beta.0",
+            "published": "2026-12-28",
             "peer_typescript": "^5.9.0 || ^6.0.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
@@ -3873,8 +3877,8 @@
         "summary": "The README says the library will not work with TypeScript 7 for the foreseeable future, because the future of the native API is unknown."
       },
       "npm": {
-        "latest": "2.5.0",
-        "published": "2026-03-19",
+        "latest": "2.5.1",
+        "published": "2026-12-28",
         "peer_typescript": ">=4.8.4",
         "dep_typescript": null,
         "peer_admits_ts7": true,
@@ -3889,8 +3893,8 @@
             "peer_open_ended": true
           },
           "rc": {
-            "version": "3.0.0-rc.1",
-            "published": "2026-03-21",
+            "version": "3.0.0-rc.2",
+            "published": "2026-12-28",
             "peer_typescript": ">=5.5.2 <7",
             "dep_typescript": null,
             "peer_admits_ts7": false,
