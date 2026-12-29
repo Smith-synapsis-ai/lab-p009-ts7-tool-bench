@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-29T09:12:47Z",
+  "checked_at": "2026-12-29T16:31:01Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -56,7 +56,7 @@
         "kind": "issue",
         "state": "open",
         "reactions": 70,
-        "comments": 31,
+        "comments": 33,
         "updated": "2026-12-29"
       },
       "other_issues": [
@@ -177,8 +177,8 @@
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "8.79.1-alpha.0",
-            "published": "2026-12-28",
+            "version": "8.79.1-alpha.2",
+            "published": "2026-12-29",
             "peer_typescript": ">=4.8.4 <6.1.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
@@ -214,8 +214,8 @@
       "other_issues": [],
       "official_guidance": null,
       "npm": {
-        "latest": "4.23.16",
-        "published": "2026-12-12",
+        "latest": "4.23.18",
+        "published": "2026-12-29",
         "peer_typescript": null,
         "dep_typescript": null,
         "peer_admits_ts7": null,
@@ -255,8 +255,8 @@
         "summary": "Use ts-loader 10 with TypeScript 7.1.2 or later, and stay on ts-loader 9 for TypeScript 6 or earlier."
       },
       "npm": {
-        "latest": "10.0.0",
-        "published": "2026-12-18",
+        "latest": "10.0.1",
+        "published": "2026-12-29",
         "peer_typescript": ">=7.1.2 || >=7.2.0-0",
         "dep_typescript": null,
         "peer_admits_ts7": true,
@@ -274,7 +274,7 @@
       },
       "ts7_ready_release": {
         "tag": "latest",
-        "version": "10.0.0",
+        "version": "10.0.1",
         "evidence": "release notes: version 10 runs on the TypeScript 7.1 API",
         "evidence_url": "https://github.com/TypeStrong/ts-loader/releases/tag/v10.0.0"
       },
@@ -413,7 +413,7 @@
         "title": "`@rollup/plugin-typescript` - Support for TypeScript 7",
         "kind": "issue",
         "state": "open",
-        "reactions": 27,
+        "reactions": 28,
         "comments": 2,
         "updated": "2026-08-05"
       },
@@ -1026,7 +1026,7 @@
           "title": "feat(vscode): hand .astro to the TypeScript 7 content mapper when available",
           "kind": "pull request",
           "state": "open",
-          "reactions": 18,
+          "reactions": 20,
           "comments": 7,
           "updated": "2026-12-19"
         }
@@ -1273,8 +1273,8 @@
         "title": "feat(compiler): support TypeScript 7.1 with watch mode, paths and plugins",
         "kind": "pull request",
         "state": "open",
-        "reactions": 2,
-        "comments": 6,
+        "reactions": 4,
+        "comments": 7,
         "updated": "2026-12-29",
         "draft": true
       },
@@ -1553,9 +1553,9 @@
           "title": "Birksykyum's TS 7.1 port",
           "kind": "pull request",
           "state": "open",
-          "reactions": 8,
+          "reactions": 9,
           "comments": 3,
-          "updated": "2026-12-28"
+          "updated": "2026-12-29"
         },
         {
           "url": "https://github.com/TypeStrong/typedoc/issues/3128",
@@ -2285,8 +2285,8 @@
       ],
       "official_guidance": null,
       "npm": {
-        "latest": "1.9.12",
-        "published": "2026-11-27",
+        "latest": "1.9.13",
+        "published": "2026-12-29",
         "peer_typescript": null,
         "dep_typescript": null,
         "peer_admits_ts7": null,
@@ -2589,16 +2589,16 @@
         "summary": "To run another compiler, such as the native preview, name its command with --compileCommand."
       },
       "npm": {
-        "latest": "7.2.1",
-        "published": "2026-06-28",
+        "latest": "8.0.0",
+        "published": "2026-12-29",
         "peer_typescript": "*",
         "dep_typescript": null,
         "peer_admits_ts7": true,
         "peer_open_ended": true,
         "dist_tags": {
           "beta": {
-            "version": "6.3.0",
-            "published": "2024-11-15",
+            "version": "8.0.0",
+            "published": "2026-12-29",
             "peer_typescript": "*",
             "dep_typescript": null,
             "peer_admits_ts7": true,
@@ -2912,8 +2912,8 @@
         "kind": "issue",
         "state": "open",
         "reactions": 3,
-        "comments": 6,
-        "updated": "2026-12-22"
+        "comments": 7,
+        "updated": "2026-12-29"
       },
       "other_issues": [
         {
@@ -3307,7 +3307,7 @@
         "title": "TypeScript 7 migration strategy",
         "kind": "issue",
         "state": "open",
-        "reactions": 13,
+        "reactions": 14,
         "comments": 5,
         "updated": "2026-12-26"
       },
@@ -3969,8 +3969,8 @@
             "peer_open_ended": null
           },
           "next": {
-            "version": "7.2.17-dev.5",
-            "published": "2026-12-28",
+            "version": "7.2.17-dev.11",
+            "published": "2026-12-29",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -3993,16 +3993,16 @@
             "peer_open_ended": null
           },
           "next-v6": {
-            "version": "6.6.21-dev.0",
-            "published": "2026-12-15",
+            "version": "6.6.22-dev.3",
+            "published": "2026-12-29",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
             "peer_open_ended": null
           },
           "next-v7": {
-            "version": "7.3.0-dev.30",
-            "published": "2026-12-13",
+            "version": "7.3.0-dev.31",
+            "published": "2026-12-29",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
