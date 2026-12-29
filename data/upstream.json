@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T18:59:19Z",
+  "checked_at": "2026-12-29T09:12:47Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -56,8 +56,8 @@
         "kind": "issue",
         "state": "open",
         "reactions": 70,
-        "comments": 30,
-        "updated": "2026-12-24"
+        "comments": 31,
+        "updated": "2026-12-29"
       },
       "other_issues": [
         {
@@ -169,7 +169,7 @@
         "summary": "The documented TypeScript range is >=4.8.4 <6.1.0."
       },
       "npm": {
-        "latest": "8.78.0",
+        "latest": "8.79.0",
         "published": "2026-12-28",
         "peer_typescript": ">=4.8.4 <6.1.0",
         "dep_typescript": null,
@@ -177,7 +177,7 @@
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "8.78.1-alpha.2",
+            "version": "8.79.1-alpha.0",
             "published": "2026-12-28",
             "peer_typescript": ">=4.8.4 <6.1.0",
             "dep_typescript": null,
@@ -196,7 +196,7 @@
         "via": [
           {
             "package": "@typescript-eslint/typescript-estree",
-            "version": "8.78.0",
+            "version": "8.79.0",
             "published": "2026-12-28",
             "peer_typescript": ">=4.8.4 <6.1.0",
             "dep_typescript": null,
@@ -1275,7 +1275,7 @@
         "state": "open",
         "reactions": 2,
         "comments": 6,
-        "updated": "2026-12-27",
+        "updated": "2026-12-29",
         "draft": true
       },
       "other_issues": [
@@ -1423,7 +1423,7 @@
             "peer_open_ended": null
           },
           "canary": {
-            "version": "16.6.0-canary.38",
+            "version": "16.6.0-canary.39",
             "published": "2026-12-28",
             "peer_typescript": null,
             "dep_typescript": null,
@@ -1554,7 +1554,7 @@
           "kind": "pull request",
           "state": "open",
           "reactions": 8,
-          "comments": 2,
+          "comments": 3,
           "updated": "2026-12-28"
         },
         {
@@ -2367,8 +2367,8 @@
         "summary": "The changelog lists checking coverage with the TypeScript 7.1 API as new in 2.31.0."
       },
       "npm": {
-        "latest": "2.31.3",
-        "published": "2026-12-12",
+        "latest": "2.32.0",
+        "published": "2026-12-29",
         "peer_typescript": null,
         "dep_typescript": null,
         "peer_admits_ts7": null,
@@ -2394,8 +2394,8 @@
         "via": [
           {
             "package": "type-coverage-core",
-            "version": "2.31.3",
-            "published": "2026-12-12",
+            "version": "2.32.0",
+            "published": "2026-12-29",
             "peer_typescript": "2 || 3 || 4 || 5 || 6 || 7",
             "dep_typescript": null,
             "peer_admits_ts7": true,
@@ -2405,7 +2405,7 @@
       },
       "ts7_ready_release": {
         "tag": "latest",
-        "version": "2.31.3",
+        "version": "2.32.0",
         "evidence": "changelog: checks coverage with the TypeScript 7.1 API since 2.31.0",
         "evidence_url": "https://github.com/plantain-00/type-coverage/blob/master/CHANGELOG.md"
       },
@@ -3264,7 +3264,7 @@
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "24.2.0-canary.20261228-1678f26",
+            "version": "24.3.0-canary.20261228-9845cf9",
             "published": "2026-12-28",
             "peer_typescript": "^5.9.0 || ^6.0.0",
             "dep_typescript": null,
