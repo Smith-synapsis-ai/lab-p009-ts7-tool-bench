@@ -1,7 +1,7 @@
 {
   "slug": "protoc-gen-es",
   "mode": "alias",
-  "at": "2026-12-29T09:13:03Z",
+  "at": "2026-12-29T15:58:22Z",
   "package": "@bufbuild/protoc-gen-es",
   "tool_version": "2.17.0",
   "peer_typescript": "",
@@ -28,11 +28,11 @@
   "command": "npx buf generate && node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 11 packages in 2s"
+    "log_tail": "\nadded 11 packages in 1s"
   },
   "run": {
     "ran": true,

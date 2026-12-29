@@ -1,7 +1,7 @@
 {
   "slug": "typescript-json-schema",
   "mode": "alias",
-  "at": "2026-12-29T09:13:51Z",
+  "at": "2026-12-29T15:59:00Z",
   "package": "typescript-json-schema",
   "tool_version": "0.68.0",
   "peer_typescript": "",
@@ -28,7 +28,7 @@
   "command": "npx typescript-json-schema tsconfig.json User --required --out schema.json && node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,

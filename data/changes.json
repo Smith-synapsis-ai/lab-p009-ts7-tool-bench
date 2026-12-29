@@ -1,6 +1,38 @@
 [
  {
   "date": "2026-12-29",
+  "slug": "ts-loader",
+  "to": "works",
+  "tool_version": "10.0.1",
+  "from": "works",
+  "text": "ts-loader 10.0.0 -> 10.0.1: result unchanged (works)."
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "tsc-alias",
+  "to": "works",
+  "tool_version": "1.9.13",
+  "from": "works",
+  "text": "tsc-alias 1.9.12 -> 1.9.13: result unchanged (works)."
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "tsc-watch",
+  "to": "unclear",
+  "tool_version": "8.0.0",
+  "from": "works",
+  "text": "tsc-watch 8.0.0: changed from works to unclear. No result: our fixture did not pass with TypeScript 6 either, so it says nothing about TypeScript 7.1."
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "tsx",
+  "to": "works",
+  "tool_version": "4.23.18",
+  "from": "works",
+  "text": "tsx 4.23.16 -> 4.23.18: result unchanged (works)."
+ },
+ {
+  "date": "2026-12-29",
   "slug": "type-coverage",
   "to": "works",
   "tool_version": "2.32.0",

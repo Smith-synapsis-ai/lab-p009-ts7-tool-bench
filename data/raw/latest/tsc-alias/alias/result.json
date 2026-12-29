@@ -1,9 +1,9 @@
 {
   "slug": "tsc-alias",
   "mode": "alias",
-  "at": "2026-12-29T09:13:38Z",
+  "at": "2026-12-29T15:58:47Z",
   "package": "tsc-alias",
-  "tool_version": "1.9.12",
+  "tool_version": "1.9.13",
   "peer_typescript": "",
   "typescript": {
     "name": "@typescript/typescript6",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 39 packages in 972ms"
+    "log_tail": "\nadded 39 packages in 1s"
   },
   "run": {
     "ran": true,
