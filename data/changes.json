@@ -1,5 +1,21 @@
 [
  {
+  "date": "2026-12-29",
+  "slug": "type-coverage",
+  "to": "works",
+  "tool_version": "2.32.0",
+  "from": "works",
+  "text": "type-coverage 2.31.3 -> 2.32.0: result unchanged (works)."
+ },
+ {
+  "date": "2026-12-29",
+  "slug": "typescript-eslint",
+  "to": "refuses-install",
+  "tool_version": "8.79.0",
+  "from": "refuses-install",
+  "text": "typescript-eslint 8.78.0 -> 8.79.0: result unchanged (refuses-install)."
+ },
+ {
   "date": "2026-12-28",
   "slug": "ts-api-utils",
   "to": "crashes",

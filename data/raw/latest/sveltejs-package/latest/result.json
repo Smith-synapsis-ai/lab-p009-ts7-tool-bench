@@ -1,7 +1,7 @@
 {
   "slug": "sveltejs-package",
   "mode": "latest",
-  "at": "2026-12-28T18:12:17Z",
+  "at": "2026-12-29T09:13:14Z",
   "package": "@sveltejs/package",
   "tool_version": "4.0.1",
   "peer_typescript": "",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 27 packages in 3s"
+    "log_tail": "\nadded 27 packages in 2s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
     "log_tail": "src/lib -> dist\n\n--- dist/types/Answer.d.svelte.ts\ntype $$ComponentProps = {\n    value: number;\n};\ndeclare const Answer: import(\"svelte\").Component<$$ComponentProps, {}, \"\">;\ntype Answer = ReturnType<typeof Answer>;\nexport default Answer;"
   },

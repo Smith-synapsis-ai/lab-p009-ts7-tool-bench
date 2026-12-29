@@ -1,7 +1,7 @@
 {
   "slug": "typia",
   "mode": "alias",
-  "at": "2026-12-28T18:16:50Z",
+  "at": "2026-12-29T09:18:35Z",
   "package": "typia",
   "tool_version": "15.7.0",
   "peer_typescript": "",
@@ -32,7 +32,7 @@
   "run": {
     "ran": true,
     "exit": 2,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [
       "dist/index.js",
       "output:/fixture-ok true false/"

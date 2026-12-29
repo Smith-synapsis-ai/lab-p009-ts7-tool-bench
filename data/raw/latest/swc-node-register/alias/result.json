@@ -1,7 +1,7 @@
 {
   "slug": "swc-node-register",
   "mode": "alias",
-  "at": "2026-12-28T18:12:18Z",
+  "at": "2026-12-29T09:13:12Z",
   "package": "@swc-node/register",
   "tool_version": "1.12.1",
   "peer_typescript": ">= 4.3 < 7",
@@ -32,7 +32,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "fixture-ok 42"
   },

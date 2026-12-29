@@ -1,7 +1,7 @@
 {
   "slug": "vue-tsc",
   "mode": "alias",
-  "at": "2026-12-28T18:13:14Z",
+  "at": "2026-12-29T09:14:10Z",
   "package": "vue-tsc",
   "tool_version": "3.4.5",
   "peer_typescript": ">=5.0.0",
@@ -23,7 +23,7 @@
   "command": "npx vue-tsc -p tsconfig.json",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -32,7 +32,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 2,
+    "seconds": 3,
     "missing": [],
     "log_tail": "\n--- second step, a deliberate mistake that must be reported: npx vue-tsc -p tsconfig.bad.json\nsrc/Bad.vue(6,7): error TS2322: Type 'number' is not assignable to type 'string'.\n--- exit 2"
   },

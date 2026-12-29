@@ -1,7 +1,7 @@
 {
   "slug": "quicktype",
   "mode": "alias",
-  "at": "2026-12-28T18:12:09Z",
+  "at": "2026-12-29T09:13:14Z",
   "package": "quicktype",
   "tool_version": "27.0.0",
   "peer_typescript": "",
@@ -23,16 +23,16 @@
   "command": "npx quicktype --src-lang typescript --lang schema --out schema.json src/types.ts && node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 2,
+    "seconds": 1,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 59 packages in 2s"
+    "log_tail": "\nadded 59 packages in 1s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "fixture-ok"
   },

@@ -85,7 +85,7 @@ It needs Node 20 or newer and has no dependencies. It installs nothing in your p
 Each tool links to its page with the exact error text, the commands and the logs. Every full run rewrites this table.
 
 <!-- matrix:start -->
-**70 tools, last full run 28 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 25 · ✅ Passed, own TypeScript: 11 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 23 · ❌ Install refused: 10
+**70 tools, last full run 29 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 25 · ✅ Passed, own TypeScript: 11 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 23 · ❌ Install refused: 10
 
 | Tool | Version | Result | Fix that worked |
 |---|---|---|---|
@@ -142,10 +142,10 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [tsoa](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsoa/) | 7.0.0-rc.0 | ✅ Passed, own TypeScript | Nothing to fix |
 | [tsup](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsup/) | 9.0.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [tsx](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/tsx/) | 4.23.16 | ✅ Passed | Nothing to fix |
-| [type-coverage](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/type-coverage/) | 2.31.3 | ✅ Passed | Nothing to fix |
+| [type-coverage](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/type-coverage/) | 2.32.0 | ✅ Passed | Nothing to fix |
 | [type-fest](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/type-fest/) | 6.0.3 | ✅ Passed | Nothing to fix |
 | [TypeDoc](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typedoc/) | 0.28.20 | ❌ Install refused | TypeScript 6 alias |
-| [typescript-eslint](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-eslint/) | 8.78.0 | ❌ Install refused | TypeScript 6 alias |
+| [typescript-eslint](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-eslint/) | 8.79.0 | ❌ Install refused | TypeScript 6 alias |
 | [typescript-json-schema](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-json-schema/) | 0.68.0 | ✅ Passed, own TypeScript | Nothing to fix |
 | [typescript-language-server](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-language-server/) | 6.1.0 | ❌ Installs, then fails | `typescript@6` |
 | [typescript-transform-paths](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/typescript-transform-paths/) | 4.0.0 | ❌ Installs, then fails | `typescript@6` |
