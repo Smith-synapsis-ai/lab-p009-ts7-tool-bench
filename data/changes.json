@@ -1,5 +1,29 @@
 [
  {
+  "date": "2026-12-30",
+  "slug": "api-extractor",
+  "to": "own-typescript",
+  "tool_version": "7.61.3",
+  "from": "own-typescript",
+  "text": "@microsoft/api-extractor 7.61.2 -> 7.61.3: result unchanged (own-typescript)."
+ },
+ {
+  "date": "2026-12-30",
+  "slug": "effect",
+  "to": "works",
+  "tool_version": "4.2.3",
+  "from": "works",
+  "text": "Effect (types) 4.2.2 -> 4.2.3: result unchanged (works)."
+ },
+ {
+  "date": "2026-12-30",
+  "slug": "mikro-orm-reflection",
+  "to": "own-typescript",
+  "tool_version": "7.2.17",
+  "from": "own-typescript",
+  "text": "MikroORM reflection 7.2.16 -> 7.2.17: result unchanged (own-typescript)."
+ },
+ {
   "date": "2026-12-29",
   "slug": "ts-loader",
   "to": "works",

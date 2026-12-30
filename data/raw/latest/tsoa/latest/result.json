@@ -1,7 +1,7 @@
 {
   "slug": "tsoa",
   "mode": "latest",
-  "at": "2026-12-29T15:58:55Z",
+  "at": "2026-12-30T08:49:57Z",
   "package": "tsoa",
   "tool_version": "7.0.0-rc.0",
   "peer_typescript": "",
@@ -28,7 +28,7 @@
   "command": "npx tsoa spec-and-routes && node check.mjs",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -37,7 +37,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
     "log_tail": "fixture-ok"
   },

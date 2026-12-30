@@ -85,7 +85,7 @@ It needs Node 20 or newer and has no dependencies. It installs nothing in your p
 Each tool links to its page with the exact error text, the commands and the logs. Every full run rewrites this table.
 
 <!-- matrix:start -->
-**70 tools, last full run 29 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 24 · ✅ Passed, own TypeScript: 11 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 23 · ❌ Install refused: 10 · ❔ Not settled: 1
+**70 tools, last full run 30 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 24 · ✅ Passed, own TypeScript: 11 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 23 · ❌ Install refused: 10 · ❔ Not settled: 1
 
 | Tool | Version | Result | Fix that worked |
 |---|---|---|---|
@@ -96,14 +96,14 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [dependency-cruiser](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/dependency-cruiser/) | 18.9.1 | ✅ Passed | Nothing to fix |
 | [Drizzle ORM (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/drizzle-orm/) | 0.45.4 | ✅ Passed | Nothing to fix |
 | [dts-bundle-generator](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/dts-bundle-generator/) | 10.0.0 | ✅ Passed, own TypeScript | Nothing to fix |
-| [Effect (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/effect/) | 4.2.2 | ✅ Passed | Nothing to fix |
+| [Effect (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/effect/) | 4.2.3 | ✅ Passed | Nothing to fix |
 | [fork-ts-checker-webpack-plugin](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/fork-ts-checker-webpack-plugin/) | 9.2.4 | ❌ Installs, then fails | TypeScript 6 alias or pre-release `10.0.0-alpha.1` |
 | [Hey API openapi-ts](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/hey-api-openapi-ts/) | 0.99.0 | ❌ Installs, then fails | TypeScript 6 alias or pre-release `0.0.0-next-20260930190945` |
 | [Knip](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/knip/) | 6.59.0 | ✅ Passed | Nothing to fix |
 | [Madge](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/madge/) | 8.0.0 | ❌ Install refused | TypeScript 6 alias with `--legacy-peer-deps` |
 | [microbundle](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/microbundle/) | 0.15.1 | ❌ Installs, then fails | TypeScript 6 alias |
-| [@microsoft/api-extractor](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/api-extractor/) | 7.61.2 | ✅ Passed, own TypeScript | Nothing to fix |
-| [MikroORM reflection](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/mikro-orm-reflection/) | 7.2.16 | ✅ Passed, own TypeScript | Nothing to fix |
+| [@microsoft/api-extractor](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/api-extractor/) | 7.61.3 | ✅ Passed, own TypeScript | Nothing to fix |
+| [MikroORM reflection](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/mikro-orm-reflection/) | 7.2.17 | ✅ Passed, own TypeScript | Nothing to fix |
 | [NestJS CLI (nest build)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/nestjs-cli/) | 12.1.0 | ❌ Installs, then fails | TypeScript 6 alias |
 | [Next.js (next build)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/next/) | 16.5.3 | ✅ Passed | Nothing to fix |
 | [ng-packagr](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/ng-packagr/) | 22.3.0 | ❌ Install refused | TypeScript 6 alias |

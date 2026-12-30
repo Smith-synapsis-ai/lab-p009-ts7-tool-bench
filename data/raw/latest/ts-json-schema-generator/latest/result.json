@@ -1,7 +1,7 @@
 {
   "slug": "ts-json-schema-generator",
   "mode": "latest",
-  "at": "2026-12-29T15:58:31Z",
+  "at": "2026-12-30T08:49:34Z",
   "package": "ts-json-schema-generator",
   "tool_version": "3.0.0",
   "peer_typescript": "",
@@ -32,7 +32,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "fixture-ok"
   },
