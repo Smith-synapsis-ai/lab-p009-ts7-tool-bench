@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-30T09:18:13Z",
+  "checked_at": "2026-12-30T16:04:14Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -246,7 +246,7 @@
           "state": "merged",
           "reactions": 0,
           "comments": 3,
-          "updated": "2026-12-18",
+          "updated": "2026-12-30",
           "closed": "2026-12-18"
         }
       ],
@@ -606,7 +606,7 @@
           "title": "tsdown 1.0 roadmap",
           "kind": "issue",
           "state": "open",
-          "reactions": 4,
+          "reactions": 5,
           "comments": 1,
           "updated": "2026-12-26"
         }
@@ -846,7 +846,7 @@
         "kind": "pull request",
         "state": "open",
         "reactions": 212,
-        "comments": 36,
+        "comments": 37,
         "updated": "2026-12-30",
         "draft": true
       },
@@ -910,7 +910,7 @@
         "package": "@vue/content-mapper",
         "tag": "alpha",
         "why": "the replacement for vue-tsc on TypeScript 7.1",
-        "version": "4.0.0-alpha.20",
+        "version": "4.0.0-alpha.21",
         "peer_typescript": "*"
       }
     },
@@ -1273,9 +1273,9 @@
         "title": "feat(compiler): support TypeScript 7.1 with watch mode, paths and plugins",
         "kind": "pull request",
         "state": "open",
-        "reactions": 4,
+        "reactions": 5,
         "comments": 7,
-        "updated": "2026-12-29",
+        "updated": "2026-12-30",
         "draft": true
       },
       "other_issues": [
@@ -1543,7 +1543,7 @@
         "title": "TypeScript 7 (TS-Go) support",
         "kind": "issue",
         "state": "open",
-        "reactions": 55,
+        "reactions": 56,
         "comments": 13,
         "updated": "2026-12-18"
       },
@@ -3911,30 +3911,33 @@
         "url": "https://github.com/mikro-orm/mikro-orm/issues/8667",
         "title": "metadata provider based on the TypeScript 7 API?",
         "kind": "issue",
-        "state": "open",
+        "state": "closed",
         "reactions": 0,
-        "comments": 0,
-        "updated": "2026-11-10"
+        "comments": 1,
+        "updated": "2026-12-30",
+        "closed": "2026-12-30",
+        "closed_as": "completed"
       },
       "other_issues": [
         {
           "url": "https://github.com/mikro-orm/mikro-orm/pull/8684",
           "title": "feat(core): add `TypeScriptMetadataProvider` based on the TypeScript 7 API",
           "kind": "pull request",
-          "state": "open",
+          "state": "merged",
           "reactions": 0,
           "comments": 1,
-          "updated": "2026-12-29",
-          "draft": true
+          "updated": "2026-12-30",
+          "closed": "2026-12-30"
         },
         {
           "url": "https://github.com/mikro-orm/mikro-orm/pull/8668",
           "title": "feat(reflection-typescript): add `TypeScriptApiMetadataProvider` based on the TypeScript 7 API",
           "kind": "pull request",
-          "state": "open",
+          "state": "closed",
           "reactions": 0,
-          "comments": 7,
-          "updated": "2026-11-17"
+          "comments": 8,
+          "updated": "2026-12-30",
+          "closed": "2026-12-30"
         },
         {
           "url": "https://github.com/mikro-orm/mikro-orm/issues/8965",
@@ -3969,8 +3972,8 @@
             "peer_open_ended": null
           },
           "next": {
-            "version": "7.2.17-dev.19",
-            "published": "2026-12-29",
+            "version": "7.2.18-dev.6",
+            "published": "2026-12-30",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -4001,8 +4004,8 @@
             "peer_open_ended": null
           },
           "next-v7": {
-            "version": "7.3.0-dev.33",
-            "published": "2026-12-29",
+            "version": "7.3.0-dev.36",
+            "published": "2026-12-30",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -4038,7 +4041,7 @@
         ]
       },
       "ts7_ready_release": null,
-      "notes": "The package reads entities with ts-morph 28, which carries its own TypeScript 6. Two pull requests add a provider on the TypeScript 7.1 API: #8684 (open draft) and #8668 (open). A separate report, #8965 (closed 24 Dec 2026), is about MikroORM's types on TypeScript 7 since 7.2.15."
+      "notes": "The package reads entities with ts-morph 28, which carries its own TypeScript 6. Two pull requests add a provider on the TypeScript 7.1 API: #8684 (merged 30 Dec 2026) and #8668 (closed 30 Dec 2026). A separate report, #8965 (closed 24 Dec 2026), is about MikroORM's types on TypeScript 7 since 7.2.15."
     },
     "zod": {
       "repo": "colinhacks/zod",
