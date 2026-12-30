@@ -1,7 +1,7 @@
 {
   "slug": "vue-tsc",
   "mode": "alias",
-  "at": "2026-12-30T08:50:23Z",
+  "at": "2026-12-30T15:36:16Z",
   "package": "vue-tsc",
   "tool_version": "3.4.5",
   "peer_typescript": ">=5.0.0",

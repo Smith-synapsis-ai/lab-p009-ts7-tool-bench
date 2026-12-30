@@ -1,7 +1,7 @@
 {
   "slug": "ts-prune",
   "mode": "alias",
-  "at": "2026-12-30T08:49:51Z",
+  "at": "2026-12-30T15:35:38Z",
   "package": "ts-prune",
   "tool_version": "0.10.3",
   "peer_typescript": "",
@@ -32,7 +32,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 51 packages in 1s"
+    "log_tail": "\nadded 51 packages in 726ms"
   },
   "run": {
     "ran": true,
