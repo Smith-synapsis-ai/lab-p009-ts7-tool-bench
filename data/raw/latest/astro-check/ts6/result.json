@@ -1,0 +1,32 @@
+{
+  "slug": "astro-check",
+  "mode": "ts6",
+  "at": "2026-12-31T15:46:42Z",
+  "package": "@astrojs/check",
+  "tool_version": "",
+  "peer_typescript": "",
+  "typescript": {
+    "name": "",
+    "version": ""
+  },
+  "tool_typescript": {},
+  "node": "v26.13.1",
+  "npm": "11.20.0",
+  "command": "npx astro check --root good",
+  "install": {
+    "exit": 1,
+    "seconds": 19,
+    "eresolve": false,
+    "peer_warning": false,
+    "legacy_peer_deps": false,
+    "log_tail": "npm error code E404\nnpm error 404 Not Found - GET https://registry.npmjs.org/@astrojs/internal-helpers/-/internal-helpers-0.14.2.tgz - Not found\nnpm error 404\nnpm error 404  The requested resource '@astrojs/internal-helpers@https://registry.npmjs.org/@astrojs/internal-helpers/-/internal-helpers-0.14.2.tgz' could not be found or you do not have permission to access it.\nnpm error 404\nnpm error 404 Note that you can also install from a\nnpm error 404 tarball, folder, http url, or git url.\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-31T15_46_37_868Z-debug-0.log"
+  },
+  "run": {
+    "ran": false,
+    "exit": null,
+    "seconds": null,
+    "missing": [],
+    "log_tail": ""
+  },
+  "pass": false
+}

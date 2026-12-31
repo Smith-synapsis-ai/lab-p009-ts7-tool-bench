@@ -1,40 +1,32 @@
 {
   "slug": "astro-check",
   "mode": "forced",
-  "at": "2026-12-31T09:14:53Z",
+  "at": "2026-12-31T15:46:04Z",
   "package": "@astrojs/check",
-  "tool_version": "0.9.12",
-  "peer_typescript": "^5.0.0 || ^6.0.0",
+  "tool_version": "",
+  "peer_typescript": "",
   "typescript": {
-    "name": "typescript",
-    "version": "7.1.2"
+    "name": "",
+    "version": ""
   },
-  "tool_typescript": {
-    "resolved": {
-      "path": "typescript",
-      "name": "typescript",
-      "version": "7.1.2"
-    },
-    "nested": [],
-    "bundled": []
-  },
+  "tool_typescript": {},
   "node": "v26.13.1",
   "npm": "11.20.0",
   "command": "npx astro check --root good",
   "install": {
-    "exit": 0,
-    "seconds": 10,
+    "exit": 1,
+    "seconds": 25,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": true,
-    "log_tail": "\nadded 270 packages in 9s"
+    "log_tail": "npm error code E404\nnpm error 404 Not Found - GET https://registry.npmjs.org/@astrojs/internal-helpers/-/internal-helpers-0.14.2.tgz - Not found\nnpm error 404\nnpm error 404  The requested resource '@astrojs/internal-helpers@https://registry.npmjs.org/@astrojs/internal-helpers/-/internal-helpers-0.14.2.tgz' could not be found or you do not have permission to access it.\nnpm error 404\nnpm error 404 Note that you can also install from a\nnpm error 404 tarball, folder, http url, or git url.\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-31T15_45_59_378Z-debug-0.log"
   },
   "run": {
-    "ran": true,
-    "exit": 1,
-    "seconds": 1,
+    "ran": false,
+    "exit": null,
+    "seconds": null,
     "missing": [],
-    "log_tail": "\u001b[31m\u001b[1m09:14:53\u001b[22m [ERROR] [check]\u001b[39m astro check does not currently support TypeScript 7.0. To continue using astro check, install TypeScript 6 instead.\n\nastro check will be deprecated in a future Astro release. Experimental support for type-checking Astro files with TypeScript 7.1+ is available through @astrojs/ts-content-mapper. See its README for setup instructions:\nhttps://github.com/withastro/astro/tree/main/packages/language-tools/ts-content-mapper#usage"
+    "log_tail": ""
   },
   "pass": false
 }

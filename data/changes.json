@@ -1,5 +1,13 @@
 [
  {
+  "date": "2026-12-31",
+  "slug": "astro-check",
+  "to": "unclear",
+  "tool_version": "",
+  "from": "refuses-install",
+  "text": "@astrojs/check: changed from refuses-install to unclear. No result: our fixture did not pass with TypeScript 6 either, so it says nothing about TypeScript 7.1."
+ },
+ {
   "date": "2026-12-30",
   "slug": "api-extractor",
   "to": "own-typescript",

@@ -1,7 +1,7 @@
 {
   "slug": "stryker-typescript-checker",
   "mode": "alias",
-  "at": "2026-12-31T09:15:33Z",
+  "at": "2026-12-31T15:46:27Z",
   "package": "@stryker-mutator/typescript-checker",
   "tool_version": "10.3.0",
   "peer_typescript": ">=3.6.0 <7.0.0 || >=7.1.0",
@@ -32,7 +32,7 @@
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 5,
+    "seconds": 4,
     "missing": [],
     "log_tail": "\nAll tests\n  ✓ All tests (killed 1)\n\nRan 0.50 tests per mutant on average.\n-----------|------------------|----------|-----------|------------|----------|----------|\n           | % Mutation score |          |           |            |          |          |\nFile       |  total | covered | # killed | # timeout | # survived | # no cov | # errors |\n-----------|--------|---------|----------|-----------|------------|----------|----------|\nAll files  | 100.00 |  100.00 |        1 |         0 |          0 |        0 |        1 |\n answer.ts | 100.00 |  100.00 |        1 |         0 |          0 |        0 |        1 |\n-----------|--------|---------|----------|-----------|------------|----------|----------|\nmutants: 2, compile errors: 1\nfixture-ok checker rejected a mutant"
   },

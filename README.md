@@ -85,13 +85,13 @@ It needs Node 20 or newer and has no dependencies. It installs nothing in your p
 Each tool links to its page with the exact error text, the commands and the logs. Every full run rewrites this table.
 
 <!-- matrix:start -->
-**70 tools, last full run 31 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 24 · ✅ Passed, own TypeScript: 11 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 23 · ❌ Install refused: 10 · ❔ Not settled: 1
+**70 tools, last full run 31 Dec 2026, `typescript@7.1.2`.** ✅ Passed: 24 · ✅ Passed, own TypeScript: 11 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 23 · ❌ Install refused: 9 · ❔ Not settled: 2
 
 | Tool | Version | Result | Fix that worked |
 |---|---|---|---|
 | [Angular compiler CLI (ngc)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/angular-compiler-cli/) | 22.3.4 | ❌ Install refused | TypeScript 6 alias |
 | [Are the types wrong? (attw)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/arethetypeswrong/) | 0.18.6 | ✅ Passed, own TypeScript | Nothing to fix |
-| [@astrojs/check](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/astro-check/) | 0.9.12 | ❌ Install refused | TypeScript 6 alias |
+| [@astrojs/check](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/astro-check/) | unknown | ❔ Not settled | Not known |
 | [bunchee](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/bunchee/) | 7.2.1 | ✅ Passed | Nothing to fix |
 | [dependency-cruiser](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/dependency-cruiser/) | 18.9.1 | ✅ Passed | Nothing to fix |
 | [Drizzle ORM (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/drizzle-orm/) | 0.45.4 | ✅ Passed | Nothing to fix |

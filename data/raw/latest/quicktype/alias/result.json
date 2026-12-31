@@ -1,7 +1,7 @@
 {
   "slug": "quicktype",
   "mode": "alias",
-  "at": "2026-12-31T09:15:12Z",
+  "at": "2026-12-31T15:46:11Z",
   "package": "quicktype",
   "tool_version": "27.0.0",
   "peer_typescript": "",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 59 packages in 1s"
+    "log_tail": "\nadded 59 packages in 2s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [],
     "log_tail": "fixture-ok"
   },

@@ -1,7 +1,7 @@
 {
   "slug": "type-fest",
   "mode": "alias",
-  "at": "2026-12-31T09:16:10Z",
+  "at": "2026-12-31T15:47:04Z",
   "package": "type-fest",
   "tool_version": "6.0.3",
   "peer_typescript": "",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 4 packages in 771ms"
+    "log_tail": "\nadded 4 packages in 774ms"
   },
   "run": {
     "ran": true,
