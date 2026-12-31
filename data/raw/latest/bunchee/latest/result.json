@@ -1,7 +1,7 @@
 {
   "slug": "bunchee",
   "mode": "latest",
-  "at": "2026-12-30T15:34:41Z",
+  "at": "2026-12-31T09:14:50Z",
   "package": "bunchee",
   "tool_version": "7.2.1",
   "peer_typescript": "^5.0 || ^6.0 || ^7.0",

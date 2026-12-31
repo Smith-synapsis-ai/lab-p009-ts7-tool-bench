@@ -1,7 +1,7 @@
 {
   "slug": "microbundle",
   "mode": "latest",
-  "at": "2026-12-30T15:34:48Z",
+  "at": "2026-12-31T09:14:52Z",
   "package": "microbundle",
   "tool_version": "0.15.1",
   "peer_typescript": "",
@@ -37,13 +37,13 @@
   "run": {
     "ran": true,
     "exit": 1,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [
       "dist/index.js",
       "dist/index.module.js",
       "dist/answer.d.ts:/doubled: number/"
     ],
-    "log_tail": "TypeError: Cannot read properties of undefined (reading 'fileExists')\n\n    at parseTsConfig (/tmp/tmp.ktR209hVpV/node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:29593:78)\n    at Object.options (/tmp/tmp.ktR209hVpV/node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:29697:73)\n    at /tmp/tmp.ktR209hVpV/node_modules/rollup/dist/shared/rollup.js:23849:32\n    at async /tmp/tmp.ktR209hVpV/node_modules/rollup/dist/shared/rollup.js:23849:88\n    at async getInputOptions (/tmp/tmp.ktR209hVpV/node_modules/rollup/dist/shared/rollup.js:23842:61)\n    at async rollupInternal (/tmp/tmp.ktR209hVpV/node_modules/rollup/dist/shared/rollup.js:23787:72)\n    at async /tmp/tmp.ktR209hVpV/node_modules/microbundle/dist/cli.js:685:18\n\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory"
+    "log_tail": "TypeError: Cannot read properties of undefined (reading 'fileExists')\n\n    at parseTsConfig (/tmp/tmp.DkJTZ4SDIB/node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:29593:78)\n    at Object.options (/tmp/tmp.DkJTZ4SDIB/node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:29697:73)\n    at /tmp/tmp.DkJTZ4SDIB/node_modules/rollup/dist/shared/rollup.js:23849:32\n    at async /tmp/tmp.DkJTZ4SDIB/node_modules/rollup/dist/shared/rollup.js:23849:88\n    at async getInputOptions (/tmp/tmp.DkJTZ4SDIB/node_modules/rollup/dist/shared/rollup.js:23842:61)\n    at async rollupInternal (/tmp/tmp.DkJTZ4SDIB/node_modules/rollup/dist/shared/rollup.js:23787:72)\n    at async /tmp/tmp.DkJTZ4SDIB/node_modules/microbundle/dist/cli.js:685:18\n\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory"
   },
   "pass": false
 }
