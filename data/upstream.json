@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-31T16:24:10Z",
+  "checked_at": "2027-01-01T16:40:13Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -177,8 +177,8 @@
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "8.79.1-alpha.7",
-            "published": "2026-12-31",
+            "version": "8.79.1-alpha.8",
+            "published": "2027-01-01",
             "peer_typescript": ">=4.8.4 <6.1.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
@@ -255,8 +255,8 @@
         "summary": "Use ts-loader 10 with TypeScript 7.1.2 or later, and stay on ts-loader 9 for TypeScript 6 or earlier."
       },
       "npm": {
-        "latest": "10.0.1",
-        "published": "2026-12-29",
+        "latest": "10.0.2",
+        "published": "2027-01-01",
         "peer_typescript": ">=7.1.2 || >=7.2.0-0",
         "dep_typescript": null,
         "peer_admits_ts7": true,
@@ -274,7 +274,7 @@
       },
       "ts7_ready_release": {
         "tag": "latest",
-        "version": "10.0.1",
+        "version": "10.0.2",
         "evidence": "release notes: version 10 runs on the TypeScript 7.1 API",
         "evidence_url": "https://github.com/TypeStrong/ts-loader/releases/tag/v10.0.0"
       },
@@ -846,8 +846,8 @@
         "kind": "pull request",
         "state": "open",
         "reactions": 213,
-        "comments": 37,
-        "updated": "2026-12-31",
+        "comments": 38,
+        "updated": "2027-01-01",
         "draft": true
       },
       "other_issues": [
@@ -910,7 +910,7 @@
         "package": "@vue/content-mapper",
         "tag": "alpha",
         "why": "the replacement for vue-tsc on TypeScript 7.1",
-        "version": "4.0.0-alpha.21",
+        "version": "4.0.0-alpha.22",
         "peer_typescript": "*"
       }
     },
@@ -1423,8 +1423,8 @@
             "peer_open_ended": null
           },
           "canary": {
-            "version": "16.6.0-canary.41",
-            "published": "2026-12-30",
+            "version": "16.6.0-canary.42",
+            "published": "2026-12-31",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -1543,7 +1543,7 @@
         "title": "TypeScript 7 (TS-Go) support",
         "kind": "issue",
         "state": "open",
-        "reactions": 56,
+        "reactions": 58,
         "comments": 13,
         "updated": "2026-12-18"
       },
@@ -1813,8 +1813,8 @@
             "peer_open_ended": null
           },
           "next": {
-            "version": "3.1.0-next.13",
-            "published": "2026-12-22",
+            "version": "3.1.0-next.14",
+            "published": "2027-01-01",
             "peer_typescript": null,
             "dep_typescript": "^7.1.2",
             "peer_admits_ts7": null,
@@ -3084,8 +3084,8 @@
         "via": [
           {
             "package": "@vue/compiler-sfc",
-            "version": "3.5.48",
-            "published": "2026-12-18",
+            "version": "3.5.49",
+            "published": "2027-01-01",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
