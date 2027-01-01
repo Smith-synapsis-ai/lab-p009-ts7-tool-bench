@@ -1,7 +1,7 @@
 {
   "slug": "ts-api-utils",
   "mode": "alias",
-  "at": "2026-12-31T15:46:25Z",
+  "at": "2027-01-01T16:05:32Z",
   "package": "ts-api-utils",
   "tool_version": "2.5.1",
   "peer_typescript": ">=4.8.4",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 562ms"
+    "log_tail": "\nadded 3 packages in 844ms"
   },
   "run": {
     "ran": true,

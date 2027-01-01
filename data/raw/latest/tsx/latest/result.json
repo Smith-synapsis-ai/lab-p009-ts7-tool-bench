@@ -1,7 +1,7 @@
 {
   "slug": "tsx",
   "mode": "latest",
-  "at": "2026-12-31T15:46:45Z",
+  "at": "2027-01-01T16:05:58Z",
   "package": "tsx",
   "tool_version": "4.23.18",
   "peer_typescript": "",
@@ -23,11 +23,11 @@
   "command": "npx tsx src/index.ts",
   "install": {
     "exit": 0,
-    "seconds": 3,
+    "seconds": 5,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 5 packages in 3s"
+    "log_tail": "\nadded 5 packages in 5s"
   },
   "run": {
     "ran": true,

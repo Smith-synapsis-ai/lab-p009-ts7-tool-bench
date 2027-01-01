@@ -1,7 +1,7 @@
 {
   "slug": "vitejs-plugin-vue",
   "mode": "latest",
-  "at": "2026-12-31T15:47:06Z",
+  "at": "2027-01-01T16:06:12Z",
   "package": "@vitejs/plugin-vue",
   "tool_version": "6.1.2",
   "peer_typescript": "",
@@ -23,20 +23,18 @@
   "command": "npx vite build",
   "install": {
     "exit": 0,
-    "seconds": 5,
+    "seconds": 4,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 37 packages in 5s"
+    "log_tail": "\nadded 37 packages in 4s"
   },
   "run": {
     "ran": true,
-    "exit": 1,
-    "seconds": 1,
-    "missing": [
-      "dist/index.mjs:/strong: \\{ type: Boolean/"
-    ],
-    "log_tail": "\u001b[36mvite v8.4.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 2 modules transformed.\n\u001b[31m✗\u001b[39m Build failed in 27ms\n\u001b[31merror during build:\n  \u001b[31mBuild failed with 1 error:\n  \n  [plugin vite:vue] /tmp/tmp.yyR1lpXAla/src/App.vue\n  Error: [@vue/compiler-sfc] No fs option provided to `compileScript` in non-Node environment. File system access is required for resolving imported types.\n  \n  /tmp/tmp.yyR1lpXAla/src/App.vue\n  2  |  import type { AnswerProps } from \"./types\";\n  3  |  \n  4  |  const props = defineProps<AnswerProps>();\n     |                            ^^^^^^^^^^^\n  5  |  </script>\n  6  |  \n      at ScriptCompileContext.error (/tmp/tmp.yyR1lpXAla/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:20462:11)\n      at importSourceToScope (/tmp/tmp.yyR1lpXAla/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:24623:16)\n      at resolveTypeFromImport (/tmp/tmp.yyR1lpXAla/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:24612:23)\n      at innerResolveTypeReference (/tmp/tmp.yyR1lpXAla/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:24495:14)\n      at resolveTypeReference (/tmp/tmp.yyR1lpXAla/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:24472:18)\n      at innerResolveTypeElements (/tmp/tmp.yyR1lpXAla/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:24060:24)\n      at resolveTypeElements (/tmp/tmp.yyR1lpXAla/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:24006:20)\n      at resolveRuntimePropsFromType (/tmp/tmp.yyR1lpXAla/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:25855:20)\n      at extractRuntimeProps (/tmp/tmp.yyR1lpXAla/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:25831:17)\n      at genRuntimeProps (/tmp/tmp.yyR1lpXAla/node_modules/@vue/compiler-sfc/dist/compiler-sfc.cjs.js:25819:18)\u001b[31m\n      at aggregateBindingErrorsIntoJsError (file:///tmp/tmp.yyR1lpXAla/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:142:18)\n      at unwrapBindingResult (file:///tmp/tmp.yyR1lpXAla/node_modules/rolldown/dist/shared/error-CU4ae_tH.mjs:110:128)\n      at #build (file:///tmp/tmp.yyR1lpXAla/node_modules/rolldown/dist/shared/rolldown-bwPoLpsE.mjs:120:26)\n      at async buildEnvironment (file:///tmp/tmp.yyR1lpXAla/node_modules/vite/dist/node/chunks/node.js:36185:66)\n      at async Object.build (file:///tmp/tmp.yyR1lpXAla/node_modules/vite/dist/node/chunks/node.js:36647:19)\n      at async Object.buildApp (file:///tmp/tmp.yyR1lpXAla/node_modules/vite/dist/node/chunks/node.js:36644:153)\n      at async CAC.<anonymous> (file:///tmp/tmp.yyR1lpXAla/node_modules/vite/dist/node/cli.js:1045:3) {\n    errors: [Getter/Setter]\n  }\u001b[39m\n\n--- dist/index.mjs\ncat: dist/index.mjs: No such file or directory"
+    "exit": 0,
+    "seconds": 0,
+    "missing": [],
+    "log_tail": "\u001b[36mvite v8.4.6 \u001b[32mbuilding client environment for production...\u001b[36m\u001b[39m\ntransforming...\n✓ 4 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.mjs  0.48 kB │ gzip: 0.31 kB\n\n\u001b[32m✓ built in 41ms\u001b[39m\n\n--- dist/index.mjs\nimport { createElementBlock, defineComponent, normalizeClass, openBlock, toDisplayString } from \"vue\";\n// src/App.vue\nvar App_default = /*@__PURE__*/ defineComponent({\n\t__name: \"App\",\n\tprops: {\n\t\tlabel: {},\n\t\tstrong: { type: Boolean }\n\t},\n\tsetup(__props) {\n\t\tconst props = __props;\n\t\treturn (_ctx, _cache) => {\n\t\t\treturn openBlock(), createElementBlock(\"p\", { class: normalizeClass({ strong: props.strong }) }, toDisplayString(props.label), 3);\n\t\t};\n\t}\n});\nexport { App_default as App };"
   },
-  "pass": false
+  "pass": true
 }

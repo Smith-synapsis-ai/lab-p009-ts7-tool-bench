@@ -1,7 +1,7 @@
 {
   "slug": "tsd",
   "mode": "alias",
-  "at": "2026-12-31T15:46:50Z",
+  "at": "2027-01-01T16:05:59Z",
   "package": "tsd",
   "tool_version": "0.33.0",
   "peer_typescript": "",
@@ -36,7 +36,7 @@
   "command": "npx tsd && echo fixture-ok",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,

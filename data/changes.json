@@ -1,5 +1,29 @@
 [
  {
+  "date": "2027-01-01",
+  "slug": "astro-check",
+  "to": "refuses-install",
+  "tool_version": "0.9.12",
+  "from": "unclear",
+  "text": "@astrojs/check 0.9.12: changed from unclear to refuses-install. npm refuses to install it next to TypeScript 7.1, and it fails our fixture when the install is forced."
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "ts-loader",
+  "to": "works",
+  "tool_version": "10.0.2",
+  "from": "works",
+  "text": "ts-loader 10.0.1 -> 10.0.2: result unchanged (works)."
+ },
+ {
+  "date": "2027-01-01",
+  "slug": "vitejs-plugin-vue",
+  "to": "works",
+  "tool_version": "6.1.2",
+  "from": "crashes",
+  "text": "@vitejs/plugin-vue 6.1.2: changed from crashes to works. It passed our fixture with TypeScript 7.1."
+ },
+ {
   "date": "2026-12-31",
   "slug": "astro-check",
   "to": "unclear",

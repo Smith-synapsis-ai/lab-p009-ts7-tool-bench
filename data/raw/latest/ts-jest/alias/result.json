@@ -1,7 +1,7 @@
 {
   "slug": "ts-jest",
   "mode": "alias",
-  "at": "2026-12-31T15:46:36Z",
+  "at": "2027-01-01T16:05:48Z",
   "package": "ts-jest",
   "tool_version": "29.4.16",
   "peer_typescript": ">=4.3 <7",
@@ -23,7 +23,7 @@
   "command": "npx jest --ci",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
