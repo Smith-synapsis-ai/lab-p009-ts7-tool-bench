@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-01T16:40:13Z",
+  "checked_at": "2027-01-02T15:18:48Z",
   "links_reviewed_at": "2026-12-22",
   "typescript_latest": "7.1.2",
   "stale": [],
@@ -177,8 +177,8 @@
         "peer_open_ended": false,
         "dist_tags": {
           "canary": {
-            "version": "8.79.1-alpha.8",
-            "published": "2027-01-01",
+            "version": "8.79.1-alpha.9",
+            "published": "2027-01-02",
             "peer_typescript": ">=4.8.4 <6.1.0",
             "dep_typescript": null,
             "peer_admits_ts7": false,
@@ -845,9 +845,9 @@
         "title": "feat: content mapper (v4 alpha)",
         "kind": "pull request",
         "state": "open",
-        "reactions": 213,
-        "comments": 38,
-        "updated": "2027-01-01",
+        "reactions": 216,
+        "comments": 39,
+        "updated": "2027-01-02",
         "draft": true
       },
       "other_issues": [
@@ -879,8 +879,8 @@
         "summary": "With TypeScript 7.1, the alpha of Vue Language Tools 4 lets tsc check .vue files through @vue/content-mapper instead of vue-tsc; on TypeScript 5 or 6, stay on version 3."
       },
       "npm": {
-        "latest": "3.4.5",
-        "published": "2026-12-26",
+        "latest": "3.4.6",
+        "published": "2027-01-02",
         "peer_typescript": ">=5.0.0",
         "dep_typescript": null,
         "peer_admits_ts7": true,
@@ -910,7 +910,7 @@
         "package": "@vue/content-mapper",
         "tag": "alpha",
         "why": "the replacement for vue-tsc on TypeScript 7.1",
-        "version": "4.0.0-alpha.22",
+        "version": "4.0.0-alpha.23",
         "peer_typescript": "*"
       }
     },
@@ -1026,7 +1026,7 @@
           "title": "feat(vscode): hand .astro to the TypeScript 7 content mapper when available",
           "kind": "pull request",
           "state": "open",
-          "reactions": 22,
+          "reactions": 23,
           "comments": 7,
           "updated": "2026-12-19"
         }
@@ -1423,8 +1423,8 @@
             "peer_open_ended": null
           },
           "canary": {
-            "version": "16.6.0-canary.42",
-            "published": "2026-12-31",
+            "version": "16.6.0-canary.43",
+            "published": "2027-01-01",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -1544,8 +1544,8 @@
         "kind": "issue",
         "state": "open",
         "reactions": 58,
-        "comments": 13,
-        "updated": "2026-12-18"
+        "comments": 14,
+        "updated": "2027-01-02"
       },
       "other_issues": [
         {
@@ -1555,7 +1555,7 @@
           "state": "open",
           "reactions": 10,
           "comments": 3,
-          "updated": "2026-12-29"
+          "updated": "2027-01-02"
         },
         {
           "url": "https://github.com/TypeStrong/typedoc/issues/3128",
@@ -3973,8 +3973,8 @@
             "peer_open_ended": null
           },
           "next": {
-            "version": "7.2.18-dev.11",
-            "published": "2026-12-31",
+            "version": "7.2.18-dev.12",
+            "published": "2027-01-01",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
@@ -4005,8 +4005,8 @@
             "peer_open_ended": null
           },
           "next-v7": {
-            "version": "7.3.0-dev.38",
-            "published": "2026-12-31",
+            "version": "7.3.0-dev.41",
+            "published": "2027-01-02",
             "peer_typescript": null,
             "dep_typescript": null,
             "peer_admits_ts7": null,
