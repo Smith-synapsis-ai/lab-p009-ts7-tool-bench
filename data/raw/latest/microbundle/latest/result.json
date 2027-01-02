@@ -1,7 +1,7 @@
 {
   "slug": "microbundle",
   "mode": "latest",
-  "at": "2027-01-01T16:04:57Z",
+  "at": "2027-01-02T14:49:01Z",
   "package": "microbundle",
   "tool_version": "0.15.1",
   "peer_typescript": "",
@@ -28,7 +28,7 @@
   "command": "npx microbundle -f esm,cjs --no-compress",
   "install": {
     "exit": 0,
-    "seconds": 11,
+    "seconds": 12,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
@@ -43,7 +43,7 @@
       "dist/index.module.js",
       "dist/answer.d.ts:/doubled: number/"
     ],
-    "log_tail": "TypeError: Cannot read properties of undefined (reading 'fileExists')\n\n    at parseTsConfig (/tmp/tmp.ka6UEurjsU/node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:29593:78)\n    at Object.options (/tmp/tmp.ka6UEurjsU/node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:29697:73)\n    at /tmp/tmp.ka6UEurjsU/node_modules/rollup/dist/shared/rollup.js:23849:32\n    at async /tmp/tmp.ka6UEurjsU/node_modules/rollup/dist/shared/rollup.js:23849:88\n    at async getInputOptions (/tmp/tmp.ka6UEurjsU/node_modules/rollup/dist/shared/rollup.js:23842:61)\n    at async rollupInternal (/tmp/tmp.ka6UEurjsU/node_modules/rollup/dist/shared/rollup.js:23787:72)\n    at async /tmp/tmp.ka6UEurjsU/node_modules/microbundle/dist/cli.js:685:18\n\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory"
+    "log_tail": "TypeError: Cannot read properties of undefined (reading 'fileExists')\n\n    at parseTsConfig (/tmp/tmp.KhqHwqkAP2/node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:29593:78)\n    at Object.options (/tmp/tmp.KhqHwqkAP2/node_modules/rollup-plugin-typescript2/dist/rollup-plugin-typescript2.cjs.js:29697:73)\n    at /tmp/tmp.KhqHwqkAP2/node_modules/rollup/dist/shared/rollup.js:23849:32\n    at async /tmp/tmp.KhqHwqkAP2/node_modules/rollup/dist/shared/rollup.js:23849:88\n    at async getInputOptions (/tmp/tmp.KhqHwqkAP2/node_modules/rollup/dist/shared/rollup.js:23842:61)\n    at async rollupInternal (/tmp/tmp.KhqHwqkAP2/node_modules/rollup/dist/shared/rollup.js:23787:72)\n    at async /tmp/tmp.KhqHwqkAP2/node_modules/microbundle/dist/cli.js:685:18\n\n\n--- dist/answer.d.ts\ncat: dist/answer.d.ts: No such file or directory"
   },
   "pass": false
 }

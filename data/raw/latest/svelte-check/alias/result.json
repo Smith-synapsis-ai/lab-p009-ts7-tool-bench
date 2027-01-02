@@ -1,7 +1,7 @@
 {
   "slug": "svelte-check",
   "mode": "alias",
-  "at": "2027-01-01T16:05:29Z",
+  "at": "2027-01-02T14:49:32Z",
   "package": "svelte-check",
   "tool_version": "4.8.2",
   "peer_typescript": "^5.0.0 || ^6.0.0 || ^7.1.0",
@@ -23,18 +23,18 @@
   "command": "npx svelte-check --tsconfig ./tsconfig.json",
   "install": {
     "exit": 0,
-    "seconds": 0,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 26 packages in 748ms"
+    "log_tail": "\nadded 26 packages in 1s"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "missing": [],
-    "log_tail": "Loading svelte-check in workspace: /tmp/tmp.vbjUBcV3de\nGetting Svelte diagnostics...\n\n\u001b[32msvelte-check found 0 errors and 0 warnings\n\u001b[39m\n--- second step, a deliberate mistake that must be reported: npx svelte-check --tsconfig ./tsconfig.bad.json\nLoading svelte-check in workspace: /tmp/tmp.vbjUBcV3de\nGetting Svelte diagnostics...\n\n/tmp/tmp.vbjUBcV3de/\u001b[32msrc/Bad.svelte\u001b[39m:3:9\n\u001b[31mError\u001b[39m: Type 'number' is not assignable to type 'string'. (ts)\n\u001b[36m  let { value }: { value: number } = $props();\n  const \u001b[35mdoubled\u001b[36m: string = $derived(value * 2);\n</script>\u001b[39m\n\n====================================\n\u001b[31msvelte-check found 1 error and 0 warnings in 1 file\n\u001b[39m--- exit 1"
+    "log_tail": "Loading svelte-check in workspace: /tmp/tmp.JgVAGyt8Hd\nGetting Svelte diagnostics...\n\n\u001b[32msvelte-check found 0 errors and 0 warnings\n\u001b[39m\n--- second step, a deliberate mistake that must be reported: npx svelte-check --tsconfig ./tsconfig.bad.json\nLoading svelte-check in workspace: /tmp/tmp.JgVAGyt8Hd\nGetting Svelte diagnostics...\n\n/tmp/tmp.JgVAGyt8Hd/\u001b[32msrc/Bad.svelte\u001b[39m:3:9\n\u001b[31mError\u001b[39m: Type 'number' is not assignable to type 'string'. (ts)\n\u001b[36m  let { value }: { value: number } = $props();\n  const \u001b[35mdoubled\u001b[36m: string = $derived(value * 2);\n</script>\u001b[39m\n\n====================================\n\u001b[31msvelte-check found 1 error and 0 warnings in 1 file\n\u001b[39m--- exit 1"
   },
   "pass": true
 }

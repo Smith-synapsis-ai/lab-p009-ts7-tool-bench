@@ -1,7 +1,7 @@
 {
   "slug": "api-extractor",
   "mode": "alias",
-  "at": "2027-01-01T16:05:00Z",
+  "at": "2027-01-02T14:49:02Z",
   "package": "@microsoft/api-extractor",
   "tool_version": "7.61.3",
   "peer_typescript": "",

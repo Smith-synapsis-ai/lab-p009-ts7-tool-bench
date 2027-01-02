@@ -1,7 +1,7 @@
 {
   "slug": "effect",
   "mode": "latest",
-  "at": "2027-01-01T16:04:55Z",
+  "at": "2027-01-02T14:48:52Z",
   "package": "effect",
   "tool_version": "4.2.3",
   "peer_typescript": "",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 3s"
+    "log_tail": "\nadded 3 packages in 4s"
   },
   "run": {
     "ran": true,

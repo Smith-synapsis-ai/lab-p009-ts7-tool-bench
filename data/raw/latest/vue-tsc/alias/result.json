@@ -1,9 +1,9 @@
 {
   "slug": "vue-tsc",
   "mode": "alias",
-  "at": "2027-01-01T16:06:19Z",
+  "at": "2027-01-02T14:50:21Z",
   "package": "vue-tsc",
-  "tool_version": "3.4.5",
+  "tool_version": "3.4.6",
   "peer_typescript": ">=5.0.0",
   "typescript": {
     "name": "@typescript/typescript6",
@@ -23,11 +23,11 @@
   "command": "npx vue-tsc -p tsconfig.json",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 2,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 40 packages in 1s"
+    "log_tail": "\nadded 40 packages in 2s"
   },
   "run": {
     "ran": true,

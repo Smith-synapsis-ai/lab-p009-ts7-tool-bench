@@ -1,5 +1,13 @@
 [
  {
+  "date": "2027-01-02",
+  "slug": "vue-tsc",
+  "to": "crashes",
+  "tool_version": "3.4.6",
+  "from": "crashes",
+  "text": "vue-tsc 3.4.5 -> 3.4.6: result unchanged (crashes)."
+ },
+ {
   "date": "2027-01-01",
   "slug": "astro-check",
   "to": "refuses-install",

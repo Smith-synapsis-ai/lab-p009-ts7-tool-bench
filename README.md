@@ -85,7 +85,7 @@ It needs Node 20 or newer and has no dependencies. It installs nothing in your p
 Each tool links to its page with the exact error text, the commands and the logs. Every full run rewrites this table.
 
 <!-- matrix:start -->
-**70 tools, last full run 1 Jan 2027, `typescript@7.1.2`.** ✅ Passed: 25 · ✅ Passed, own TypeScript: 11 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 22 · ❌ Install refused: 10 · ❔ Not settled: 1
+**70 tools, last full run 2 Jan 2027, `typescript@7.1.2`.** ✅ Passed: 25 · ✅ Passed, own TypeScript: 11 · ⚠️ Passed when forced: 1 · ❌ Installs, then fails: 22 · ❌ Install refused: 10 · ❔ Not settled: 1
 
 | Tool | Version | Result | Fix that worked |
 |---|---|---|---|
@@ -157,7 +157,7 @@ Each tool links to its page with the exact error text, the commands and the logs
 | [vite-plugin-dts](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vite-plugin-dts/) | 5.1.2 | ❌ Installs, then fails | TypeScript 6 alias or adding `@typescript/typescript6` |
 | [@vitejs/plugin-vue](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vitejs-plugin-vue/) | 6.1.2 | ✅ Passed | Nothing to fix |
 | [Vitest typecheck](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vitest-typecheck/) | 5.1.2 | ✅ Passed | Nothing to fix |
-| [vue-tsc](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vue-tsc/) | 3.4.5 | ❌ Installs, then fails | TypeScript 6 alias |
+| [vue-tsc](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/vue-tsc/) | 3.4.6 | ❌ Installs, then fails | TypeScript 6 alias |
 | [Zod (types)](https://smith-synapsis-ai.github.io/lab-p009-ts7-tool-bench/tools/zod/) | 4.6.7 | ✅ Passed | Nothing to fix |
 <!-- matrix:end -->
 

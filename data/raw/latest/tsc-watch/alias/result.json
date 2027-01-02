@@ -1,7 +1,7 @@
 {
   "slug": "tsc-watch",
   "mode": "alias",
-  "at": "2027-01-01T16:06:45Z",
+  "at": "2027-01-02T14:50:47Z",
   "package": "tsc-watch",
   "tool_version": "8.0.0",
   "peer_typescript": "*",
@@ -23,20 +23,20 @@
   "command": "npx tsc-watch --noClear --noColors --onFirstSuccess \"node after.mjs\"; cat ran.txt",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 4 packages in 573ms"
+    "log_tail": "\nadded 4 packages in 511ms"
   },
   "run": {
     "ran": true,
     "exit": 1,
-    "seconds": 0,
+    "seconds": 1,
     "missing": [
       "output:/fixture-ok 42/"
     ],
-    "log_tail": "Cannot find module 'typescript/bin/tsc'\nRequire stack:\n- /tmp/tmp.5pqck6hmIh/node_modules/tsc-watch/dist/lib/compiler-provider.js\n- /tmp/tmp.5pqck6hmIh/node_modules/tsc-watch/dist/lib/args-manager.js\n- /tmp/tmp.5pqck6hmIh/node_modules/tsc-watch/dist/lib/tsc-watch.js\ncat: ran.txt: No such file or directory"
+    "log_tail": "Cannot find module 'typescript/bin/tsc'\nRequire stack:\n- /tmp/tmp.EHAaZD4YPs/node_modules/tsc-watch/dist/lib/compiler-provider.js\n- /tmp/tmp.EHAaZD4YPs/node_modules/tsc-watch/dist/lib/args-manager.js\n- /tmp/tmp.EHAaZD4YPs/node_modules/tsc-watch/dist/lib/tsc-watch.js\ncat: ran.txt: No such file or directory"
   },
   "pass": false
 }

@@ -1,7 +1,7 @@
 {
   "slug": "typescript-language-server",
   "mode": "latest",
-  "at": "2027-01-01T16:05:57Z",
+  "at": "2027-01-02T14:49:55Z",
   "package": "typescript-language-server",
   "tool_version": "6.1.0",
   "peer_typescript": "",
@@ -27,7 +27,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 1s"
+    "log_tail": "\nadded 3 packages in 2s"
   },
   "run": {
     "ran": true,
@@ -36,7 +36,7 @@
     "missing": [
       "output:/fixture-ok hover and TS2322/"
     ],
-    "log_tail": "Error: Request initialize failed with message: The TypeScript of the workspace (TypeScript 7.1.2 at \"/tmp/tmp.3D3YPLv0zX/node_modules/typescript/lib\") provides no tsserver.js. No other valid TypeScript installation was found. Exiting."
+    "log_tail": "Error: Request initialize failed with message: The TypeScript of the workspace (TypeScript 7.1.2 at \"/tmp/tmp.zo1atFECNr/node_modules/typescript/lib\") provides no tsserver.js. No other valid TypeScript installation was found. Exiting."
   },
   "pass": false
 }

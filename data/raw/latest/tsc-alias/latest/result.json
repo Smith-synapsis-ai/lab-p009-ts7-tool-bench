@@ -1,7 +1,7 @@
 {
   "slug": "tsc-alias",
   "mode": "latest",
-  "at": "2027-01-01T16:05:49Z",
+  "at": "2027-01-02T14:49:49Z",
   "package": "tsc-alias",
   "tool_version": "1.9.13",
   "peer_typescript": "",
@@ -23,7 +23,7 @@
   "command": "T=tsc; [ -x node_modules/.bin/tsc ] || T=tsc6; npx $T -p tsconfig.json && grep -q '@lib/helper' dist/index.js && npx tsc-alias -p tsconfig.json && node dist/index.js",
   "install": {
     "exit": 0,
-    "seconds": 4,
+    "seconds": 3,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,

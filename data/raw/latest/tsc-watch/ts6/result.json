@@ -1,7 +1,7 @@
 {
   "slug": "tsc-watch",
   "mode": "ts6",
-  "at": "2027-01-01T16:07:46Z",
+  "at": "2027-01-02T14:51:47Z",
   "package": "tsc-watch",
   "tool_version": "8.0.0",
   "peer_typescript": "*",
@@ -23,11 +23,11 @@
   "command": "npx tsc-watch --noClear --noColors --onFirstSuccess \"node after.mjs\"; cat ran.txt",
   "install": {
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 3 packages in 350ms"
+    "log_tail": "\nadded 3 packages in 338ms"
   },
   "run": {
     "ran": true,
@@ -36,7 +36,7 @@
     "missing": [
       "output:/fixture-ok 42/"
     ],
-    "log_tail": "4:06:46 PM - Starting compilation in watch mode...\n\n\n4:06:47 PM - Found 0 errors. Watching for file changes."
+    "log_tail": "2:50:47 PM - Starting compilation in watch mode...\n\n\n2:50:48 PM - Found 0 errors. Watching for file changes."
   },
   "pass": false
 }

@@ -1,7 +1,7 @@
 {
   "slug": "typescript-vfs",
   "mode": "alias",
-  "at": "2027-01-01T16:06:04Z",
+  "at": "2027-01-02T14:50:06Z",
   "package": "@typescript/vfs",
   "tool_version": "1.6.6",
   "peer_typescript": "*",
@@ -27,12 +27,12 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 5 packages in 749ms"
+    "log_tail": "\nadded 5 packages in 594ms"
   },
   "run": {
     "ran": true,
     "exit": 0,
-    "seconds": 1,
+    "seconds": 0,
     "missing": [],
     "log_tail": "typescript 6.0.3, 108 lib files\nfixture-ok TS2322"
   },

@@ -1,7 +1,7 @@
 {
   "slug": "protobuf-ts",
   "mode": "latest",
-  "at": "2027-01-01T16:05:11Z",
+  "at": "2027-01-02T14:49:13Z",
   "package": "@protobuf-ts/plugin",
   "tool_version": "2.11.1",
   "peer_typescript": "",
@@ -36,7 +36,7 @@
     "eresolve": false,
     "peer_warning": false,
     "legacy_peer_deps": false,
-    "log_tail": "\nadded 13 packages in 3s"
+    "log_tail": "\nadded 13 packages in 4s"
   },
   "run": {
     "ran": true,
